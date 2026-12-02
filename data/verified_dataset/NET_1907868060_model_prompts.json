@@ -1,0 +1,44 @@
+{
+    "network_id": "NET_1907868060",
+    "complexity_band": "hard",
+    "image_path": "data\\generated_images\\NET_1907868060.png",
+    "question_count": 6,
+    "questions": [
+        {
+            "question_id": "NET_1907868060_Q01",
+            "dimension": "Dimension 2 - Connectivity Understanding",
+            "question_text": "Do the Lime Line and the Cyan Line connect at a shared interchange station?",
+            "expected_answer_type": "boolean"
+        },
+        {
+            "question_id": "NET_1907868060_Q02",
+            "dimension": "Dimension 9 - Interchange Reasoning",
+            "question_text": "Which metro lines intersect and allow transfers at 'Lake Road'?",
+            "expected_answer_type": "list"
+        },
+        {
+            "question_id": "NET_1907868060_Q03",
+            "dimension": "Dimension 10 - Route Existence and Reachability",
+            "question_text": "Is it possible to travel from 'River Road' to 'Crystal Valley' using the metro network?",
+            "expected_answer_type": "boolean"
+        },
+        {
+            "question_id": "NET_1907868060_Q04",
+            "dimension": "Dimension 15 - Combined Multi-Dimensional Reasoning",
+            "question_text": "A passenger starts at 'East Park' on the Blue Line, transfers at 'Green Estate' onto the Purple Line, and travels to 'South Circle' taking the shortest segment along each line. How many total train stops (segments) does this journey take?",
+            "expected_answer_type": "integer"
+        },
+        {
+            "question_id": "NET_1907868060_Q05",
+            "dimension": "Dimension 1 - Basic Visual Recognition",
+            "question_text": "Which metro line serves the station 'Metro Junction'?",
+            "expected_answer_type": "string"
+        },
+        {
+            "question_id": "NET_1907868060_Q06",
+            "dimension": "Dimension 3 - Multi-Hop Tracing",
+            "question_text": "Following the Teal Line directly from 'Park Center' to 'Garden Junction' along the shortest segment, how many intermediate stations lie strictly between them?",
+            "expected_answer_type": "integer"
+        }
+    ]
+}

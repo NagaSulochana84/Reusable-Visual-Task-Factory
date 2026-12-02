@@ -1,0 +1,130 @@
+{
+    "network_id": "NET_4087160432",
+    "network_seed": 4087160432,
+    "qa_seed": 125082877,
+    "complexity_band": "medium",
+    "image_filename": "NET_4087160432.png",
+    "question_count": 6,
+    "questions": [
+        {
+            "question_id": "NET_4087160432_Q01",
+            "dimension": "Dimension 4 - Interchange Reasoning",
+            "category": "invalid_transfer_trap",
+            "question_text": "Can a passenger transfer between the Purple Line and the Green Line at 'Golden Point'?",
+            "answer_type": "boolean",
+            "ground_truth": false,
+            "supporting_evidence": {
+                "station_name": "Golden Point",
+                "station_type": "regular",
+                "actual_routes": [
+                    "Purple Line"
+                ],
+                "queried_other_route": "Green Line"
+            }
+        },
+        {
+            "question_id": "NET_4087160432_Q02",
+            "dimension": "Dimension 14 - Network Change and Failure Reasoning",
+            "category": "station_closure_reachability",
+            "question_text": "Suppose 'Maple Plaza' station is temporarily closed and trains cannot pass through it. Can a passenger still travel between 'Park Circle' and 'Silver Center' using an alternative path?",
+            "answer_type": "boolean",
+            "ground_truth": false,
+            "supporting_evidence": {
+                "closed_station": "Maple Plaza",
+                "origin": "Park Circle",
+                "destination": "Silver Center",
+                "is_graph_articulation_point": true,
+                "still_reachable": false
+            }
+        },
+        {
+            "question_id": "NET_4087160432_Q03",
+            "dimension": "Dimension 15 - Combined Multi-Dimensional Reasoning",
+            "category": "combined_transfer_and_stop_count",
+            "question_text": "A passenger starts at 'South Valley' on the Purple Line, transfers at 'Maple Plaza' onto the Red Line, and travels to 'Maple Square' taking the shortest segment along each line. How many total train stops (segments) does this journey take?",
+            "answer_type": "integer",
+            "ground_truth": 8,
+            "supporting_evidence": {
+                "origin": "South Valley",
+                "transfer_station": "Maple Plaza",
+                "destination": "Maple Square",
+                "start_line": "Purple Line",
+                "end_line": "Red Line",
+                "station_sequence": [
+                    "South Valley",
+                    "Grand Street",
+                    "Golden Point",
+                    "Park Circle",
+                    "Maple Plaza",
+                    "Oak Gardens",
+                    "River Valley",
+                    "Grand Harbor",
+                    "Maple Square"
+                ],
+                "total_segments": 8
+            }
+        },
+        {
+            "question_id": "NET_4087160432_Q04",
+            "dimension": "Dimension 11 - Alternative Route Reasoning",
+            "category": "alternative_routes_and_transfers",
+            "question_text": "Assuming all stations and lines are operating normally, what is the minimum number of line transfers required to travel from 'Oak Gardens' to 'Green Heights'?",
+            "answer_type": "integer",
+            "ground_truth": 1,
+            "supporting_evidence": {
+                "origin": "Oak Gardens",
+                "destination": "Green Heights",
+                "optimal_station_path": [
+                    "Oak Gardens",
+                    "Maple Plaza",
+                    "Park Heights",
+                    "Green Junction",
+                    "Grand Center",
+                    "Cedar Heights",
+                    "Green Estate",
+                    "Green Heights"
+                ],
+                "routes_used": [
+                    "Red Line",
+                    "Blue Line"
+                ],
+                "total_stops": 7,
+                "multiple_simple_paths_exist": false
+            }
+        },
+        {
+            "question_id": "NET_4087160432_Q05",
+            "dimension": "Dimension 2 - Connectivity Understanding",
+            "category": "true_interchange_connection",
+            "question_text": "Do the Green Line and the Orange Line connect at a shared interchange station?",
+            "answer_type": "boolean",
+            "ground_truth": true,
+            "supporting_evidence": {
+                "route_a": "Green Line",
+                "route_b": "Orange Line",
+                "interchange_station": "Green Harbor"
+            }
+        },
+        {
+            "question_id": "NET_4087160432_Q06",
+            "dimension": "Dimension 1 - Basic Visual Recognition",
+            "category": "visual_recognition_station_count",
+            "question_text": "How many distinct stations are located along the Yellow Line?",
+            "answer_type": "integer",
+            "ground_truth": 6,
+            "supporting_evidence": {
+                "route_id": "R04",
+                "route_name": "Yellow Line",
+                "is_loop": false,
+                "ordered_stations": [
+                    "Grand Junction",
+                    "East Estate",
+                    "Oak Cross",
+                    "River Nagar",
+                    "South Market",
+                    "Silver Point"
+                ]
+            }
+        }
+    ]
+}

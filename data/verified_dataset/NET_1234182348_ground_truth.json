@@ -1,0 +1,122 @@
+{
+    "network_id": "NET_1234182348",
+    "seed": 1234182348,
+    "complexity_band": "medium",
+    "image_path": "data\\generated_images\\NET_1234182348.png",
+    "verified_answer_count": 6,
+    "answers": [
+        {
+            "question_id": "NET_1234182348_Q01",
+            "dimension": "Dimension 14 - Network Change and Failure Reasoning",
+            "category": "station_closure_reachability",
+            "answer_type": "boolean",
+            "ground_truth": false,
+            "supporting_evidence": {
+                "closed_station": "River Road",
+                "origin": "Oak Market",
+                "destination": "Crystal Heights",
+                "is_graph_articulation_point": true,
+                "still_reachable": false
+            },
+            "verified": true
+        },
+        {
+            "question_id": "NET_1234182348_Q02",
+            "dimension": "Dimension 3 - Multi-Hop Tracing",
+            "category": "multihop_intermediate_stop_count",
+            "answer_type": "integer",
+            "ground_truth": 2,
+            "supporting_evidence": {
+                "route_name": "Green Line",
+                "start_station": "Golden Cross",
+                "end_station": "Green Road",
+                "intermediate_stations": [
+                    "Crystal Heights",
+                    "River Road"
+                ]
+            },
+            "verified": true
+        },
+        {
+            "question_id": "NET_1234182348_Q03",
+            "dimension": "Dimension 1 - Basic Visual Recognition",
+            "category": "visual_recognition_station_count",
+            "answer_type": "integer",
+            "ground_truth": 7,
+            "supporting_evidence": {
+                "route_id": "R02",
+                "route_name": "Blue Line",
+                "is_loop": false,
+                "ordered_stations": [
+                    "Hill Harbor",
+                    "Maple Heights",
+                    "Golden Center",
+                    "North Market",
+                    "Grand Colony",
+                    "Lake Bridge",
+                    "West Estate"
+                ]
+            },
+            "verified": true
+        },
+        {
+            "question_id": "NET_1234182348_Q04",
+            "dimension": "Dimension 9 - Interchange Reasoning",
+            "category": "valid_interchange_lines",
+            "answer_type": "list",
+            "ground_truth": [
+                "Pink Line",
+                "Yellow Line"
+            ],
+            "supporting_evidence": {
+                "station_id": "S005",
+                "station_name": "South Harbor",
+                "routes": [
+                    "Pink Line",
+                    "Yellow Line"
+                ]
+            },
+            "verified": true
+        },
+        {
+            "question_id": "NET_1234182348_Q05",
+            "dimension": "Dimension 2 - Connectivity Understanding",
+            "category": "true_interchange_connection",
+            "answer_type": "boolean",
+            "ground_truth": true,
+            "supporting_evidence": {
+                "route_a": "Red Line",
+                "route_b": "Pink Line",
+                "interchange_station": "South Street"
+            },
+            "verified": true
+        },
+        {
+            "question_id": "NET_1234182348_Q06",
+            "dimension": "Dimension 11 - Alternative Route Reasoning",
+            "category": "alternative_routes_and_transfers",
+            "answer_type": "integer",
+            "ground_truth": 1,
+            "supporting_evidence": {
+                "origin": "West Estate",
+                "destination": "Maple Center",
+                "optimal_station_path": [
+                    "West Estate",
+                    "Lake Bridge",
+                    "Grand Colony",
+                    "Royal Road",
+                    "River Park",
+                    "Hill Road",
+                    "Maple Center"
+                ],
+                "routes_used": [
+                    "Blue Line",
+                    "Brown Line"
+                ],
+                "total_stops": 6,
+                "multiple_simple_paths_exist": false
+            },
+            "verified": true
+        }
+    ]
+}

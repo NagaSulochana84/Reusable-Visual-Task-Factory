@@ -1,0 +1,44 @@
+{
+    "network_id": "NET_1997782300",
+    "complexity_band": "easy",
+    "image_path": "data\\generated_images\\NET_1997782300.png",
+    "question_count": 6,
+    "questions": [
+        {
+            "question_id": "NET_1997782300_Q01",
+            "dimension": "Dimension 3 - Multi-Hop Tracing",
+            "question_text": "Following the Green Line directly from 'West Estate' to 'Central Plaza' along the shortest segment, how many intermediate stations lie strictly between them?",
+            "expected_answer_type": "integer"
+        },
+        {
+            "question_id": "NET_1997782300_Q02",
+            "dimension": "Dimension 14 - Network Change and Failure Reasoning",
+            "question_text": "Suppose 'Grand Bridge' station is temporarily closed and trains cannot pass through it. Can a passenger still travel between 'West Town' and 'Hill Town' using an alternative path?",
+            "expected_answer_type": "boolean"
+        },
+        {
+            "question_id": "NET_1997782300_Q03",
+            "dimension": "Dimension 15 - Combined Multi-Dimensional Reasoning",
+            "question_text": "A passenger starts at 'Central Plaza' on the Green Line, transfers at 'Garden Heights' onto the Blue Line, and travels to 'West Valley' taking the shortest segment along each line. How many total train stops (segments) does this journey take?",
+            "expected_answer_type": "integer"
+        },
+        {
+            "question_id": "NET_1997782300_Q04",
+            "dimension": "Dimension 9 - Interchange Reasoning",
+            "question_text": "Which metro lines intersect and allow transfers at 'Royal Circle'?",
+            "expected_answer_type": "list"
+        },
+        {
+            "question_id": "NET_1997782300_Q05",
+            "dimension": "Dimension 11 - Alternative Route Reasoning",
+            "question_text": "Assuming all stations and lines are operating normally, what is the minimum number of line transfers required to travel from 'Silver Road' to 'Grand Bridge'?",
+            "expected_answer_type": "integer"
+        },
+        {
+            "question_id": "NET_1997782300_Q06",
+            "dimension": "Dimension 1 - Basic Visual Recognition",
+            "question_text": "How many distinct stations are located along the Green Line?",
+            "expected_answer_type": "integer"
+        }
+    ]
+}

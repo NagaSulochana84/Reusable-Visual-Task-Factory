@@ -1,0 +1,44 @@
+{
+    "network_id": "NET_655647358",
+    "complexity_band": "hard",
+    "image_path": "data\\generated_images\\NET_655647358.png",
+    "question_count": 6,
+    "questions": [
+        {
+            "question_id": "NET_655647358_Q01",
+            "dimension": "Dimension 14 - Network Change and Failure Reasoning",
+            "question_text": "Suppose 'West Estate' station is temporarily closed and trains cannot pass through it. Can a passenger still travel between 'Hill Gardens' and 'Silver Valley' using an alternative path?",
+            "expected_answer_type": "boolean"
+        },
+        {
+            "question_id": "NET_655647358_Q02",
+            "dimension": "Dimension 2 - Connectivity Understanding",
+            "question_text": "At the point on the map where the Purple Line and the Magenta Line visually cross each other, is there an interchange station connecting these two lines where a passenger can transfer?",
+            "expected_answer_type": "boolean"
+        },
+        {
+            "question_id": "NET_655647358_Q03",
+            "dimension": "Dimension 15 - Combined Multi-Dimensional Reasoning",
+            "question_text": "A passenger starts at 'Oak Valley' on the Pink Line, transfers at 'North Street' onto the Purple Line, and travels to 'Metro Town' taking the shortest segment along each line. How many total train stops (segments) does this journey take?",
+            "expected_answer_type": "integer"
+        },
+        {
+            "question_id": "NET_655647358_Q04",
+            "dimension": "Dimension 9 - Interchange Reasoning",
+            "question_text": "Which metro lines intersect and allow transfers at 'East Park'?",
+            "expected_answer_type": "list"
+        },
+        {
+            "question_id": "NET_655647358_Q05",
+            "dimension": "Dimension 3 - Multi-Hop Tracing",
+            "question_text": "Following the Brown Line directly from 'Park Valley' to 'River Road' along the shortest segment, how many intermediate stations lie strictly between them?",
+            "expected_answer_type": "integer"
+        },
+        {
+            "question_id": "NET_655647358_Q06",
+            "dimension": "Dimension 11 - Alternative Route Reasoning",
+            "question_text": "Assuming all stations and lines are operating normally, what is the minimum number of line transfers required to travel from 'Metro Square' to 'East Park'?",
+            "expected_answer_type": "integer"
+        }
+    ]
+}

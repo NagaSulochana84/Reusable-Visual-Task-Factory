@@ -1,0 +1,44 @@
+{
+    "network_id": "NET_1607079414",
+    "complexity_band": "medium",
+    "image_path": "data\\generated_images\\NET_1607079414.png",
+    "question_count": 6,
+    "questions": [
+        {
+            "question_id": "NET_1607079414_Q01",
+            "dimension": "Dimension 13 - Global Network Understanding",
+            "question_text": "Which stations on the map are completely isolated and not connected to any metro line?",
+            "expected_answer_type": "list"
+        },
+        {
+            "question_id": "NET_1607079414_Q02",
+            "dimension": "Dimension 1 - Basic Visual Recognition",
+            "question_text": "How many distinct stations are located along the Orange Line?",
+            "expected_answer_type": "integer"
+        },
+        {
+            "question_id": "NET_1607079414_Q03",
+            "dimension": "Dimension 2 - Connectivity Understanding",
+            "question_text": "Do the Red Line and the Orange Line connect at a shared interchange station?",
+            "expected_answer_type": "boolean"
+        },
+        {
+            "question_id": "NET_1607079414_Q04",
+            "dimension": "Dimension 14 - Network Change and Failure Reasoning",
+            "question_text": "Suppose 'Metro Square' station is temporarily closed and trains cannot pass through it. Can a passenger still travel between 'West Harbor' and 'North Town' using an alternative path?",
+            "expected_answer_type": "boolean"
+        },
+        {
+            "question_id": "NET_1607079414_Q05",
+            "dimension": "Dimension 15 - Combined Multi-Dimensional Reasoning",
+            "question_text": "A passenger starts at 'Green Circle' on the Red Line, transfers at 'Silver Market' onto the Yellow Line, and travels to 'East Center' taking the shortest segment along each line. How many total train stops (segments) does this journey take?",
+            "expected_answer_type": "integer"
+        },
+        {
+            "question_id": "NET_1607079414_Q06",
+            "dimension": "Dimension 10 - Route Existence and Reachability",
+            "question_text": "Is it possible to travel from 'North Bridge' to 'South Center' using the metro network?",
+            "expected_answer_type": "boolean"
+        }
+    ]
+}

@@ -1,0 +1,44 @@
+{
+    "network_id": "NET_2455698281",
+    "complexity_band": "hard",
+    "image_path": "data\\generated_images\\NET_2455698281.png",
+    "question_count": 6,
+    "questions": [
+        {
+            "question_id": "NET_2455698281_Q01",
+            "dimension": "Dimension 13 - Global Network Understanding",
+            "question_text": "Which stations on the map are completely isolated and not connected to any metro line?",
+            "expected_answer_type": "list"
+        },
+        {
+            "question_id": "NET_2455698281_Q02",
+            "dimension": "Dimension 14 - Network Change and Failure Reasoning",
+            "question_text": "Suppose 'Metro Heights' station is temporarily closed and trains cannot pass through it. Can a passenger still travel between 'Central Colony' and 'Royal Cross' using an alternative path?",
+            "expected_answer_type": "boolean"
+        },
+        {
+            "question_id": "NET_2455698281_Q03",
+            "dimension": "Dimension 15 - Combined Multi-Dimensional Reasoning",
+            "question_text": "A passenger starts at 'South Square' on the Lime Line, transfers at 'South Circle' onto the Magenta Line, and travels to 'Oak Road' taking the shortest segment along each line. How many total train stops (segments) does this journey take?",
+            "expected_answer_type": "integer"
+        },
+        {
+            "question_id": "NET_2455698281_Q04",
+            "dimension": "Dimension 1 - Basic Visual Recognition",
+            "question_text": "Which metro line serves the station 'East Junction'?",
+            "expected_answer_type": "string"
+        },
+        {
+            "question_id": "NET_2455698281_Q05",
+            "dimension": "Dimension 9 - Interchange Reasoning",
+            "question_text": "Which metro lines intersect and allow transfers at 'Silver Heights'?",
+            "expected_answer_type": "list"
+        },
+        {
+            "question_id": "NET_2455698281_Q06",
+            "dimension": "Dimension 11 - Alternative Route Reasoning",
+            "question_text": "Assuming all stations and lines are operating normally, what is the minimum number of line transfers required to travel from 'Hill Gardens' to 'Grand Junction'?",
+            "expected_answer_type": "integer"
+        }
+    ]
+}

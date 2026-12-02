@@ -1,0 +1,44 @@
+{
+    "network_id": "NET_1023161937",
+    "complexity_band": "hard",
+    "image_path": "data\\generated_images\\NET_1023161937.png",
+    "question_count": 6,
+    "questions": [
+        {
+            "question_id": "NET_1023161937_Q01",
+            "dimension": "Dimension 2 - Connectivity Understanding",
+            "question_text": "At the point on the map where the Green Line and the Pink Line visually cross each other, is there an interchange station connecting these two lines where a passenger can transfer?",
+            "expected_answer_type": "boolean"
+        },
+        {
+            "question_id": "NET_1023161937_Q02",
+            "dimension": "Dimension 1 - Basic Visual Recognition",
+            "question_text": "How many distinct stations are located along the Brown Line?",
+            "expected_answer_type": "integer"
+        },
+        {
+            "question_id": "NET_1023161937_Q03",
+            "dimension": "Dimension 15 - Combined Multi-Dimensional Reasoning",
+            "question_text": "A passenger starts at 'River Circle' on the Cyan Line, transfers at 'Crystal Nagar' onto the Brown Line, and travels to 'River Park' taking the shortest segment along each line. How many total train stops (segments) does this journey take?",
+            "expected_answer_type": "integer"
+        },
+        {
+            "question_id": "NET_1023161937_Q04",
+            "dimension": "Dimension 14 - Network Change and Failure Reasoning",
+            "question_text": "Suppose 'West Circle' station is temporarily closed and trains cannot pass through it. Can a passenger still travel between 'River Colony' and 'Green Circle' using an alternative path?",
+            "expected_answer_type": "boolean"
+        },
+        {
+            "question_id": "NET_1023161937_Q05",
+            "dimension": "Dimension 13 - Global Network Understanding",
+            "question_text": "How many metro lines on this map form closed circular loops?",
+            "expected_answer_type": "integer"
+        },
+        {
+            "question_id": "NET_1023161937_Q06",
+            "dimension": "Dimension 4 - Interchange Reasoning",
+            "question_text": "Can a passenger transfer between the Orange Line and the Green Line at 'Hill Street'?",
+            "expected_answer_type": "boolean"
+        }
+    ]
+}

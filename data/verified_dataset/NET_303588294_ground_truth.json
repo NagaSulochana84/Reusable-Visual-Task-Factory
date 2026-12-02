@@ -1,0 +1,146 @@
+{
+    "network_id": "NET_303588294",
+    "seed": 303588294,
+    "complexity_band": "hard",
+    "image_path": "data\\generated_images\\NET_303588294.png",
+    "verified_answer_count": 6,
+    "answers": [
+        {
+            "question_id": "NET_303588294_Q01",
+            "dimension": "Dimension 15 - Combined Multi-Dimensional Reasoning",
+            "category": "combined_transfer_and_stop_count",
+            "answer_type": "integer",
+            "ground_truth": 8,
+            "supporting_evidence": {
+                "origin": "East Market",
+                "transfer_station": "Metro Market",
+                "destination": "Garden Gardens",
+                "start_line": "Brown Line",
+                "end_line": "Magenta Line",
+                "station_sequence": [
+                    "East Market",
+                    "Central Heights",
+                    "Metro Market",
+                    "Cedar Harbor",
+                    "Grand Street",
+                    "Silver Square",
+                    "Lake Park",
+                    "Green Street",
+                    "Garden Gardens"
+                ],
+                "total_segments": 8
+            },
+            "verified": true
+        },
+        {
+            "question_id": "NET_303588294_Q02",
+            "dimension": "Dimension 3 - Multi-Hop Tracing",
+            "category": "multihop_intermediate_stop_count",
+            "answer_type": "integer",
+            "ground_truth": 9,
+            "supporting_evidence": {
+                "route_name": "Teal Line",
+                "start_station": "Hill Town",
+                "end_station": "Park Circle",
+                "intermediate_stations": [
+                    "Maple Estate",
+                    "Metro Market",
+                    "Green Harbor",
+                    "Lake Square",
+                    "Grand Square",
+                    "Metro Nagar",
+                    "Golden Circle",
+                    "East Center",
+                    "Maple Junction"
+                ]
+            },
+            "verified": true
+        },
+        {
+            "question_id": "NET_303588294_Q03",
+            "dimension": "Dimension 14 - Network Change and Failure Reasoning",
+            "category": "station_closure_reachability",
+            "answer_type": "boolean",
+            "ground_truth": false,
+            "supporting_evidence": {
+                "closed_station": "Golden Circle",
+                "origin": "East Center",
+                "destination": "River Bridge",
+                "is_graph_articulation_point": true,
+                "still_reachable": false
+            },
+            "verified": true
+        },
+        {
+            "question_id": "NET_303588294_Q04",
+            "dimension": "Dimension 13 - Global Network Understanding",
+            "category": "global_isolated_stations",
+            "answer_type": "list",
+            "ground_truth": [
+                "Silver Junction"
+            ],
+            "supporting_evidence": {
+                "isolated_station_ids": [
+                    "S091"
+                ],
+                "isolated_station_names": [
+                    "Silver Junction"
+                ]
+            },
+            "verified": true
+        },
+        {
+            "question_id": "NET_303588294_Q05",
+            "dimension": "Dimension 11 - Alternative Route Reasoning",
+            "category": "alternative_routes_and_transfers",
+            "answer_type": "integer",
+            "ground_truth": 3,
+            "supporting_evidence": {
+                "origin": "Oak Cross",
+                "destination": "Royal Heights",
+                "optimal_station_path": [
+                    "Oak Cross",
+                    "Silver Estate",
+                    "Golden Circle",
+                    "Metro Nagar",
+                    "Grand Square",
+                    "Lake Square",
+                    "Green Harbor",
+                    "Metro Market",
+                    "Central Heights",
+                    "East Market",
+                    "Crystal Cross",
+                    "Cedar Estate",
+                    "Oak Market",
+                    "Cedar Cross",
+                    "River Road",
+                    "South Valley",
+                    "Metro Square",
+                    "Royal Heights"
+                ],
+                "routes_used": [
+                    "Red Line",
+                    "Teal Line",
+                    "Brown Line",
+                    "Cyan Line"
+                ],
+                "total_stops": 17,
+                "multiple_simple_paths_exist": false
+            },
+            "verified": true
+        },
+        {
+            "question_id": "NET_303588294_Q06",
+            "dimension": "Dimension 2 - Connectivity Understanding",
+            "category": "true_interchange_connection",
+            "answer_type": "boolean",
+            "ground_truth": true,
+            "supporting_evidence": {
+                "route_a": "Orange Line",
+                "route_b": "Brown Line",
+                "interchange_station": "Cedar Cross"
+            },
+            "verified": true
+        }
+    ]
+}

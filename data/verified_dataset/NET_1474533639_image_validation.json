@@ -1,0 +1,21 @@
+{
+    "network_id": "NET_1474533639",
+    "complexity_band": "hard",
+    "image_path": "C:\\Users\\Shiva\\Desktop\\metro junction chain\\data\\generated_images\\NET_1474533639.png",
+    "is_valid": true,
+    "checks": {
+        "image_dimensions": [
+            1200,
+            900
+        ],
+        "station_count_verified": 66,
+        "route_count_verified": 8,
+        "interchange_count_verified": 14,
+        "visual_crossing_count_verified": 3,
+        "minimum_station_spacing_px": 20.19
+    },
+    "errors": [],
+    "warnings": [
+        "Stations Garden Estate and Grand Valley are very close (20.2 px)."
+    ]
+}

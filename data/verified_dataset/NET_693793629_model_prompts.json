@@ -1,0 +1,44 @@
+{
+    "network_id": "NET_693793629",
+    "complexity_band": "easy",
+    "image_path": "data\\generated_images\\NET_693793629.png",
+    "question_count": 6,
+    "questions": [
+        {
+            "question_id": "NET_693793629_Q01",
+            "dimension": "Dimension 11 - Alternative Route Reasoning",
+            "question_text": "Assuming all stations and lines are operating normally, what is the minimum number of line transfers required to travel from 'Green Point' to 'North Junction'?",
+            "expected_answer_type": "integer"
+        },
+        {
+            "question_id": "NET_693793629_Q02",
+            "dimension": "Dimension 15 - Combined Multi-Dimensional Reasoning",
+            "question_text": "A passenger starts at 'Metro Gardens' on the Green Line, transfers at 'Royal Estate' onto the Blue Line, and travels to 'Park Town' taking the shortest segment along each line. How many total train stops (segments) does this journey take?",
+            "expected_answer_type": "integer"
+        },
+        {
+            "question_id": "NET_693793629_Q03",
+            "dimension": "Dimension 13 - Global Network Understanding",
+            "question_text": "How many metro lines on this map form closed circular loops?",
+            "expected_answer_type": "integer"
+        },
+        {
+            "question_id": "NET_693793629_Q04",
+            "dimension": "Dimension 2 - Connectivity Understanding",
+            "question_text": "Do the Green Line and the Blue Line connect at a shared interchange station?",
+            "expected_answer_type": "boolean"
+        },
+        {
+            "question_id": "NET_693793629_Q05",
+            "dimension": "Dimension 14 - Network Change and Failure Reasoning",
+            "question_text": "Suppose 'West Estate' station is temporarily closed and trains cannot pass through it. Can a passenger still travel between 'Metro Plaza' and 'Golden Road' using an alternative path?",
+            "expected_answer_type": "boolean"
+        },
+        {
+            "question_id": "NET_693793629_Q06",
+            "dimension": "Dimension 1 - Basic Visual Recognition",
+            "question_text": "Which metro line serves the station 'Park Town'?",
+            "expected_answer_type": "string"
+        }
+    ]
+}

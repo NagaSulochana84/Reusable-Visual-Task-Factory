@@ -1,0 +1,138 @@
+{
+    "network_id": "NET_2455698281",
+    "network_seed": 2455698281,
+    "qa_seed": 455017293,
+    "complexity_band": "hard",
+    "image_filename": "NET_2455698281.png",
+    "question_count": 6,
+    "questions": [
+        {
+            "question_id": "NET_2455698281_Q01",
+            "dimension": "Dimension 13 - Global Network Understanding",
+            "category": "global_isolated_stations",
+            "question_text": "Which stations on the map are completely isolated and not connected to any metro line?",
+            "answer_type": "list",
+            "ground_truth": [
+                "North Nagar"
+            ],
+            "supporting_evidence": {
+                "isolated_station_ids": [
+                    "S100"
+                ],
+                "isolated_station_names": [
+                    "North Nagar"
+                ]
+            }
+        },
+        {
+            "question_id": "NET_2455698281_Q02",
+            "dimension": "Dimension 14 - Network Change and Failure Reasoning",
+            "category": "station_closure_reachability",
+            "question_text": "Suppose 'Metro Heights' station is temporarily closed and trains cannot pass through it. Can a passenger still travel between 'Central Colony' and 'Royal Cross' using an alternative path?",
+            "answer_type": "boolean",
+            "ground_truth": false,
+            "supporting_evidence": {
+                "closed_station": "Metro Heights",
+                "origin": "Central Colony",
+                "destination": "Royal Cross",
+                "is_graph_articulation_point": true,
+                "still_reachable": false
+            }
+        },
+        {
+            "question_id": "NET_2455698281_Q03",
+            "dimension": "Dimension 15 - Combined Multi-Dimensional Reasoning",
+            "category": "combined_transfer_and_stop_count",
+            "question_text": "A passenger starts at 'South Square' on the Lime Line, transfers at 'South Circle' onto the Magenta Line, and travels to 'Oak Road' taking the shortest segment along each line. How many total train stops (segments) does this journey take?",
+            "answer_type": "integer",
+            "ground_truth": 11,
+            "supporting_evidence": {
+                "origin": "South Square",
+                "transfer_station": "South Circle",
+                "destination": "Oak Road",
+                "start_line": "Lime Line",
+                "end_line": "Magenta Line",
+                "station_sequence": [
+                    "South Square",
+                    "Golden Road",
+                    "Oak Cross",
+                    "Cedar Plaza",
+                    "Garden Bridge",
+                    "Hill Market",
+                    "South Road",
+                    "Royal Street",
+                    "North Town",
+                    "Oak Plaza",
+                    "South Circle",
+                    "Oak Road"
+                ],
+                "total_segments": 11
+            }
+        },
+        {
+            "question_id": "NET_2455698281_Q04",
+            "dimension": "Dimension 1 - Basic Visual Recognition",
+            "category": "visual_recognition_line_identification",
+            "question_text": "Which metro line serves the station 'East Junction'?",
+            "answer_type": "string",
+            "ground_truth": "Orange Line",
+            "supporting_evidence": {
+                "station_id": "S057",
+                "station_name": "East Junction",
+                "route_id": "R05"
+            }
+        },
+        {
+            "question_id": "NET_2455698281_Q05",
+            "dimension": "Dimension 9 - Interchange Reasoning",
+            "category": "valid_interchange_lines",
+            "question_text": "Which metro lines intersect and allow transfers at 'Silver Heights'?",
+            "answer_type": "list",
+            "ground_truth": [
+                "Green Line",
+                "Yellow Line"
+            ],
+            "supporting_evidence": {
+                "station_id": "S012",
+                "station_name": "Silver Heights",
+                "routes": [
+                    "Green Line",
+                    "Yellow Line"
+                ]
+            }
+        },
+        {
+            "question_id": "NET_2455698281_Q06",
+            "dimension": "Dimension 11 - Alternative Route Reasoning",
+            "category": "alternative_routes_and_transfers",
+            "question_text": "Assuming all stations and lines are operating normally, what is the minimum number of line transfers required to travel from 'Hill Gardens' to 'Grand Junction'?",
+            "answer_type": "integer",
+            "ground_truth": 2,
+            "supporting_evidence": {
+                "origin": "Hill Gardens",
+                "destination": "Grand Junction",
+                "optimal_station_path": [
+                    "Hill Gardens",
+                    "Royal Gardens",
+                    "Cedar Colony",
+                    "Metro Heights",
+                    "Royal Cross",
+                    "Green Park",
+                    "Royal Valley",
+                    "Central Heights",
+                    "Garden Harbor",
+                    "Cedar Town",
+                    "North Estate",
+                    "Grand Junction"
+                ],
+                "routes_used": [
+                    "Teal Line",
+                    "Brown Line",
+                    "Orange Line"
+                ],
+                "total_stops": 11,
+                "multiple_simple_paths_exist": false
+            }
+        }
+    ]
+}

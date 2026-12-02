@@ -1,0 +1,132 @@
+{
+    "network_id": "NET_1023161937",
+    "seed": 1023161937,
+    "complexity_band": "hard",
+    "image_path": "data\\generated_images\\NET_1023161937.png",
+    "verified_answer_count": 6,
+    "answers": [
+        {
+            "question_id": "NET_1023161937_Q01",
+            "dimension": "Dimension 2 - Connectivity Understanding",
+            "category": "visual_crossing_trap",
+            "answer_type": "boolean",
+            "ground_truth": false,
+            "supporting_evidence": {
+                "route_a": "Green Line",
+                "route_b": "Pink Line",
+                "crossing_coordinates": [
+                    759.41,
+                    544.39
+                ],
+                "shared_stations": []
+            },
+            "verified": true
+        },
+        {
+            "question_id": "NET_1023161937_Q02",
+            "dimension": "Dimension 1 - Basic Visual Recognition",
+            "category": "visual_recognition_station_count",
+            "answer_type": "integer",
+            "ground_truth": 13,
+            "supporting_evidence": {
+                "route_id": "R08",
+                "route_name": "Brown Line",
+                "is_loop": false,
+                "ordered_stations": [
+                    "Oak Market",
+                    "River Park",
+                    "Golden Harbor",
+                    "Park Square",
+                    "Maple Town",
+                    "Grand Town",
+                    "Crystal Nagar",
+                    "Grand Point",
+                    "Metro Nagar",
+                    "Green Square",
+                    "Crystal Square",
+                    "River Valley",
+                    "Park Gardens"
+                ]
+            },
+            "verified": true
+        },
+        {
+            "question_id": "NET_1023161937_Q03",
+            "dimension": "Dimension 15 - Combined Multi-Dimensional Reasoning",
+            "category": "combined_transfer_and_stop_count",
+            "answer_type": "integer",
+            "ground_truth": 13,
+            "supporting_evidence": {
+                "origin": "River Circle",
+                "transfer_station": "Crystal Nagar",
+                "destination": "River Park",
+                "start_line": "Cyan Line",
+                "end_line": "Brown Line",
+                "station_sequence": [
+                    "River Circle",
+                    "Oak Colony",
+                    "Metro Road",
+                    "Garden Harbor",
+                    "Cedar Junction",
+                    "West Park",
+                    "Royal Town",
+                    "River Junction",
+                    "Crystal Nagar",
+                    "Grand Town",
+                    "Maple Town",
+                    "Park Square",
+                    "Golden Harbor",
+                    "River Park"
+                ],
+                "total_segments": 13
+            },
+            "verified": true
+        },
+        {
+            "question_id": "NET_1023161937_Q04",
+            "dimension": "Dimension 14 - Network Change and Failure Reasoning",
+            "category": "station_closure_reachability",
+            "answer_type": "boolean",
+            "ground_truth": false,
+            "supporting_evidence": {
+                "closed_station": "West Circle",
+                "origin": "River Colony",
+                "destination": "Green Circle",
+                "is_graph_articulation_point": true,
+                "still_reachable": false
+            },
+            "verified": true
+        },
+        {
+            "question_id": "NET_1023161937_Q05",
+            "dimension": "Dimension 13 - Global Network Understanding",
+            "category": "global_loop_identification",
+            "answer_type": "integer",
+            "ground_truth": 3,
+            "supporting_evidence": {
+                "loop_routes": [
+                    "Orange Line",
+                    "Pink Line",
+                    "Purple Line"
+                ]
+            },
+            "verified": true
+        },
+        {
+            "question_id": "NET_1023161937_Q06",
+            "dimension": "Dimension 4 - Interchange Reasoning",
+            "category": "invalid_transfer_trap",
+            "answer_type": "boolean",
+            "ground_truth": false,
+            "supporting_evidence": {
+                "station_name": "Hill Street",
+                "station_type": "regular",
+                "actual_routes": [
+                    "Orange Line"
+                ],
+                "queried_other_route": "Green Line"
+            },
+            "verified": true
+        }
+    ]
+}

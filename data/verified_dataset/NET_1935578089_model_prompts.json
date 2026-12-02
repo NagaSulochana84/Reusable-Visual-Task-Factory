@@ -1,0 +1,44 @@
+{
+    "network_id": "NET_1935578089",
+    "complexity_band": "easy",
+    "image_path": "data\\generated_images\\NET_1935578089.png",
+    "question_count": 6,
+    "questions": [
+        {
+            "question_id": "NET_1935578089_Q01",
+            "dimension": "Dimension 4 - Interchange Reasoning",
+            "question_text": "Can a passenger transfer between the Blue Line and the Yellow Line at 'North Point'?",
+            "expected_answer_type": "boolean"
+        },
+        {
+            "question_id": "NET_1935578089_Q02",
+            "dimension": "Dimension 11 - Alternative Route Reasoning",
+            "question_text": "Assuming all stations and lines are operating normally, what is the minimum number of line transfers required to travel from 'Cedar Cross' to 'Golden Square'?",
+            "expected_answer_type": "integer"
+        },
+        {
+            "question_id": "NET_1935578089_Q03",
+            "dimension": "Dimension 14 - Network Change and Failure Reasoning",
+            "question_text": "Suppose 'Golden Market' station is temporarily closed and trains cannot pass through it. Can a passenger still travel between 'Cedar Cross' and 'Golden Square' using an alternative path?",
+            "expected_answer_type": "boolean"
+        },
+        {
+            "question_id": "NET_1935578089_Q04",
+            "dimension": "Dimension 13 - Global Network Understanding",
+            "question_text": "How many metro lines on this map form closed circular loops?",
+            "expected_answer_type": "integer"
+        },
+        {
+            "question_id": "NET_1935578089_Q05",
+            "dimension": "Dimension 1 - Basic Visual Recognition",
+            "question_text": "How many distinct stations are located along the Red Line?",
+            "expected_answer_type": "integer"
+        },
+        {
+            "question_id": "NET_1935578089_Q06",
+            "dimension": "Dimension 2 - Connectivity Understanding",
+            "question_text": "Do the Orange Line and the Green Line connect at a shared interchange station?",
+            "expected_answer_type": "boolean"
+        }
+    ]
+}

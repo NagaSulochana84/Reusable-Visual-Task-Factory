@@ -1,0 +1,118 @@
+{
+    "network_id": "NET_598497081",
+    "network_seed": 598497081,
+    "qa_seed": 250811255,
+    "complexity_band": "medium",
+    "image_filename": "NET_598497081.png",
+    "question_count": 6,
+    "questions": [
+        {
+            "question_id": "NET_598497081_Q01",
+            "dimension": "Dimension 14 - Network Change and Failure Reasoning",
+            "category": "station_closure_reachability",
+            "question_text": "Suppose 'Silver Colony' station is temporarily closed and trains cannot pass through it. Can a passenger still travel between 'West Town' and 'Garden Junction' using an alternative path?",
+            "answer_type": "boolean",
+            "ground_truth": true,
+            "supporting_evidence": {
+                "closed_station": "Silver Colony",
+                "origin": "West Town",
+                "destination": "Garden Junction",
+                "is_graph_articulation_point": false,
+                "still_reachable": true
+            }
+        },
+        {
+            "question_id": "NET_598497081_Q02",
+            "dimension": "Dimension 15 - Combined Multi-Dimensional Reasoning",
+            "category": "combined_transfer_and_stop_count",
+            "question_text": "A passenger starts at 'Maple Harbor' on the Green Line, transfers at 'Royal Street' onto the Red Line, and travels to 'Cedar Harbor' taking the shortest segment along each line. How many total train stops (segments) does this journey take?",
+            "answer_type": "integer",
+            "ground_truth": 6,
+            "supporting_evidence": {
+                "origin": "Maple Harbor",
+                "transfer_station": "Royal Street",
+                "destination": "Cedar Harbor",
+                "start_line": "Green Line",
+                "end_line": "Red Line",
+                "station_sequence": [
+                    "Maple Harbor",
+                    "South Road",
+                    "Central Gardens",
+                    "Royal Street",
+                    "West Market",
+                    "Oak Estate",
+                    "Cedar Harbor"
+                ],
+                "total_segments": 6
+            }
+        },
+        {
+            "question_id": "NET_598497081_Q03",
+            "dimension": "Dimension 10 - Route Existence and Reachability",
+            "category": "unreachable_isolated_station",
+            "question_text": "Is it possible to travel from 'Silver Road' to 'Lake Circle' using the metro network?",
+            "answer_type": "boolean",
+            "ground_truth": false,
+            "supporting_evidence": {
+                "origin": "Silver Road",
+                "destination": "Lake Circle",
+                "reason": "Destination is an isolated station with no track connections."
+            }
+        },
+        {
+            "question_id": "NET_598497081_Q04",
+            "dimension": "Dimension 1 - Basic Visual Recognition",
+            "category": "visual_recognition_station_count",
+            "question_text": "How many distinct stations are located along the Green Line?",
+            "answer_type": "integer",
+            "ground_truth": 9,
+            "supporting_evidence": {
+                "route_id": "R03",
+                "route_name": "Green Line",
+                "is_loop": true,
+                "ordered_stations": [
+                    "South Road",
+                    "Central Gardens",
+                    "Royal Street",
+                    "Green Market",
+                    "Silver Colony",
+                    "Garden Junction",
+                    "West Estate",
+                    "Green Park",
+                    "Maple Harbor"
+                ]
+            }
+        },
+        {
+            "question_id": "NET_598497081_Q05",
+            "dimension": "Dimension 2 - Connectivity Understanding",
+            "category": "true_interchange_connection",
+            "question_text": "Do the Yellow Line and the Orange Line connect at a shared interchange station?",
+            "answer_type": "boolean",
+            "ground_truth": true,
+            "supporting_evidence": {
+                "route_a": "Yellow Line",
+                "route_b": "Orange Line",
+                "interchange_station": "Metro Heights"
+            }
+        },
+        {
+            "question_id": "NET_598497081_Q06",
+            "dimension": "Dimension 13 - Global Network Understanding",
+            "category": "global_isolated_stations",
+            "question_text": "Which stations on the map are completely isolated and not connected to any metro line?",
+            "answer_type": "list",
+            "ground_truth": [
+                "Lake Circle"
+            ],
+            "supporting_evidence": {
+                "isolated_station_ids": [
+                    "S043"
+                ],
+                "isolated_station_names": [
+                    "Lake Circle"
+                ]
+            }
+        }
+    ]
+}

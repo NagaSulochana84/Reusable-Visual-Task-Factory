@@ -1,0 +1,44 @@
+{
+    "network_id": "NET_3090927023",
+    "complexity_band": "medium",
+    "image_path": "data\\generated_images\\NET_3090927023.png",
+    "question_count": 6,
+    "questions": [
+        {
+            "question_id": "NET_3090927023_Q01",
+            "dimension": "Dimension 3 - Multi-Hop Tracing",
+            "question_text": "Following the Yellow Line directly from 'Lake Square' to 'Central Junction' along the shortest segment, how many intermediate stations lie strictly between them?",
+            "expected_answer_type": "integer"
+        },
+        {
+            "question_id": "NET_3090927023_Q02",
+            "dimension": "Dimension 10 - Route Existence and Reachability",
+            "question_text": "Is it possible to travel from 'Hill Cross' to 'Green Road' using the metro network?",
+            "expected_answer_type": "boolean"
+        },
+        {
+            "question_id": "NET_3090927023_Q03",
+            "dimension": "Dimension 1 - Basic Visual Recognition",
+            "question_text": "How many distinct stations are located along the Green Line?",
+            "expected_answer_type": "integer"
+        },
+        {
+            "question_id": "NET_3090927023_Q04",
+            "dimension": "Dimension 13 - Global Network Understanding",
+            "question_text": "Which stations on the map are completely isolated and not connected to any metro line?",
+            "expected_answer_type": "list"
+        },
+        {
+            "question_id": "NET_3090927023_Q05",
+            "dimension": "Dimension 14 - Network Change and Failure Reasoning",
+            "question_text": "Suppose 'Maple Harbor' station is temporarily closed and trains cannot pass through it. Can a passenger still travel between 'Maple Gardens' and 'Lake Town' using an alternative path?",
+            "expected_answer_type": "boolean"
+        },
+        {
+            "question_id": "NET_3090927023_Q06",
+            "dimension": "Dimension 9 - Interchange Reasoning",
+            "question_text": "Which metro lines intersect and allow transfers at 'Central Junction'?",
+            "expected_answer_type": "list"
+        }
+    ]
+}

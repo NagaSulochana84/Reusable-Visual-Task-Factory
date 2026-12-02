@@ -1,0 +1,123 @@
+{
+    "network_id": "NET_2855199303",
+    "network_seed": 2855199303,
+    "qa_seed": 718263808,
+    "complexity_band": "medium",
+    "image_filename": "NET_2855199303.png",
+    "question_count": 6,
+    "questions": [
+        {
+            "question_id": "NET_2855199303_Q01",
+            "dimension": "Dimension 1 - Basic Visual Recognition",
+            "category": "visual_recognition_station_count",
+            "question_text": "How many distinct stations are located along the Yellow Line?",
+            "answer_type": "integer",
+            "ground_truth": 12,
+            "supporting_evidence": {
+                "route_id": "R04",
+                "route_name": "Yellow Line",
+                "is_loop": false,
+                "ordered_stations": [
+                    "Oak Square",
+                    "West Valley",
+                    "East Bridge",
+                    "Cedar Street",
+                    "River Plaza",
+                    "Park Circle",
+                    "South Colony",
+                    "Royal Point",
+                    "Golden Gardens",
+                    "Oak Heights",
+                    "East Cross",
+                    "River Road"
+                ]
+            }
+        },
+        {
+            "question_id": "NET_2855199303_Q02",
+            "dimension": "Dimension 9 - Interchange Reasoning",
+            "category": "valid_interchange_lines",
+            "question_text": "Which metro lines intersect and allow transfers at 'Metro Junction'?",
+            "answer_type": "list",
+            "ground_truth": [
+                "Orange Line",
+                "Red Line"
+            ],
+            "supporting_evidence": {
+                "station_id": "S001",
+                "station_name": "Metro Junction",
+                "routes": [
+                    "Orange Line",
+                    "Red Line"
+                ]
+            }
+        },
+        {
+            "question_id": "NET_2855199303_Q03",
+            "dimension": "Dimension 13 - Global Network Understanding",
+            "category": "global_loop_identification",
+            "question_text": "How many metro lines on this map form closed circular loops?",
+            "answer_type": "integer",
+            "ground_truth": 1,
+            "supporting_evidence": {
+                "loop_routes": [
+                    "Green Line"
+                ]
+            }
+        },
+        {
+            "question_id": "NET_2855199303_Q04",
+            "dimension": "Dimension 2 - Connectivity Understanding",
+            "category": "true_interchange_connection",
+            "question_text": "Do the Blue Line and the Green Line connect at a shared interchange station?",
+            "answer_type": "boolean",
+            "ground_truth": true,
+            "supporting_evidence": {
+                "route_a": "Blue Line",
+                "route_b": "Green Line",
+                "interchange_station": "Central Point"
+            }
+        },
+        {
+            "question_id": "NET_2855199303_Q05",
+            "dimension": "Dimension 14 - Network Change and Failure Reasoning",
+            "category": "station_closure_reachability",
+            "question_text": "Suppose 'River Plaza' station is temporarily closed and trains cannot pass through it. Can a passenger still travel between 'Royal Valley' and 'Cedar Street' using an alternative path?",
+            "answer_type": "boolean",
+            "ground_truth": true,
+            "supporting_evidence": {
+                "closed_station": "River Plaza",
+                "origin": "Royal Valley",
+                "destination": "Cedar Street",
+                "is_graph_articulation_point": false,
+                "still_reachable": true
+            }
+        },
+        {
+            "question_id": "NET_2855199303_Q06",
+            "dimension": "Dimension 11 - Alternative Route Reasoning",
+            "category": "alternative_routes_and_transfers",
+            "question_text": "Assuming all stations and lines are operating normally, what is the minimum number of line transfers required to travel from 'River Road' to 'West Harbor'?",
+            "answer_type": "integer",
+            "ground_truth": 2,
+            "supporting_evidence": {
+                "origin": "River Road",
+                "destination": "West Harbor",
+                "optimal_station_path": [
+                    "River Road",
+                    "East Cross",
+                    "West Circle",
+                    "Metro Junction",
+                    "West Harbor"
+                ],
+                "routes_used": [
+                    "Yellow Line",
+                    "Orange Line",
+                    "Red Line"
+                ],
+                "total_stops": 4,
+                "multiple_simple_paths_exist": false
+            }
+        }
+    ]
+}

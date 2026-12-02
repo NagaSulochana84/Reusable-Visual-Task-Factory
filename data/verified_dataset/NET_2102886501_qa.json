@@ -1,0 +1,137 @@
+{
+    "network_id": "NET_2102886501",
+    "network_seed": 2102886501,
+    "qa_seed": 707428926,
+    "complexity_band": "hard",
+    "image_filename": "NET_2102886501.png",
+    "question_count": 6,
+    "questions": [
+        {
+            "question_id": "NET_2102886501_Q01",
+            "dimension": "Dimension 4 - Interchange Reasoning",
+            "category": "invalid_transfer_trap",
+            "question_text": "Can a passenger transfer between the Red Line and the Brown Line at 'River Valley'?",
+            "answer_type": "boolean",
+            "ground_truth": false,
+            "supporting_evidence": {
+                "station_name": "River Valley",
+                "station_type": "regular",
+                "actual_routes": [
+                    "Red Line"
+                ],
+                "queried_other_route": "Brown Line"
+            }
+        },
+        {
+            "question_id": "NET_2102886501_Q02",
+            "dimension": "Dimension 13 - Global Network Understanding",
+            "category": "global_loop_identification",
+            "question_text": "How many metro lines on this map form closed circular loops?",
+            "answer_type": "integer",
+            "ground_truth": 2,
+            "supporting_evidence": {
+                "loop_routes": [
+                    "Blue Line",
+                    "Red Line"
+                ]
+            }
+        },
+        {
+            "question_id": "NET_2102886501_Q03",
+            "dimension": "Dimension 15 - Combined Multi-Dimensional Reasoning",
+            "category": "combined_transfer_and_stop_count",
+            "question_text": "A passenger starts at 'Park Town' on the Pink Line, transfers at 'Metro Road' onto the Yellow Line, and travels to 'West Gardens' taking the shortest segment along each line. How many total train stops (segments) does this journey take?",
+            "answer_type": "integer",
+            "ground_truth": 4,
+            "supporting_evidence": {
+                "origin": "Park Town",
+                "transfer_station": "Metro Road",
+                "destination": "West Gardens",
+                "start_line": "Pink Line",
+                "end_line": "Yellow Line",
+                "station_sequence": [
+                    "Park Town",
+                    "Metro Road",
+                    "Lake Harbor",
+                    "Central Harbor",
+                    "West Gardens"
+                ],
+                "total_segments": 4
+            }
+        },
+        {
+            "question_id": "NET_2102886501_Q04",
+            "dimension": "Dimension 11 - Alternative Route Reasoning",
+            "category": "alternative_routes_and_transfers",
+            "question_text": "Assuming all stations and lines are operating normally, what is the minimum number of line transfers required to travel from 'Maple Bridge' to 'South Valley'?",
+            "answer_type": "integer",
+            "ground_truth": 2,
+            "supporting_evidence": {
+                "origin": "Maple Bridge",
+                "destination": "South Valley",
+                "optimal_station_path": [
+                    "Maple Bridge",
+                    "Crystal Center",
+                    "Garden Road",
+                    "Green Road",
+                    "Oak Square",
+                    "Green Point",
+                    "South Valley"
+                ],
+                "routes_used": [
+                    "Blue Line",
+                    "Purple Line",
+                    "Green Line"
+                ],
+                "total_stops": 6,
+                "multiple_simple_paths_exist": true
+            }
+        },
+        {
+            "question_id": "NET_2102886501_Q05",
+            "dimension": "Dimension 14 - Network Change and Failure Reasoning",
+            "category": "station_closure_reachability",
+            "question_text": "Suppose 'Crystal Center' station is temporarily closed and trains cannot pass through it. Can a passenger still travel between 'Silver Junction' and 'Hill Plaza' using an alternative path?",
+            "answer_type": "boolean",
+            "ground_truth": true,
+            "supporting_evidence": {
+                "closed_station": "Crystal Center",
+                "origin": "Silver Junction",
+                "destination": "Hill Plaza",
+                "is_graph_articulation_point": false,
+                "still_reachable": true
+            }
+        },
+        {
+            "question_id": "NET_2102886501_Q06",
+            "dimension": "Dimension 3 - Multi-Hop Tracing",
+            "category": "multihop_intermediate_stop_count",
+            "question_text": "Following the Brown Line directly from 'East Nagar' to 'Grand Valley' along the shortest segment, how many intermediate stations lie strictly between them?",
+            "answer_type": "integer",
+            "ground_truth": 16,
+            "supporting_evidence": {
+                "route_name": "Brown Line",
+                "start_station": "East Nagar",
+                "end_station": "Grand Valley",
+                "intermediate_stations": [
+                    "Grand Center",
+                    "Oak Plaza",
+                    "River Junction",
+                    "Garden Nagar",
+                    "Golden Nagar",
+                    "North Square",
+                    "Lake Estate",
+                    "Maple Circle",
+                    "Garden Estate",
+                    "Silver Square",
+                    "Crystal Plaza",
+                    "Garden Market",
+                    "West Plaza",
+                    "Oak Colony",
+                    "Green Square",
+                    "Metro Estate"
+                ]
+            }
+        }
+    ]
+}

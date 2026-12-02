@@ -1,0 +1,414 @@
+{
+    "provider": "gemini",
+    "model_name": "gemini-3.1-flash-lite",
+    "scope": "full_benchmark",
+    "evaluated_at_utc": "2026-11-30T17:05:05.950172+00:00",
+    "task_count": 36,
+    "predictions": [
+        {
+            "question_id": "NET_1474533639_Q01",
+            "network_id": "NET_1474533639",
+            "complexity_band": "hard",
+            "dimension": "Dimension 3 - Multi-Hop Tracing",
+            "expected_answer_type": "integer",
+            "predicted_answer": 0,
+            "model_reasoning": "Tracing the Blue Line (Loop) from 'Lake Square' towards 'Hill Point': Lake Square -> South Market -> Silver Road -> Hill Point (no intermediate stations strictly between them).",
+            "raw_response": "{\n  \"NET_1474533639_Q01\": {\n    \"reasoning\": \"Tracing the Blue Line (Loop) from 'Lake Square' towards 'Hill Point': Lake Square -> South Market -> Silver Road -> Hill Point (no intermediate stations strictly between them).\",\n    \"answer\": 0\n  },\n  \"NET_1474533639_Q02\": {\n    \"reasoning\": \"Looking at 'Garden Valley' in the upper middle area, the brown line connects Maple Market and Garden Valley, continuing to River Valley.\",\n    \"answer\": \"Brown Line\"\n  },\n  \"NET_1474533639_Q03\": {\n    \"reasoning\": \"Looking at 'Park Market', it lies on the Blue Line and Purple Line, but there is no Green Line station at Park Market (Green Line is at the bottom). Thus no transfer.\",\n    \"answer\": false\n  },\n  \"NET_1474533639_Q04\": {\n    \"reasoning\": \"North Market is on the Green Line. To reach Maple Market (served by Brown and Yellow), take Green Line to Grand Circle, transfer to Purple Line to Crystal Market, transfer to Blue Line or Orange/Yellow? Let's check: North Market -> Grand Circle (Green) -> Crystal Market (Purple) -> Maple Estate (Blue/Yellow). Transfers: Green -> Purple -> Blue/Yellow (2 transfers).\",\n    \"answer\": 2\n  },\n  \"NET_1474533639_Q05\": {\n    \"reasoning\": \"South Plaza and Metro Heights are both connected directly via the Orange Line (South Plaza -> South Square -> Metro Heights). If South Square is closed, the Orange Line segment between South Plaza and Metro Heights is blocked. Are there other lines connecting South Plaza and Metro Heights? South Plaza is on Brown and Orange. Metro Heights is on Orange. No other line serves Metro Heights.\",\n    \"answer\": false\n  },\n  \"NET_1474533639_Q06\": {\n    \"reasoning\": \"The legend explicitly labels 'Blue Line (Loop)' as a loop. Checking other lines: Red, Green, Yellow, Orange, Purple, Brown, Pink are all open-ended lines.\",\n    \"answer\": 1\n  }\n}",
+            "latency_seconds": 12.987
+        },
+        {
+            "question_id": "NET_1474533639_Q02",
+            "network_id": "NET_1474533639",
+            "complexity_band": "hard",
+            "dimension": "Dimension 1 - Basic Visual Recognition",
+            "expected_answer_type": "string",
+            "predicted_answer": "Brown Line",
+            "model_reasoning": "Looking at 'Garden Valley' in the upper middle area, the brown line connects Maple Market and Garden Valley, continuing to River Valley.",
+            "raw_response": "{\n  \"NET_1474533639_Q01\": {\n    \"reasoning\": \"Tracing the Blue Line (Loop) from 'Lake Square' towards 'Hill Point': Lake Square -> South Market -> Silver Road -> Hill Point (no intermediate stations strictly between them).\",\n    \"answer\": 0\n  },\n  \"NET_1474533639_Q02\": {\n    \"reasoning\": \"Looking at 'Garden Valley' in the upper middle area, the brown line connects Maple Market and Garden Valley, continuing to River Valley.\",\n    \"answer\": \"Brown Line\"\n  },\n  \"NET_1474533639_Q03\": {\n    \"reasoning\": \"Looking at 'Park Market', it lies on the Blue Line and Purple Line, but there is no Green Line station at Park Market (Green Line is at the bottom). Thus no transfer.\",\n    \"answer\": false\n  },\n  \"NET_1474533639_Q04\": {\n    \"reasoning\": \"North Market is on the Green Line. To reach Maple Market (served by Brown and Yellow), take Green Line to Grand Circle, transfer to Purple Line to Crystal Market, transfer to Blue Line or Orange/Yellow? Let's check: North Market -> Grand Circle (Green) -> Crystal Market (Purple) -> Maple Estate (Blue/Yellow). Transfers: Green -> Purple -> Blue/Yellow (2 transfers).\",\n    \"answer\": 2\n  },\n  \"NET_1474533639_Q05\": {\n    \"reasoning\": \"South Plaza and Metro Heights are both connected directly via the Orange Line (South Plaza -> South Square -> Metro Heights). If South Square is closed, the Orange Line segment between South Plaza and Metro Heights is blocked. Are there other lines connecting South Plaza and Metro Heights? South Plaza is on Brown and Orange. Metro Heights is on Orange. No other line serves Metro Heights.\",\n    \"answer\": false\n  },\n  \"NET_1474533639_Q06\": {\n    \"reasoning\": \"The legend explicitly labels 'Blue Line (Loop)' as a loop. Checking other lines: Red, Green, Yellow, Orange, Purple, Brown, Pink are all open-ended lines.\",\n    \"answer\": 1\n  }\n}",
+            "latency_seconds": 12.987
+        },
+        {
+            "question_id": "NET_1474533639_Q03",
+            "network_id": "NET_1474533639",
+            "complexity_band": "hard",
+            "dimension": "Dimension 4 - Interchange Reasoning",
+            "expected_answer_type": "boolean",
+            "predicted_answer": false,
+            "model_reasoning": "Looking at 'Park Market', it lies on the Blue Line and Purple Line, but there is no Green Line station at Park Market (Green Line is at the bottom). Thus no transfer.",
+            "raw_response": "{\n  \"NET_1474533639_Q01\": {\n    \"reasoning\": \"Tracing the Blue Line (Loop) from 'Lake Square' towards 'Hill Point': Lake Square -> South Market -> Silver Road -> Hill Point (no intermediate stations strictly between them).\",\n    \"answer\": 0\n  },\n  \"NET_1474533639_Q02\": {\n    \"reasoning\": \"Looking at 'Garden Valley' in the upper middle area, the brown line connects Maple Market and Garden Valley, continuing to River Valley.\",\n    \"answer\": \"Brown Line\"\n  },\n  \"NET_1474533639_Q03\": {\n    \"reasoning\": \"Looking at 'Park Market', it lies on the Blue Line and Purple Line, but there is no Green Line station at Park Market (Green Line is at the bottom). Thus no transfer.\",\n    \"answer\": false\n  },\n  \"NET_1474533639_Q04\": {\n    \"reasoning\": \"North Market is on the Green Line. To reach Maple Market (served by Brown and Yellow), take Green Line to Grand Circle, transfer to Purple Line to Crystal Market, transfer to Blue Line or Orange/Yellow? Let's check: North Market -> Grand Circle (Green) -> Crystal Market (Purple) -> Maple Estate (Blue/Yellow). Transfers: Green -> Purple -> Blue/Yellow (2 transfers).\",\n    \"answer\": 2\n  },\n  \"NET_1474533639_Q05\": {\n    \"reasoning\": \"South Plaza and Metro Heights are both connected directly via the Orange Line (South Plaza -> South Square -> Metro Heights). If South Square is closed, the Orange Line segment between South Plaza and Metro Heights is blocked. Are there other lines connecting South Plaza and Metro Heights? South Plaza is on Brown and Orange. Metro Heights is on Orange. No other line serves Metro Heights.\",\n    \"answer\": false\n  },\n  \"NET_1474533639_Q06\": {\n    \"reasoning\": \"The legend explicitly labels 'Blue Line (Loop)' as a loop. Checking other lines: Red, Green, Yellow, Orange, Purple, Brown, Pink are all open-ended lines.\",\n    \"answer\": 1\n  }\n}",
+            "latency_seconds": 12.987
+        },
+        {
+            "question_id": "NET_1474533639_Q04",
+            "network_id": "NET_1474533639",
+            "complexity_band": "hard",
+            "dimension": "Dimension 11 - Alternative Route Reasoning",
+            "expected_answer_type": "integer",
+            "predicted_answer": 2,
+            "model_reasoning": "North Market is on the Green Line. To reach Maple Market (served by Brown and Yellow), take Green Line to Grand Circle, transfer to Purple Line to Crystal Market, transfer to Blue Line or Orange/Yellow? Let's check: North Market -> Grand Circle (Green) -> Crystal Market (Purple) -> Maple Estate (Blue/Yellow). Transfers: Green -> Purple -> Blue/Yellow (2 transfers).",
+            "raw_response": "{\n  \"NET_1474533639_Q01\": {\n    \"reasoning\": \"Tracing the Blue Line (Loop) from 'Lake Square' towards 'Hill Point': Lake Square -> South Market -> Silver Road -> Hill Point (no intermediate stations strictly between them).\",\n    \"answer\": 0\n  },\n  \"NET_1474533639_Q02\": {\n    \"reasoning\": \"Looking at 'Garden Valley' in the upper middle area, the brown line connects Maple Market and Garden Valley, continuing to River Valley.\",\n    \"answer\": \"Brown Line\"\n  },\n  \"NET_1474533639_Q03\": {\n    \"reasoning\": \"Looking at 'Park Market', it lies on the Blue Line and Purple Line, but there is no Green Line station at Park Market (Green Line is at the bottom). Thus no transfer.\",\n    \"answer\": false\n  },\n  \"NET_1474533639_Q04\": {\n    \"reasoning\": \"North Market is on the Green Line. To reach Maple Market (served by Brown and Yellow), take Green Line to Grand Circle, transfer to Purple Line to Crystal Market, transfer to Blue Line or Orange/Yellow? Let's check: North Market -> Grand Circle (Green) -> Crystal Market (Purple) -> Maple Estate (Blue/Yellow). Transfers: Green -> Purple -> Blue/Yellow (2 transfers).\",\n    \"answer\": 2\n  },\n  \"NET_1474533639_Q05\": {\n    \"reasoning\": \"South Plaza and Metro Heights are both connected directly via the Orange Line (South Plaza -> South Square -> Metro Heights). If South Square is closed, the Orange Line segment between South Plaza and Metro Heights is blocked. Are there other lines connecting South Plaza and Metro Heights? South Plaza is on Brown and Orange. Metro Heights is on Orange. No other line serves Metro Heights.\",\n    \"answer\": false\n  },\n  \"NET_1474533639_Q06\": {\n    \"reasoning\": \"The legend explicitly labels 'Blue Line (Loop)' as a loop. Checking other lines: Red, Green, Yellow, Orange, Purple, Brown, Pink are all open-ended lines.\",\n    \"answer\": 1\n  }\n}",
+            "latency_seconds": 12.987
+        },
+        {
+            "question_id": "NET_1474533639_Q05",
+            "network_id": "NET_1474533639",
+            "complexity_band": "hard",
+            "dimension": "Dimension 14 - Network Change and Failure Reasoning",
+            "expected_answer_type": "boolean",
+            "predicted_answer": false,
+            "model_reasoning": "South Plaza and Metro Heights are both connected directly via the Orange Line (South Plaza -> South Square -> Metro Heights). If South Square is closed, the Orange Line segment between South Plaza and Metro Heights is blocked. Are there other lines connecting South Plaza and Metro Heights? South Plaza is on Brown and Orange. Metro Heights is on Orange. No other line serves Metro Heights.",
+            "raw_response": "{\n  \"NET_1474533639_Q01\": {\n    \"reasoning\": \"Tracing the Blue Line (Loop) from 'Lake Square' towards 'Hill Point': Lake Square -> South Market -> Silver Road -> Hill Point (no intermediate stations strictly between them).\",\n    \"answer\": 0\n  },\n  \"NET_1474533639_Q02\": {\n    \"reasoning\": \"Looking at 'Garden Valley' in the upper middle area, the brown line connects Maple Market and Garden Valley, continuing to River Valley.\",\n    \"answer\": \"Brown Line\"\n  },\n  \"NET_1474533639_Q03\": {\n    \"reasoning\": \"Looking at 'Park Market', it lies on the Blue Line and Purple Line, but there is no Green Line station at Park Market (Green Line is at the bottom). Thus no transfer.\",\n    \"answer\": false\n  },\n  \"NET_1474533639_Q04\": {\n    \"reasoning\": \"North Market is on the Green Line. To reach Maple Market (served by Brown and Yellow), take Green Line to Grand Circle, transfer to Purple Line to Crystal Market, transfer to Blue Line or Orange/Yellow? Let's check: North Market -> Grand Circle (Green) -> Crystal Market (Purple) -> Maple Estate (Blue/Yellow). Transfers: Green -> Purple -> Blue/Yellow (2 transfers).\",\n    \"answer\": 2\n  },\n  \"NET_1474533639_Q05\": {\n    \"reasoning\": \"South Plaza and Metro Heights are both connected directly via the Orange Line (South Plaza -> South Square -> Metro Heights). If South Square is closed, the Orange Line segment between South Plaza and Metro Heights is blocked. Are there other lines connecting South Plaza and Metro Heights? South Plaza is on Brown and Orange. Metro Heights is on Orange. No other line serves Metro Heights.\",\n    \"answer\": false\n  },\n  \"NET_1474533639_Q06\": {\n    \"reasoning\": \"The legend explicitly labels 'Blue Line (Loop)' as a loop. Checking other lines: Red, Green, Yellow, Orange, Purple, Brown, Pink are all open-ended lines.\",\n    \"answer\": 1\n  }\n}",
+            "latency_seconds": 12.987
+        },
+        {
+            "question_id": "NET_1474533639_Q06",
+            "network_id": "NET_1474533639",
+            "complexity_band": "hard",
+            "dimension": "Dimension 13 - Global Network Understanding",
+            "expected_answer_type": "integer",
+            "predicted_answer": 1,
+            "model_reasoning": "The legend explicitly labels 'Blue Line (Loop)' as a loop. Checking other lines: Red, Green, Yellow, Orange, Purple, Brown, Pink are all open-ended lines.",
+            "raw_response": "{\n  \"NET_1474533639_Q01\": {\n    \"reasoning\": \"Tracing the Blue Line (Loop) from 'Lake Square' towards 'Hill Point': Lake Square -> South Market -> Silver Road -> Hill Point (no intermediate stations strictly between them).\",\n    \"answer\": 0\n  },\n  \"NET_1474533639_Q02\": {\n    \"reasoning\": \"Looking at 'Garden Valley' in the upper middle area, the brown line connects Maple Market and Garden Valley, continuing to River Valley.\",\n    \"answer\": \"Brown Line\"\n  },\n  \"NET_1474533639_Q03\": {\n    \"reasoning\": \"Looking at 'Park Market', it lies on the Blue Line and Purple Line, but there is no Green Line station at Park Market (Green Line is at the bottom). Thus no transfer.\",\n    \"answer\": false\n  },\n  \"NET_1474533639_Q04\": {\n    \"reasoning\": \"North Market is on the Green Line. To reach Maple Market (served by Brown and Yellow), take Green Line to Grand Circle, transfer to Purple Line to Crystal Market, transfer to Blue Line or Orange/Yellow? Let's check: North Market -> Grand Circle (Green) -> Crystal Market (Purple) -> Maple Estate (Blue/Yellow). Transfers: Green -> Purple -> Blue/Yellow (2 transfers).\",\n    \"answer\": 2\n  },\n  \"NET_1474533639_Q05\": {\n    \"reasoning\": \"South Plaza and Metro Heights are both connected directly via the Orange Line (South Plaza -> South Square -> Metro Heights). If South Square is closed, the Orange Line segment between South Plaza and Metro Heights is blocked. Are there other lines connecting South Plaza and Metro Heights? South Plaza is on Brown and Orange. Metro Heights is on Orange. No other line serves Metro Heights.\",\n    \"answer\": false\n  },\n  \"NET_1474533639_Q06\": {\n    \"reasoning\": \"The legend explicitly labels 'Blue Line (Loop)' as a loop. Checking other lines: Red, Green, Yellow, Orange, Purple, Brown, Pink are all open-ended lines.\",\n    \"answer\": 1\n  }\n}",
+            "latency_seconds": 12.987
+        },
+        {
+            "question_id": "NET_2356971911_Q01",
+            "network_id": "NET_2356971911",
+            "complexity_band": "medium",
+            "dimension": "Dimension 2 - Connectivity Understanding",
+            "expected_answer_type": "boolean",
+            "predicted_answer": false,
+            "model_reasoning": "Tracing the Yellow Line and the Green Line, they cross near South Gardens / Grand Nagar Junction, but there is no interchange marker connecting them directly.",
+            "raw_response": "{\n  \"NET_2356971911_Q01\": {\n    \"reasoning\": \"Tracing the Yellow Line and the Green Line, they cross near South Gardens / Grand Nagar Junction, but there is no interchange marker connecting them directly.\",\n    \"answer\": false\n  },\n  \"NET_2356971911_Q02\": {\n    \"reasoning\": \"Following the Yellow Line from Metro Heights: Green Harbor, Park Cross, Crystal Point, South Gardens, Park Plaza, Golden Junction, Golden Market, to Lake Heights. The intermediate stations strictly between them are Green Harbor, Park Cross, Crystal Point, South Gardens, Park Plaza, Golden Junction, and Golden Market, making 7 intermediate stations.\",\n    \"answer\": 7\n  },\n  \"NET_2356971911_Q03\": {\n    \"reasoning\": \"From Cedar Colony on the Purple Line to Central Bridge: Cedar Colony -> Oak Junction -> Central Circle -> Golden Junction -> Central Bridge (4 stops on Purple Line). From Central Bridge on the Blue Line to Hill Road: Central Bridge -> Hill Road (1 stop on Blue Line). Total stops = 4 + 1 = 5.\",\n    \"answer\": 5\n  },\n  \"NET_2356971911_Q04\": {\n    \"reasoning\": \"Counting all stations on the Orange Line from Hill Harbor to South Town and branching to Garden Point / Park Point: Hill Harbor, South Park, Cedar Road, Hill Gardens, Oak Valley, South Town, Garden Point, Park Point. Total is 8 stations.\",\n    \"answer\": 8\n  },\n  \"NET_2356971911_Q05\": {\n    \"reasoning\": \"According to the legend, the Red Line (Loop) and Blue Line (Loop) are designated as loops. That's 2 loop lines.\",\n    \"answer\": 2\n  },\n  \"NET_2356971911_Q06\": {\n    \"reasoning\": \"Crystal Point is on the Yellow Line. Grand Nagar is on the Green Line. The Yellow Line and Green Line do not intersect at an interchange station directly. Crystal Point -> South Gardens (Yellow Line) -> transfer to Green Line -> Grand Nagar. Thus, 1 transfer is required.\",\n    \"answer\": 1\n  }\n}",
+            "latency_seconds": 2.464
+        },
+        {
+            "question_id": "NET_2356971911_Q02",
+            "network_id": "NET_2356971911",
+            "complexity_band": "medium",
+            "dimension": "Dimension 3 - Multi-Hop Tracing",
+            "expected_answer_type": "integer",
+            "predicted_answer": 7,
+            "model_reasoning": "Following the Yellow Line from Metro Heights: Green Harbor, Park Cross, Crystal Point, South Gardens, Park Plaza, Golden Junction, Golden Market, to Lake Heights. The intermediate stations strictly between them are Green Harbor, Park Cross, Crystal Point, South Gardens, Park Plaza, Golden Junction, and Golden Market, making 7 intermediate stations.",
+            "raw_response": "{\n  \"NET_2356971911_Q01\": {\n    \"reasoning\": \"Tracing the Yellow Line and the Green Line, they cross near South Gardens / Grand Nagar Junction, but there is no interchange marker connecting them directly.\",\n    \"answer\": false\n  },\n  \"NET_2356971911_Q02\": {\n    \"reasoning\": \"Following the Yellow Line from Metro Heights: Green Harbor, Park Cross, Crystal Point, South Gardens, Park Plaza, Golden Junction, Golden Market, to Lake Heights. The intermediate stations strictly between them are Green Harbor, Park Cross, Crystal Point, South Gardens, Park Plaza, Golden Junction, and Golden Market, making 7 intermediate stations.\",\n    \"answer\": 7\n  },\n  \"NET_2356971911_Q03\": {\n    \"reasoning\": \"From Cedar Colony on the Purple Line to Central Bridge: Cedar Colony -> Oak Junction -> Central Circle -> Golden Junction -> Central Bridge (4 stops on Purple Line). From Central Bridge on the Blue Line to Hill Road: Central Bridge -> Hill Road (1 stop on Blue Line). Total stops = 4 + 1 = 5.\",\n    \"answer\": 5\n  },\n  \"NET_2356971911_Q04\": {\n    \"reasoning\": \"Counting all stations on the Orange Line from Hill Harbor to South Town and branching to Garden Point / Park Point: Hill Harbor, South Park, Cedar Road, Hill Gardens, Oak Valley, South Town, Garden Point, Park Point. Total is 8 stations.\",\n    \"answer\": 8\n  },\n  \"NET_2356971911_Q05\": {\n    \"reasoning\": \"According to the legend, the Red Line (Loop) and Blue Line (Loop) are designated as loops. That's 2 loop lines.\",\n    \"answer\": 2\n  },\n  \"NET_2356971911_Q06\": {\n    \"reasoning\": \"Crystal Point is on the Yellow Line. Grand Nagar is on the Green Line. The Yellow Line and Green Line do not intersect at an interchange station directly. Crystal Point -> South Gardens (Yellow Line) -> transfer to Green Line -> Grand Nagar. Thus, 1 transfer is required.\",\n    \"answer\": 1\n  }\n}",
+            "latency_seconds": 2.464
+        },
+        {
+            "question_id": "NET_2356971911_Q03",
+            "network_id": "NET_2356971911",
+            "complexity_band": "medium",
+            "dimension": "Dimension 15 - Combined Multi-Dimensional Reasoning",
+            "expected_answer_type": "integer",
+            "predicted_answer": 5,
+            "model_reasoning": "From Cedar Colony on the Purple Line to Central Bridge: Cedar Colony -> Oak Junction -> Central Circle -> Golden Junction -> Central Bridge (4 stops on Purple Line). From Central Bridge on the Blue Line to Hill Road: Central Bridge -> Hill Road (1 stop on Blue Line). Total stops = 4 + 1 = 5.",
+            "raw_response": "{\n  \"NET_2356971911_Q01\": {\n    \"reasoning\": \"Tracing the Yellow Line and the Green Line, they cross near South Gardens / Grand Nagar Junction, but there is no interchange marker connecting them directly.\",\n    \"answer\": false\n  },\n  \"NET_2356971911_Q02\": {\n    \"reasoning\": \"Following the Yellow Line from Metro Heights: Green Harbor, Park Cross, Crystal Point, South Gardens, Park Plaza, Golden Junction, Golden Market, to Lake Heights. The intermediate stations strictly between them are Green Harbor, Park Cross, Crystal Point, South Gardens, Park Plaza, Golden Junction, and Golden Market, making 7 intermediate stations.\",\n    \"answer\": 7\n  },\n  \"NET_2356971911_Q03\": {\n    \"reasoning\": \"From Cedar Colony on the Purple Line to Central Bridge: Cedar Colony -> Oak Junction -> Central Circle -> Golden Junction -> Central Bridge (4 stops on Purple Line). From Central Bridge on the Blue Line to Hill Road: Central Bridge -> Hill Road (1 stop on Blue Line). Total stops = 4 + 1 = 5.\",\n    \"answer\": 5\n  },\n  \"NET_2356971911_Q04\": {\n    \"reasoning\": \"Counting all stations on the Orange Line from Hill Harbor to South Town and branching to Garden Point / Park Point: Hill Harbor, South Park, Cedar Road, Hill Gardens, Oak Valley, South Town, Garden Point, Park Point. Total is 8 stations.\",\n    \"answer\": 8\n  },\n  \"NET_2356971911_Q05\": {\n    \"reasoning\": \"According to the legend, the Red Line (Loop) and Blue Line (Loop) are designated as loops. That's 2 loop lines.\",\n    \"answer\": 2\n  },\n  \"NET_2356971911_Q06\": {\n    \"reasoning\": \"Crystal Point is on the Yellow Line. Grand Nagar is on the Green Line. The Yellow Line and Green Line do not intersect at an interchange station directly. Crystal Point -> South Gardens (Yellow Line) -> transfer to Green Line -> Grand Nagar. Thus, 1 transfer is required.\",\n    \"answer\": 1\n  }\n}",
+            "latency_seconds": 2.464
+        },
+        {
+            "question_id": "NET_2356971911_Q04",
+            "network_id": "NET_2356971911",
+            "complexity_band": "medium",
+            "dimension": "Dimension 1 - Basic Visual Recognition",
+            "expected_answer_type": "integer",
+            "predicted_answer": 8,
+            "model_reasoning": "Counting all stations on the Orange Line from Hill Harbor to South Town and branching to Garden Point / Park Point: Hill Harbor, South Park, Cedar Road, Hill Gardens, Oak Valley, South Town, Garden Point, Park Point. Total is 8 stations.",
+            "raw_response": "{\n  \"NET_2356971911_Q01\": {\n    \"reasoning\": \"Tracing the Yellow Line and the Green Line, they cross near South Gardens / Grand Nagar Junction, but there is no interchange marker connecting them directly.\",\n    \"answer\": false\n  },\n  \"NET_2356971911_Q02\": {\n    \"reasoning\": \"Following the Yellow Line from Metro Heights: Green Harbor, Park Cross, Crystal Point, South Gardens, Park Plaza, Golden Junction, Golden Market, to Lake Heights. The intermediate stations strictly between them are Green Harbor, Park Cross, Crystal Point, South Gardens, Park Plaza, Golden Junction, and Golden Market, making 7 intermediate stations.\",\n    \"answer\": 7\n  },\n  \"NET_2356971911_Q03\": {\n    \"reasoning\": \"From Cedar Colony on the Purple Line to Central Bridge: Cedar Colony -> Oak Junction -> Central Circle -> Golden Junction -> Central Bridge (4 stops on Purple Line). From Central Bridge on the Blue Line to Hill Road: Central Bridge -> Hill Road (1 stop on Blue Line). Total stops = 4 + 1 = 5.\",\n    \"answer\": 5\n  },\n  \"NET_2356971911_Q04\": {\n    \"reasoning\": \"Counting all stations on the Orange Line from Hill Harbor to South Town and branching to Garden Point / Park Point: Hill Harbor, South Park, Cedar Road, Hill Gardens, Oak Valley, South Town, Garden Point, Park Point. Total is 8 stations.\",\n    \"answer\": 8\n  },\n  \"NET_2356971911_Q05\": {\n    \"reasoning\": \"According to the legend, the Red Line (Loop) and Blue Line (Loop) are designated as loops. That's 2 loop lines.\",\n    \"answer\": 2\n  },\n  \"NET_2356971911_Q06\": {\n    \"reasoning\": \"Crystal Point is on the Yellow Line. Grand Nagar is on the Green Line. The Yellow Line and Green Line do not intersect at an interchange station directly. Crystal Point -> South Gardens (Yellow Line) -> transfer to Green Line -> Grand Nagar. Thus, 1 transfer is required.\",\n    \"answer\": 1\n  }\n}",
+            "latency_seconds": 2.464
+        },
+        {
+            "question_id": "NET_2356971911_Q05",
+            "network_id": "NET_2356971911",
+            "complexity_band": "medium",
+            "dimension": "Dimension 13 - Global Network Understanding",
+            "expected_answer_type": "integer",
+            "predicted_answer": 2,
+            "model_reasoning": "According to the legend, the Red Line (Loop) and Blue Line (Loop) are designated as loops. That's 2 loop lines.",
+            "raw_response": "{\n  \"NET_2356971911_Q01\": {\n    \"reasoning\": \"Tracing the Yellow Line and the Green Line, they cross near South Gardens / Grand Nagar Junction, but there is no interchange marker connecting them directly.\",\n    \"answer\": false\n  },\n  \"NET_2356971911_Q02\": {\n    \"reasoning\": \"Following the Yellow Line from Metro Heights: Green Harbor, Park Cross, Crystal Point, South Gardens, Park Plaza, Golden Junction, Golden Market, to Lake Heights. The intermediate stations strictly between them are Green Harbor, Park Cross, Crystal Point, South Gardens, Park Plaza, Golden Junction, and Golden Market, making 7 intermediate stations.\",\n    \"answer\": 7\n  },\n  \"NET_2356971911_Q03\": {\n    \"reasoning\": \"From Cedar Colony on the Purple Line to Central Bridge: Cedar Colony -> Oak Junction -> Central Circle -> Golden Junction -> Central Bridge (4 stops on Purple Line). From Central Bridge on the Blue Line to Hill Road: Central Bridge -> Hill Road (1 stop on Blue Line). Total stops = 4 + 1 = 5.\",\n    \"answer\": 5\n  },\n  \"NET_2356971911_Q04\": {\n    \"reasoning\": \"Counting all stations on the Orange Line from Hill Harbor to South Town and branching to Garden Point / Park Point: Hill Harbor, South Park, Cedar Road, Hill Gardens, Oak Valley, South Town, Garden Point, Park Point. Total is 8 stations.\",\n    \"answer\": 8\n  },\n  \"NET_2356971911_Q05\": {\n    \"reasoning\": \"According to the legend, the Red Line (Loop) and Blue Line (Loop) are designated as loops. That's 2 loop lines.\",\n    \"answer\": 2\n  },\n  \"NET_2356971911_Q06\": {\n    \"reasoning\": \"Crystal Point is on the Yellow Line. Grand Nagar is on the Green Line. The Yellow Line and Green Line do not intersect at an interchange station directly. Crystal Point -> South Gardens (Yellow Line) -> transfer to Green Line -> Grand Nagar. Thus, 1 transfer is required.\",\n    \"answer\": 1\n  }\n}",
+            "latency_seconds": 2.464
+        },
+        {
+            "question_id": "NET_2356971911_Q06",
+            "network_id": "NET_2356971911",
+            "complexity_band": "medium",
+            "dimension": "Dimension 11 - Alternative Route Reasoning",
+            "expected_answer_type": "integer",
+            "predicted_answer": 1,
+            "model_reasoning": "Crystal Point is on the Yellow Line. Grand Nagar is on the Green Line. The Yellow Line and Green Line do not intersect at an interchange station directly. Crystal Point -> South Gardens (Yellow Line) -> transfer to Green Line -> Grand Nagar. Thus, 1 transfer is required.",
+            "raw_response": "{\n  \"NET_2356971911_Q01\": {\n    \"reasoning\": \"Tracing the Yellow Line and the Green Line, they cross near South Gardens / Grand Nagar Junction, but there is no interchange marker connecting them directly.\",\n    \"answer\": false\n  },\n  \"NET_2356971911_Q02\": {\n    \"reasoning\": \"Following the Yellow Line from Metro Heights: Green Harbor, Park Cross, Crystal Point, South Gardens, Park Plaza, Golden Junction, Golden Market, to Lake Heights. The intermediate stations strictly between them are Green Harbor, Park Cross, Crystal Point, South Gardens, Park Plaza, Golden Junction, and Golden Market, making 7 intermediate stations.\",\n    \"answer\": 7\n  },\n  \"NET_2356971911_Q03\": {\n    \"reasoning\": \"From Cedar Colony on the Purple Line to Central Bridge: Cedar Colony -> Oak Junction -> Central Circle -> Golden Junction -> Central Bridge (4 stops on Purple Line). From Central Bridge on the Blue Line to Hill Road: Central Bridge -> Hill Road (1 stop on Blue Line). Total stops = 4 + 1 = 5.\",\n    \"answer\": 5\n  },\n  \"NET_2356971911_Q04\": {\n    \"reasoning\": \"Counting all stations on the Orange Line from Hill Harbor to South Town and branching to Garden Point / Park Point: Hill Harbor, South Park, Cedar Road, Hill Gardens, Oak Valley, South Town, Garden Point, Park Point. Total is 8 stations.\",\n    \"answer\": 8\n  },\n  \"NET_2356971911_Q05\": {\n    \"reasoning\": \"According to the legend, the Red Line (Loop) and Blue Line (Loop) are designated as loops. That's 2 loop lines.\",\n    \"answer\": 2\n  },\n  \"NET_2356971911_Q06\": {\n    \"reasoning\": \"Crystal Point is on the Yellow Line. Grand Nagar is on the Green Line. The Yellow Line and Green Line do not intersect at an interchange station directly. Crystal Point -> South Gardens (Yellow Line) -> transfer to Green Line -> Grand Nagar. Thus, 1 transfer is required.\",\n    \"answer\": 1\n  }\n}",
+            "latency_seconds": 2.464
+        },
+        {
+            "question_id": "NET_2466705310_Q01",
+            "network_id": "NET_2466705310",
+            "complexity_band": "medium",
+            "dimension": "Dimension 13 - Global Network Understanding",
+            "expected_answer_type": "list",
+            "predicted_answer": [
+                "West Junction",
+                "Metro Town"
+            ],
+            "model_reasoning": "The stations 'West Junction' and 'Metro Town' are marked with dashed circles and are not connected to any colored lines.",
+            "raw_response": "{\n  \"NET_2466705310_Q01\": {\n    \"reasoning\": \"The stations 'West Junction' and 'Metro Town' are marked with dashed circles and are not connected to any colored lines.\",\n    \"answer\": [\"West Junction\", \"Metro Town\"]\n  },\n  \"NET_2466705310_Q02\": {\n    \"reasoning\": \"From Oak Cross to East Estate is 1 segment on the Purple line. From East Estate to North Square on the Orange line is 2 segments (East Estate -> Crystal Market -> North Square). Total = 1 + 2 = 3.\",\n    \"answer\": 3\n  },\n  \"NET_2466705310_Q03\": {\n    \"reasoning\": \"Central Street and Oak Cross are both on the Purple line. The path between them does not require passing through East Estate.\",\n    \"answer\": true\n  },\n  \"NET_2466705310_Q04\": {\n    \"reasoning\": \"Maple Heights (Green) -> Green Town (transfer to Yellow) -> Lake Estate (transfer to Blue) -> Metro Bridge (transfer to Purple) -> Oak Cross. That is 3 transfers.\",\n    \"answer\": 3\n  },\n  \"NET_2466705310_Q05\": {\n    \"reasoning\": \"The Green line loop segment from Silver Nagar to Crystal Plaza goes through North Circle. There is 1 intermediate station.\",\n    \"answer\": 1\n  },\n  \"NET_2466705310_Q06\": {\n    \"reasoning\": \"The Pink line consists of Royal Town, Park Town, Golden Park, Green Circle, Crystal Street, and Maple Center, all connected to the Royal Nagar interchange.\",\n    \"answer\": 6\n  }\n}",
+            "latency_seconds": 1.162
+        },
+        {
+            "question_id": "NET_2466705310_Q02",
+            "network_id": "NET_2466705310",
+            "complexity_band": "medium",
+            "dimension": "Dimension 15 - Combined Multi-Dimensional Reasoning",
+            "expected_answer_type": "integer",
+            "predicted_answer": 3,
+            "model_reasoning": "From Oak Cross to East Estate is 1 segment on the Purple line. From East Estate to North Square on the Orange line is 2 segments (East Estate -> Crystal Market -> North Square). Total = 1 + 2 = 3.",
+            "raw_response": "{\n  \"NET_2466705310_Q01\": {\n    \"reasoning\": \"The stations 'West Junction' and 'Metro Town' are marked with dashed circles and are not connected to any colored lines.\",\n    \"answer\": [\"West Junction\", \"Metro Town\"]\n  },\n  \"NET_2466705310_Q02\": {\n    \"reasoning\": \"From Oak Cross to East Estate is 1 segment on the Purple line. From East Estate to North Square on the Orange line is 2 segments (East Estate -> Crystal Market -> North Square). Total = 1 + 2 = 3.\",\n    \"answer\": 3\n  },\n  \"NET_2466705310_Q03\": {\n    \"reasoning\": \"Central Street and Oak Cross are both on the Purple line. The path between them does not require passing through East Estate.\",\n    \"answer\": true\n  },\n  \"NET_2466705310_Q04\": {\n    \"reasoning\": \"Maple Heights (Green) -> Green Town (transfer to Yellow) -> Lake Estate (transfer to Blue) -> Metro Bridge (transfer to Purple) -> Oak Cross. That is 3 transfers.\",\n    \"answer\": 3\n  },\n  \"NET_2466705310_Q05\": {\n    \"reasoning\": \"The Green line loop segment from Silver Nagar to Crystal Plaza goes through North Circle. There is 1 intermediate station.\",\n    \"answer\": 1\n  },\n  \"NET_2466705310_Q06\": {\n    \"reasoning\": \"The Pink line consists of Royal Town, Park Town, Golden Park, Green Circle, Crystal Street, and Maple Center, all connected to the Royal Nagar interchange.\",\n    \"answer\": 6\n  }\n}",
+            "latency_seconds": 1.162
+        },
+        {
+            "question_id": "NET_2466705310_Q03",
+            "network_id": "NET_2466705310",
+            "complexity_band": "medium",
+            "dimension": "Dimension 14 - Network Change and Failure Reasoning",
+            "expected_answer_type": "boolean",
+            "predicted_answer": true,
+            "model_reasoning": "Central Street and Oak Cross are both on the Purple line. The path between them does not require passing through East Estate.",
+            "raw_response": "{\n  \"NET_2466705310_Q01\": {\n    \"reasoning\": \"The stations 'West Junction' and 'Metro Town' are marked with dashed circles and are not connected to any colored lines.\",\n    \"answer\": [\"West Junction\", \"Metro Town\"]\n  },\n  \"NET_2466705310_Q02\": {\n    \"reasoning\": \"From Oak Cross to East Estate is 1 segment on the Purple line. From East Estate to North Square on the Orange line is 2 segments (East Estate -> Crystal Market -> North Square). Total = 1 + 2 = 3.\",\n    \"answer\": 3\n  },\n  \"NET_2466705310_Q03\": {\n    \"reasoning\": \"Central Street and Oak Cross are both on the Purple line. The path between them does not require passing through East Estate.\",\n    \"answer\": true\n  },\n  \"NET_2466705310_Q04\": {\n    \"reasoning\": \"Maple Heights (Green) -> Green Town (transfer to Yellow) -> Lake Estate (transfer to Blue) -> Metro Bridge (transfer to Purple) -> Oak Cross. That is 3 transfers.\",\n    \"answer\": 3\n  },\n  \"NET_2466705310_Q05\": {\n    \"reasoning\": \"The Green line loop segment from Silver Nagar to Crystal Plaza goes through North Circle. There is 1 intermediate station.\",\n    \"answer\": 1\n  },\n  \"NET_2466705310_Q06\": {\n    \"reasoning\": \"The Pink line consists of Royal Town, Park Town, Golden Park, Green Circle, Crystal Street, and Maple Center, all connected to the Royal Nagar interchange.\",\n    \"answer\": 6\n  }\n}",
+            "latency_seconds": 1.162
+        },
+        {
+            "question_id": "NET_2466705310_Q04",
+            "network_id": "NET_2466705310",
+            "complexity_band": "medium",
+            "dimension": "Dimension 11 - Alternative Route Reasoning",
+            "expected_answer_type": "integer",
+            "predicted_answer": 3,
+            "model_reasoning": "Maple Heights (Green) -> Green Town (transfer to Yellow) -> Lake Estate (transfer to Blue) -> Metro Bridge (transfer to Purple) -> Oak Cross. That is 3 transfers.",
+            "raw_response": "{\n  \"NET_2466705310_Q01\": {\n    \"reasoning\": \"The stations 'West Junction' and 'Metro Town' are marked with dashed circles and are not connected to any colored lines.\",\n    \"answer\": [\"West Junction\", \"Metro Town\"]\n  },\n  \"NET_2466705310_Q02\": {\n    \"reasoning\": \"From Oak Cross to East Estate is 1 segment on the Purple line. From East Estate to North Square on the Orange line is 2 segments (East Estate -> Crystal Market -> North Square). Total = 1 + 2 = 3.\",\n    \"answer\": 3\n  },\n  \"NET_2466705310_Q03\": {\n    \"reasoning\": \"Central Street and Oak Cross are both on the Purple line. The path between them does not require passing through East Estate.\",\n    \"answer\": true\n  },\n  \"NET_2466705310_Q04\": {\n    \"reasoning\": \"Maple Heights (Green) -> Green Town (transfer to Yellow) -> Lake Estate (transfer to Blue) -> Metro Bridge (transfer to Purple) -> Oak Cross. That is 3 transfers.\",\n    \"answer\": 3\n  },\n  \"NET_2466705310_Q05\": {\n    \"reasoning\": \"The Green line loop segment from Silver Nagar to Crystal Plaza goes through North Circle. There is 1 intermediate station.\",\n    \"answer\": 1\n  },\n  \"NET_2466705310_Q06\": {\n    \"reasoning\": \"The Pink line consists of Royal Town, Park Town, Golden Park, Green Circle, Crystal Street, and Maple Center, all connected to the Royal Nagar interchange.\",\n    \"answer\": 6\n  }\n}",
+            "latency_seconds": 1.162
+        },
+        {
+            "question_id": "NET_2466705310_Q05",
+            "network_id": "NET_2466705310",
+            "complexity_band": "medium",
+            "dimension": "Dimension 3 - Multi-Hop Tracing",
+            "expected_answer_type": "integer",
+            "predicted_answer": 1,
+            "model_reasoning": "The Green line loop segment from Silver Nagar to Crystal Plaza goes through North Circle. There is 1 intermediate station.",
+            "raw_response": "{\n  \"NET_2466705310_Q01\": {\n    \"reasoning\": \"The stations 'West Junction' and 'Metro Town' are marked with dashed circles and are not connected to any colored lines.\",\n    \"answer\": [\"West Junction\", \"Metro Town\"]\n  },\n  \"NET_2466705310_Q02\": {\n    \"reasoning\": \"From Oak Cross to East Estate is 1 segment on the Purple line. From East Estate to North Square on the Orange line is 2 segments (East Estate -> Crystal Market -> North Square). Total = 1 + 2 = 3.\",\n    \"answer\": 3\n  },\n  \"NET_2466705310_Q03\": {\n    \"reasoning\": \"Central Street and Oak Cross are both on the Purple line. The path between them does not require passing through East Estate.\",\n    \"answer\": true\n  },\n  \"NET_2466705310_Q04\": {\n    \"reasoning\": \"Maple Heights (Green) -> Green Town (transfer to Yellow) -> Lake Estate (transfer to Blue) -> Metro Bridge (transfer to Purple) -> Oak Cross. That is 3 transfers.\",\n    \"answer\": 3\n  },\n  \"NET_2466705310_Q05\": {\n    \"reasoning\": \"The Green line loop segment from Silver Nagar to Crystal Plaza goes through North Circle. There is 1 intermediate station.\",\n    \"answer\": 1\n  },\n  \"NET_2466705310_Q06\": {\n    \"reasoning\": \"The Pink line consists of Royal Town, Park Town, Golden Park, Green Circle, Crystal Street, and Maple Center, all connected to the Royal Nagar interchange.\",\n    \"answer\": 6\n  }\n}",
+            "latency_seconds": 1.162
+        },
+        {
+            "question_id": "NET_2466705310_Q06",
+            "network_id": "NET_2466705310",
+            "complexity_band": "medium",
+            "dimension": "Dimension 1 - Basic Visual Recognition",
+            "expected_answer_type": "integer",
+            "predicted_answer": 6,
+            "model_reasoning": "The Pink line consists of Royal Town, Park Town, Golden Park, Green Circle, Crystal Street, and Maple Center, all connected to the Royal Nagar interchange.",
+            "raw_response": "{\n  \"NET_2466705310_Q01\": {\n    \"reasoning\": \"The stations 'West Junction' and 'Metro Town' are marked with dashed circles and are not connected to any colored lines.\",\n    \"answer\": [\"West Junction\", \"Metro Town\"]\n  },\n  \"NET_2466705310_Q02\": {\n    \"reasoning\": \"From Oak Cross to East Estate is 1 segment on the Purple line. From East Estate to North Square on the Orange line is 2 segments (East Estate -> Crystal Market -> North Square). Total = 1 + 2 = 3.\",\n    \"answer\": 3\n  },\n  \"NET_2466705310_Q03\": {\n    \"reasoning\": \"Central Street and Oak Cross are both on the Purple line. The path between them does not require passing through East Estate.\",\n    \"answer\": true\n  },\n  \"NET_2466705310_Q04\": {\n    \"reasoning\": \"Maple Heights (Green) -> Green Town (transfer to Yellow) -> Lake Estate (transfer to Blue) -> Metro Bridge (transfer to Purple) -> Oak Cross. That is 3 transfers.\",\n    \"answer\": 3\n  },\n  \"NET_2466705310_Q05\": {\n    \"reasoning\": \"The Green line loop segment from Silver Nagar to Crystal Plaza goes through North Circle. There is 1 intermediate station.\",\n    \"answer\": 1\n  },\n  \"NET_2466705310_Q06\": {\n    \"reasoning\": \"The Pink line consists of Royal Town, Park Town, Golden Park, Green Circle, Crystal Street, and Maple Center, all connected to the Royal Nagar interchange.\",\n    \"answer\": 6\n  }\n}",
+            "latency_seconds": 1.162
+        },
+        {
+            "question_id": "NET_3060627966_Q01",
+            "network_id": "NET_3060627966",
+            "complexity_band": "hard",
+            "dimension": "Dimension 1 - Basic Visual Recognition",
+            "expected_answer_type": "integer",
+            "predicted_answer": 14,
+            "model_reasoning": "Tracing the Magenta line: Cedar Estate, Hill Town, Crystal Point, River Point, Cedar Point, South Valley, Crystal Park, East Gardens, North Road, River Harbor, South Town, Oak Square, Grand Estate, East Point. Total count is 14.",
+            "raw_response": "{\n  \"NET_3060627966_Q01\": {\n    \"reasoning\": \"Tracing the Magenta line: Cedar Estate, Hill Town, Crystal Point, River Point, Cedar Point, South Valley, Crystal Park, East Gardens, North Road, River Harbor, South Town, Oak Square, Grand Estate, East Point. Total count is 14.\",\n    \"answer\": 14\n  },\n  \"NET_3060627966_Q02\": {\n    \"reasoning\": \"The segment from Cedar Estate to River Point via the Magenta line includes: Cedar Estate -> Hill Town -> Crystal Point -> River Point. There are 2 intermediate stations (Hill Town and Crystal Point).\",\n    \"answer\": 2\n  },\n  \"NET_3060627966_Q03\": {\n    \"reasoning\": \"The Cyan Line is explicitly labeled as '(Loop)' in the legend. No other lines form a closed loop.\",\n    \"answer\": 1\n  },\n  \"NET_3060627966_Q04\": {\n    \"reasoning\": \"River Harbor is an interchange station marked with a double ring. The lines intersecting there are the Magenta Line, the Orange Line, and the Cyan Line.\",\n    \"answer\": [\n      \"Magenta Line\",\n      \"Orange Line\",\n      \"Cyan Line\"\n    ]\n  },\n  \"NET_3060627966_Q05\": {\n    \"reasoning\": \"The Purple Line and Cyan Line cross near the bottom center, but there is no double-ring interchange marker at that intersection point.\",\n    \"answer\": false\n  },\n  \"NET_3060627966_Q06\": {\n    \"reasoning\": \"Oak Square is on the Magenta Line. East Point is also on the Magenta Line. Therefore, one can travel directly between them without any transfers.\",\n    \"answer\": 0\n  }\n}",
+            "latency_seconds": 0.926
+        },
+        {
+            "question_id": "NET_3060627966_Q02",
+            "network_id": "NET_3060627966",
+            "complexity_band": "hard",
+            "dimension": "Dimension 3 - Multi-Hop Tracing",
+            "expected_answer_type": "integer",
+            "predicted_answer": 2,
+            "model_reasoning": "The segment from Cedar Estate to River Point via the Magenta line includes: Cedar Estate -> Hill Town -> Crystal Point -> River Point. There are 2 intermediate stations (Hill Town and Crystal Point).",
+            "raw_response": "{\n  \"NET_3060627966_Q01\": {\n    \"reasoning\": \"Tracing the Magenta line: Cedar Estate, Hill Town, Crystal Point, River Point, Cedar Point, South Valley, Crystal Park, East Gardens, North Road, River Harbor, South Town, Oak Square, Grand Estate, East Point. Total count is 14.\",\n    \"answer\": 14\n  },\n  \"NET_3060627966_Q02\": {\n    \"reasoning\": \"The segment from Cedar Estate to River Point via the Magenta line includes: Cedar Estate -> Hill Town -> Crystal Point -> River Point. There are 2 intermediate stations (Hill Town and Crystal Point).\",\n    \"answer\": 2\n  },\n  \"NET_3060627966_Q03\": {\n    \"reasoning\": \"The Cyan Line is explicitly labeled as '(Loop)' in the legend. No other lines form a closed loop.\",\n    \"answer\": 1\n  },\n  \"NET_3060627966_Q04\": {\n    \"reasoning\": \"River Harbor is an interchange station marked with a double ring. The lines intersecting there are the Magenta Line, the Orange Line, and the Cyan Line.\",\n    \"answer\": [\n      \"Magenta Line\",\n      \"Orange Line\",\n      \"Cyan Line\"\n    ]\n  },\n  \"NET_3060627966_Q05\": {\n    \"reasoning\": \"The Purple Line and Cyan Line cross near the bottom center, but there is no double-ring interchange marker at that intersection point.\",\n    \"answer\": false\n  },\n  \"NET_3060627966_Q06\": {\n    \"reasoning\": \"Oak Square is on the Magenta Line. East Point is also on the Magenta Line. Therefore, one can travel directly between them without any transfers.\",\n    \"answer\": 0\n  }\n}",
+            "latency_seconds": 0.926
+        },
+        {
+            "question_id": "NET_3060627966_Q03",
+            "network_id": "NET_3060627966",
+            "complexity_band": "hard",
+            "dimension": "Dimension 13 - Global Network Understanding",
+            "expected_answer_type": "integer",
+            "predicted_answer": 1,
+            "model_reasoning": "The Cyan Line is explicitly labeled as '(Loop)' in the legend. No other lines form a closed loop.",
+            "raw_response": "{\n  \"NET_3060627966_Q01\": {\n    \"reasoning\": \"Tracing the Magenta line: Cedar Estate, Hill Town, Crystal Point, River Point, Cedar Point, South Valley, Crystal Park, East Gardens, North Road, River Harbor, South Town, Oak Square, Grand Estate, East Point. Total count is 14.\",\n    \"answer\": 14\n  },\n  \"NET_3060627966_Q02\": {\n    \"reasoning\": \"The segment from Cedar Estate to River Point via the Magenta line includes: Cedar Estate -> Hill Town -> Crystal Point -> River Point. There are 2 intermediate stations (Hill Town and Crystal Point).\",\n    \"answer\": 2\n  },\n  \"NET_3060627966_Q03\": {\n    \"reasoning\": \"The Cyan Line is explicitly labeled as '(Loop)' in the legend. No other lines form a closed loop.\",\n    \"answer\": 1\n  },\n  \"NET_3060627966_Q04\": {\n    \"reasoning\": \"River Harbor is an interchange station marked with a double ring. The lines intersecting there are the Magenta Line, the Orange Line, and the Cyan Line.\",\n    \"answer\": [\n      \"Magenta Line\",\n      \"Orange Line\",\n      \"Cyan Line\"\n    ]\n  },\n  \"NET_3060627966_Q05\": {\n    \"reasoning\": \"The Purple Line and Cyan Line cross near the bottom center, but there is no double-ring interchange marker at that intersection point.\",\n    \"answer\": false\n  },\n  \"NET_3060627966_Q06\": {\n    \"reasoning\": \"Oak Square is on the Magenta Line. East Point is also on the Magenta Line. Therefore, one can travel directly between them without any transfers.\",\n    \"answer\": 0\n  }\n}",
+            "latency_seconds": 0.926
+        },
+        {
+            "question_id": "NET_3060627966_Q04",
+            "network_id": "NET_3060627966",
+            "complexity_band": "hard",
+            "dimension": "Dimension 9 - Interchange Reasoning",
+            "expected_answer_type": "list",
+            "predicted_answer": [
+                "Magenta Line",
+                "Orange Line",
+                "Cyan Line"
+            ],
+            "model_reasoning": "River Harbor is an interchange station marked with a double ring. The lines intersecting there are the Magenta Line, the Orange Line, and the Cyan Line.",
+            "raw_response": "{\n  \"NET_3060627966_Q01\": {\n    \"reasoning\": \"Tracing the Magenta line: Cedar Estate, Hill Town, Crystal Point, River Point, Cedar Point, South Valley, Crystal Park, East Gardens, North Road, River Harbor, South Town, Oak Square, Grand Estate, East Point. Total count is 14.\",\n    \"answer\": 14\n  },\n  \"NET_3060627966_Q02\": {\n    \"reasoning\": \"The segment from Cedar Estate to River Point via the Magenta line includes: Cedar Estate -> Hill Town -> Crystal Point -> River Point. There are 2 intermediate stations (Hill Town and Crystal Point).\",\n    \"answer\": 2\n  },\n  \"NET_3060627966_Q03\": {\n    \"reasoning\": \"The Cyan Line is explicitly labeled as '(Loop)' in the legend. No other lines form a closed loop.\",\n    \"answer\": 1\n  },\n  \"NET_3060627966_Q04\": {\n    \"reasoning\": \"River Harbor is an interchange station marked with a double ring. The lines intersecting there are the Magenta Line, the Orange Line, and the Cyan Line.\",\n    \"answer\": [\n      \"Magenta Line\",\n      \"Orange Line\",\n      \"Cyan Line\"\n    ]\n  },\n  \"NET_3060627966_Q05\": {\n    \"reasoning\": \"The Purple Line and Cyan Line cross near the bottom center, but there is no double-ring interchange marker at that intersection point.\",\n    \"answer\": false\n  },\n  \"NET_3060627966_Q06\": {\n    \"reasoning\": \"Oak Square is on the Magenta Line. East Point is also on the Magenta Line. Therefore, one can travel directly between them without any transfers.\",\n    \"answer\": 0\n  }\n}",
+            "latency_seconds": 0.926
+        },
+        {
+            "question_id": "NET_3060627966_Q05",
+            "network_id": "NET_3060627966",
+            "complexity_band": "hard",
+            "dimension": "Dimension 2 - Connectivity Understanding",
+            "expected_answer_type": "boolean",
+            "predicted_answer": false,
+            "model_reasoning": "The Purple Line and Cyan Line cross near the bottom center, but there is no double-ring interchange marker at that intersection point.",
+            "raw_response": "{\n  \"NET_3060627966_Q01\": {\n    \"reasoning\": \"Tracing the Magenta line: Cedar Estate, Hill Town, Crystal Point, River Point, Cedar Point, South Valley, Crystal Park, East Gardens, North Road, River Harbor, South Town, Oak Square, Grand Estate, East Point. Total count is 14.\",\n    \"answer\": 14\n  },\n  \"NET_3060627966_Q02\": {\n    \"reasoning\": \"The segment from Cedar Estate to River Point via the Magenta line includes: Cedar Estate -> Hill Town -> Crystal Point -> River Point. There are 2 intermediate stations (Hill Town and Crystal Point).\",\n    \"answer\": 2\n  },\n  \"NET_3060627966_Q03\": {\n    \"reasoning\": \"The Cyan Line is explicitly labeled as '(Loop)' in the legend. No other lines form a closed loop.\",\n    \"answer\": 1\n  },\n  \"NET_3060627966_Q04\": {\n    \"reasoning\": \"River Harbor is an interchange station marked with a double ring. The lines intersecting there are the Magenta Line, the Orange Line, and the Cyan Line.\",\n    \"answer\": [\n      \"Magenta Line\",\n      \"Orange Line\",\n      \"Cyan Line\"\n    ]\n  },\n  \"NET_3060627966_Q05\": {\n    \"reasoning\": \"The Purple Line and Cyan Line cross near the bottom center, but there is no double-ring interchange marker at that intersection point.\",\n    \"answer\": false\n  },\n  \"NET_3060627966_Q06\": {\n    \"reasoning\": \"Oak Square is on the Magenta Line. East Point is also on the Magenta Line. Therefore, one can travel directly between them without any transfers.\",\n    \"answer\": 0\n  }\n}",
+            "latency_seconds": 0.926
+        },
+        {
+            "question_id": "NET_3060627966_Q06",
+            "network_id": "NET_3060627966",
+            "complexity_band": "hard",
+            "dimension": "Dimension 11 - Alternative Route Reasoning",
+            "expected_answer_type": "integer",
+            "predicted_answer": 0,
+            "model_reasoning": "Oak Square is on the Magenta Line. East Point is also on the Magenta Line. Therefore, one can travel directly between them without any transfers.",
+            "raw_response": "{\n  \"NET_3060627966_Q01\": {\n    \"reasoning\": \"Tracing the Magenta line: Cedar Estate, Hill Town, Crystal Point, River Point, Cedar Point, South Valley, Crystal Park, East Gardens, North Road, River Harbor, South Town, Oak Square, Grand Estate, East Point. Total count is 14.\",\n    \"answer\": 14\n  },\n  \"NET_3060627966_Q02\": {\n    \"reasoning\": \"The segment from Cedar Estate to River Point via the Magenta line includes: Cedar Estate -> Hill Town -> Crystal Point -> River Point. There are 2 intermediate stations (Hill Town and Crystal Point).\",\n    \"answer\": 2\n  },\n  \"NET_3060627966_Q03\": {\n    \"reasoning\": \"The Cyan Line is explicitly labeled as '(Loop)' in the legend. No other lines form a closed loop.\",\n    \"answer\": 1\n  },\n  \"NET_3060627966_Q04\": {\n    \"reasoning\": \"River Harbor is an interchange station marked with a double ring. The lines intersecting there are the Magenta Line, the Orange Line, and the Cyan Line.\",\n    \"answer\": [\n      \"Magenta Line\",\n      \"Orange Line\",\n      \"Cyan Line\"\n    ]\n  },\n  \"NET_3060627966_Q05\": {\n    \"reasoning\": \"The Purple Line and Cyan Line cross near the bottom center, but there is no double-ring interchange marker at that intersection point.\",\n    \"answer\": false\n  },\n  \"NET_3060627966_Q06\": {\n    \"reasoning\": \"Oak Square is on the Magenta Line. East Point is also on the Magenta Line. Therefore, one can travel directly between them without any transfers.\",\n    \"answer\": 0\n  }\n}",
+            "latency_seconds": 0.926
+        },
+        {
+            "question_id": "NET_598497081_Q01",
+            "network_id": "NET_598497081",
+            "complexity_band": "medium",
+            "dimension": "Dimension 14 - Network Change and Failure Reasoning",
+            "expected_answer_type": "boolean",
+            "predicted_answer": false,
+            "model_reasoning": "Silver Colony is an interchange between the Green and Blue lines. If closed, West Town (Blue) can reach Grand Nagar (Blue), but cannot reach Garden Junction (Green) because the only connection is at Silver Colony.",
+            "raw_response": "{\n  \"NET_598497081_Q01\": {\n    \"reasoning\": \"Silver Colony is an interchange between the Green and Blue lines. If closed, West Town (Blue) can reach Grand Nagar (Blue), but cannot reach Garden Junction (Green) because the only connection is at Silver Colony.\",\n    \"answer\": false\n  },\n  \"NET_598497081_Q02\": {\n    \"reasoning\": \"Maple Harbor to Royal Street on Green: Maple Harbor -> Central Gardens -> South Road -> Grand Cross -> Royal Street (4 segments). Royal Street to Cedar Harbor on Red: Royal Street -> Garden Junction -> West Estate -> North Nagar -> Cedar Harbor (4 segments). Total = 8.\",\n    \"answer\": 8\n  },\n  \"NET_598497081_Q03\": {\n    \"reasoning\": \"Lake Circle is an isolated station with no lines connecting to it, so it is impossible to reach via the metro network.\",\n    \"answer\": false\n  },\n  \"NET_598497081_Q04\": {\n    \"reasoning\": \"Tracing the Green Line: South Road, Maple Harbor, Central Gardens, Green Park, West Market, Oak Estate, Garden Junction, Silver Colony, Grand Cross, Royal Street, Green Market. Total count is 11.\",\n    \"answer\": 11\n  },\n  \"NET_598497081_Q05\": {\n    \"reasoning\": \"The Yellow Line and Orange Line share the interchange station 'Golden Square'.\",\n    \"answer\": true\n  },\n  \"NET_598497081_Q06\": {\n    \"reasoning\": \"Looking at the map, 'Lake Circle' is the only station marked with a dashed circle and no lines connected to it.\",\n    \"answer\": [\"Lake Circle\"]\n  }\n}",
+            "latency_seconds": 0.888
+        },
+        {
+            "question_id": "NET_598497081_Q02",
+            "network_id": "NET_598497081",
+            "complexity_band": "medium",
+            "dimension": "Dimension 15 - Combined Multi-Dimensional Reasoning",
+            "expected_answer_type": "integer",
+            "predicted_answer": 8,
+            "model_reasoning": "Maple Harbor to Royal Street on Green: Maple Harbor -> Central Gardens -> South Road -> Grand Cross -> Royal Street (4 segments). Royal Street to Cedar Harbor on Red: Royal Street -> Garden Junction -> West Estate -> North Nagar -> Cedar Harbor (4 segments). Total = 8.",
+            "raw_response": "{\n  \"NET_598497081_Q01\": {\n    \"reasoning\": \"Silver Colony is an interchange between the Green and Blue lines. If closed, West Town (Blue) can reach Grand Nagar (Blue), but cannot reach Garden Junction (Green) because the only connection is at Silver Colony.\",\n    \"answer\": false\n  },\n  \"NET_598497081_Q02\": {\n    \"reasoning\": \"Maple Harbor to Royal Street on Green: Maple Harbor -> Central Gardens -> South Road -> Grand Cross -> Royal Street (4 segments). Royal Street to Cedar Harbor on Red: Royal Street -> Garden Junction -> West Estate -> North Nagar -> Cedar Harbor (4 segments). Total = 8.\",\n    \"answer\": 8\n  },\n  \"NET_598497081_Q03\": {\n    \"reasoning\": \"Lake Circle is an isolated station with no lines connecting to it, so it is impossible to reach via the metro network.\",\n    \"answer\": false\n  },\n  \"NET_598497081_Q04\": {\n    \"reasoning\": \"Tracing the Green Line: South Road, Maple Harbor, Central Gardens, Green Park, West Market, Oak Estate, Garden Junction, Silver Colony, Grand Cross, Royal Street, Green Market. Total count is 11.\",\n    \"answer\": 11\n  },\n  \"NET_598497081_Q05\": {\n    \"reasoning\": \"The Yellow Line and Orange Line share the interchange station 'Golden Square'.\",\n    \"answer\": true\n  },\n  \"NET_598497081_Q06\": {\n    \"reasoning\": \"Looking at the map, 'Lake Circle' is the only station marked with a dashed circle and no lines connected to it.\",\n    \"answer\": [\"Lake Circle\"]\n  }\n}",
+            "latency_seconds": 0.888
+        },
+        {
+            "question_id": "NET_598497081_Q03",
+            "network_id": "NET_598497081",
+            "complexity_band": "medium",
+            "dimension": "Dimension 10 - Route Existence and Reachability",
+            "expected_answer_type": "boolean",
+            "predicted_answer": false,
+            "model_reasoning": "Lake Circle is an isolated station with no lines connecting to it, so it is impossible to reach via the metro network.",
+            "raw_response": "{\n  \"NET_598497081_Q01\": {\n    \"reasoning\": \"Silver Colony is an interchange between the Green and Blue lines. If closed, West Town (Blue) can reach Grand Nagar (Blue), but cannot reach Garden Junction (Green) because the only connection is at Silver Colony.\",\n    \"answer\": false\n  },\n  \"NET_598497081_Q02\": {\n    \"reasoning\": \"Maple Harbor to Royal Street on Green: Maple Harbor -> Central Gardens -> South Road -> Grand Cross -> Royal Street (4 segments). Royal Street to Cedar Harbor on Red: Royal Street -> Garden Junction -> West Estate -> North Nagar -> Cedar Harbor (4 segments). Total = 8.\",\n    \"answer\": 8\n  },\n  \"NET_598497081_Q03\": {\n    \"reasoning\": \"Lake Circle is an isolated station with no lines connecting to it, so it is impossible to reach via the metro network.\",\n    \"answer\": false\n  },\n  \"NET_598497081_Q04\": {\n    \"reasoning\": \"Tracing the Green Line: South Road, Maple Harbor, Central Gardens, Green Park, West Market, Oak Estate, Garden Junction, Silver Colony, Grand Cross, Royal Street, Green Market. Total count is 11.\",\n    \"answer\": 11\n  },\n  \"NET_598497081_Q05\": {\n    \"reasoning\": \"The Yellow Line and Orange Line share the interchange station 'Golden Square'.\",\n    \"answer\": true\n  },\n  \"NET_598497081_Q06\": {\n    \"reasoning\": \"Looking at the map, 'Lake Circle' is the only station marked with a dashed circle and no lines connected to it.\",\n    \"answer\": [\"Lake Circle\"]\n  }\n}",
+            "latency_seconds": 0.888
+        },
+        {
+            "question_id": "NET_598497081_Q04",
+            "network_id": "NET_598497081",
+            "complexity_band": "medium",
+            "dimension": "Dimension 1 - Basic Visual Recognition",
+            "expected_answer_type": "integer",
+            "predicted_answer": 11,
+            "model_reasoning": "Tracing the Green Line: South Road, Maple Harbor, Central Gardens, Green Park, West Market, Oak Estate, Garden Junction, Silver Colony, Grand Cross, Royal Street, Green Market. Total count is 11.",
+            "raw_response": "{\n  \"NET_598497081_Q01\": {\n    \"reasoning\": \"Silver Colony is an interchange between the Green and Blue lines. If closed, West Town (Blue) can reach Grand Nagar (Blue), but cannot reach Garden Junction (Green) because the only connection is at Silver Colony.\",\n    \"answer\": false\n  },\n  \"NET_598497081_Q02\": {\n    \"reasoning\": \"Maple Harbor to Royal Street on Green: Maple Harbor -> Central Gardens -> South Road -> Grand Cross -> Royal Street (4 segments). Royal Street to Cedar Harbor on Red: Royal Street -> Garden Junction -> West Estate -> North Nagar -> Cedar Harbor (4 segments). Total = 8.\",\n    \"answer\": 8\n  },\n  \"NET_598497081_Q03\": {\n    \"reasoning\": \"Lake Circle is an isolated station with no lines connecting to it, so it is impossible to reach via the metro network.\",\n    \"answer\": false\n  },\n  \"NET_598497081_Q04\": {\n    \"reasoning\": \"Tracing the Green Line: South Road, Maple Harbor, Central Gardens, Green Park, West Market, Oak Estate, Garden Junction, Silver Colony, Grand Cross, Royal Street, Green Market. Total count is 11.\",\n    \"answer\": 11\n  },\n  \"NET_598497081_Q05\": {\n    \"reasoning\": \"The Yellow Line and Orange Line share the interchange station 'Golden Square'.\",\n    \"answer\": true\n  },\n  \"NET_598497081_Q06\": {\n    \"reasoning\": \"Looking at the map, 'Lake Circle' is the only station marked with a dashed circle and no lines connected to it.\",\n    \"answer\": [\"Lake Circle\"]\n  }\n}",
+            "latency_seconds": 0.888
+        },
+        {
+            "question_id": "NET_598497081_Q05",
+            "network_id": "NET_598497081",
+            "complexity_band": "medium",
+            "dimension": "Dimension 2 - Connectivity Understanding",
+            "expected_answer_type": "boolean",
+            "predicted_answer": true,
+            "model_reasoning": "The Yellow Line and Orange Line share the interchange station 'Golden Square'.",
+            "raw_response": "{\n  \"NET_598497081_Q01\": {\n    \"reasoning\": \"Silver Colony is an interchange between the Green and Blue lines. If closed, West Town (Blue) can reach Grand Nagar (Blue), but cannot reach Garden Junction (Green) because the only connection is at Silver Colony.\",\n    \"answer\": false\n  },\n  \"NET_598497081_Q02\": {\n    \"reasoning\": \"Maple Harbor to Royal Street on Green: Maple Harbor -> Central Gardens -> South Road -> Grand Cross -> Royal Street (4 segments). Royal Street to Cedar Harbor on Red: Royal Street -> Garden Junction -> West Estate -> North Nagar -> Cedar Harbor (4 segments). Total = 8.\",\n    \"answer\": 8\n  },\n  \"NET_598497081_Q03\": {\n    \"reasoning\": \"Lake Circle is an isolated station with no lines connecting to it, so it is impossible to reach via the metro network.\",\n    \"answer\": false\n  },\n  \"NET_598497081_Q04\": {\n    \"reasoning\": \"Tracing the Green Line: South Road, Maple Harbor, Central Gardens, Green Park, West Market, Oak Estate, Garden Junction, Silver Colony, Grand Cross, Royal Street, Green Market. Total count is 11.\",\n    \"answer\": 11\n  },\n  \"NET_598497081_Q05\": {\n    \"reasoning\": \"The Yellow Line and Orange Line share the interchange station 'Golden Square'.\",\n    \"answer\": true\n  },\n  \"NET_598497081_Q06\": {\n    \"reasoning\": \"Looking at the map, 'Lake Circle' is the only station marked with a dashed circle and no lines connected to it.\",\n    \"answer\": [\"Lake Circle\"]\n  }\n}",
+            "latency_seconds": 0.888
+        },
+        {
+            "question_id": "NET_598497081_Q06",
+            "network_id": "NET_598497081",
+            "complexity_band": "medium",
+            "dimension": "Dimension 13 - Global Network Understanding",
+            "expected_answer_type": "list",
+            "predicted_answer": [
+                "Lake Circle"
+            ],
+            "model_reasoning": "Looking at the map, 'Lake Circle' is the only station marked with a dashed circle and no lines connected to it.",
+            "raw_response": "{\n  \"NET_598497081_Q01\": {\n    \"reasoning\": \"Silver Colony is an interchange between the Green and Blue lines. If closed, West Town (Blue) can reach Grand Nagar (Blue), but cannot reach Garden Junction (Green) because the only connection is at Silver Colony.\",\n    \"answer\": false\n  },\n  \"NET_598497081_Q02\": {\n    \"reasoning\": \"Maple Harbor to Royal Street on Green: Maple Harbor -> Central Gardens -> South Road -> Grand Cross -> Royal Street (4 segments). Royal Street to Cedar Harbor on Red: Royal Street -> Garden Junction -> West Estate -> North Nagar -> Cedar Harbor (4 segments). Total = 8.\",\n    \"answer\": 8\n  },\n  \"NET_598497081_Q03\": {\n    \"reasoning\": \"Lake Circle is an isolated station with no lines connecting to it, so it is impossible to reach via the metro network.\",\n    \"answer\": false\n  },\n  \"NET_598497081_Q04\": {\n    \"reasoning\": \"Tracing the Green Line: South Road, Maple Harbor, Central Gardens, Green Park, West Market, Oak Estate, Garden Junction, Silver Colony, Grand Cross, Royal Street, Green Market. Total count is 11.\",\n    \"answer\": 11\n  },\n  \"NET_598497081_Q05\": {\n    \"reasoning\": \"The Yellow Line and Orange Line share the interchange station 'Golden Square'.\",\n    \"answer\": true\n  },\n  \"NET_598497081_Q06\": {\n    \"reasoning\": \"Looking at the map, 'Lake Circle' is the only station marked with a dashed circle and no lines connected to it.\",\n    \"answer\": [\"Lake Circle\"]\n  }\n}",
+            "latency_seconds": 0.888
+        },
+        {
+            "question_id": "NET_768920777_Q01",
+            "network_id": "NET_768920777",
+            "complexity_band": "easy",
+            "dimension": "Dimension 3 - Multi-Hop Tracing",
+            "expected_answer_type": "integer",
+            "predicted_answer": 4,
+            "model_reasoning": "Tracing the Blue Line from North Market to Hill Cross: North Market -> Crystal Street -> Park Plaza -> Grand Estate -> Crystal Park -> Hill Cross. The intermediate stations are Crystal Street, Park Plaza, Grand Estate, and Crystal Park.",
+            "raw_response": "{\n  \"NET_768920777_Q01\": {\n    \"reasoning\": \"Tracing the Blue Line from North Market to Hill Cross: North Market -> Crystal Street -> Park Plaza -> Grand Estate -> Crystal Park -> Hill Cross. The intermediate stations are Crystal Street, Park Plaza, Grand Estate, and Crystal Park.\",\n    \"answer\": 4\n  },\n  \"NET_768920777_Q02\": {\n    \"reasoning\": \"From Central Market (Orange Line), transfer at Hill Bridge to Red Line or Green Line, then transfer at Grand Estate to Blue Line, then to Hill Cross. Alternatively: Central Market (Orange) -> Hill Bridge (transfer to Red) -> Grand Estate (transfer to Blue) -> Crystal Park -> Hill Cross. That is 2 transfers.\",\n    \"answer\": 2\n  },\n  \"NET_768920777_Q03\": {\n    \"reasoning\": \"The legend identifies the Red Line (Loop) and the Yellow Line (Loop).\",\n    \"answer\": 2\n  },\n  \"NET_768920777_Q04\": {\n    \"reasoning\": \"Hill Square to Grand Estate (Green Line) is 2 segments (Hill Square -> Garden Street -> Grand Estate). Grand Estate to North Market (Blue Line) is 4 segments (Grand Estate -> Park Plaza -> Crystal Street -> North Market). Total = 2 + 4 = 6.\",\n    \"answer\": 6\n  },\n  \"NET_768920777_Q05\": {\n    \"reasoning\": \"The Yellow Line connects to the Green Line at Garden Square and to the Orange Line at Garden Nagar. It does not have a direct interchange with the Green Line.\",\n    \"answer\": false\n  },\n  \"NET_768920777_Q06\": {\n    \"reasoning\": \"Green Cross and Central Town are both on the Green Line. The path between them is Green Cross -> Hill Bridge -> Central Town. If Hill Bridge is closed, there is no other path on the Green Line connecting these two stations.\",\n    \"answer\": false\n  }\n}",
+            "latency_seconds": 1.022
+        },
+        {
+            "question_id": "NET_768920777_Q02",
+            "network_id": "NET_768920777",
+            "complexity_band": "easy",
+            "dimension": "Dimension 11 - Alternative Route Reasoning",
+            "expected_answer_type": "integer",
+            "predicted_answer": 2,
+            "model_reasoning": "From Central Market (Orange Line), transfer at Hill Bridge to Red Line or Green Line, then transfer at Grand Estate to Blue Line, then to Hill Cross. Alternatively: Central Market (Orange) -> Hill Bridge (transfer to Red) -> Grand Estate (transfer to Blue) -> Crystal Park -> Hill Cross. That is 2 transfers.",
+            "raw_response": "{\n  \"NET_768920777_Q01\": {\n    \"reasoning\": \"Tracing the Blue Line from North Market to Hill Cross: North Market -> Crystal Street -> Park Plaza -> Grand Estate -> Crystal Park -> Hill Cross. The intermediate stations are Crystal Street, Park Plaza, Grand Estate, and Crystal Park.\",\n    \"answer\": 4\n  },\n  \"NET_768920777_Q02\": {\n    \"reasoning\": \"From Central Market (Orange Line), transfer at Hill Bridge to Red Line or Green Line, then transfer at Grand Estate to Blue Line, then to Hill Cross. Alternatively: Central Market (Orange) -> Hill Bridge (transfer to Red) -> Grand Estate (transfer to Blue) -> Crystal Park -> Hill Cross. That is 2 transfers.\",\n    \"answer\": 2\n  },\n  \"NET_768920777_Q03\": {\n    \"reasoning\": \"The legend identifies the Red Line (Loop) and the Yellow Line (Loop).\",\n    \"answer\": 2\n  },\n  \"NET_768920777_Q04\": {\n    \"reasoning\": \"Hill Square to Grand Estate (Green Line) is 2 segments (Hill Square -> Garden Street -> Grand Estate). Grand Estate to North Market (Blue Line) is 4 segments (Grand Estate -> Park Plaza -> Crystal Street -> North Market). Total = 2 + 4 = 6.\",\n    \"answer\": 6\n  },\n  \"NET_768920777_Q05\": {\n    \"reasoning\": \"The Yellow Line connects to the Green Line at Garden Square and to the Orange Line at Garden Nagar. It does not have a direct interchange with the Green Line.\",\n    \"answer\": false\n  },\n  \"NET_768920777_Q06\": {\n    \"reasoning\": \"Green Cross and Central Town are both on the Green Line. The path between them is Green Cross -> Hill Bridge -> Central Town. If Hill Bridge is closed, there is no other path on the Green Line connecting these two stations.\",\n    \"answer\": false\n  }\n}",
+            "latency_seconds": 1.022
+        },
+        {
+            "question_id": "NET_768920777_Q03",
+            "network_id": "NET_768920777",
+            "complexity_band": "easy",
+            "dimension": "Dimension 13 - Global Network Understanding",
+            "expected_answer_type": "integer",
+            "predicted_answer": 2,
+            "model_reasoning": "The legend identifies the Red Line (Loop) and the Yellow Line (Loop).",
+            "raw_response": "{\n  \"NET_768920777_Q01\": {\n    \"reasoning\": \"Tracing the Blue Line from North Market to Hill Cross: North Market -> Crystal Street -> Park Plaza -> Grand Estate -> Crystal Park -> Hill Cross. The intermediate stations are Crystal Street, Park Plaza, Grand Estate, and Crystal Park.\",\n    \"answer\": 4\n  },\n  \"NET_768920777_Q02\": {\n    \"reasoning\": \"From Central Market (Orange Line), transfer at Hill Bridge to Red Line or Green Line, then transfer at Grand Estate to Blue Line, then to Hill Cross. Alternatively: Central Market (Orange) -> Hill Bridge (transfer to Red) -> Grand Estate (transfer to Blue) -> Crystal Park -> Hill Cross. That is 2 transfers.\",\n    \"answer\": 2\n  },\n  \"NET_768920777_Q03\": {\n    \"reasoning\": \"The legend identifies the Red Line (Loop) and the Yellow Line (Loop).\",\n    \"answer\": 2\n  },\n  \"NET_768920777_Q04\": {\n    \"reasoning\": \"Hill Square to Grand Estate (Green Line) is 2 segments (Hill Square -> Garden Street -> Grand Estate). Grand Estate to North Market (Blue Line) is 4 segments (Grand Estate -> Park Plaza -> Crystal Street -> North Market). Total = 2 + 4 = 6.\",\n    \"answer\": 6\n  },\n  \"NET_768920777_Q05\": {\n    \"reasoning\": \"The Yellow Line connects to the Green Line at Garden Square and to the Orange Line at Garden Nagar. It does not have a direct interchange with the Green Line.\",\n    \"answer\": false\n  },\n  \"NET_768920777_Q06\": {\n    \"reasoning\": \"Green Cross and Central Town are both on the Green Line. The path between them is Green Cross -> Hill Bridge -> Central Town. If Hill Bridge is closed, there is no other path on the Green Line connecting these two stations.\",\n    \"answer\": false\n  }\n}",
+            "latency_seconds": 1.022
+        },
+        {
+            "question_id": "NET_768920777_Q04",
+            "network_id": "NET_768920777",
+            "complexity_band": "easy",
+            "dimension": "Dimension 15 - Combined Multi-Dimensional Reasoning",
+            "expected_answer_type": "integer",
+            "predicted_answer": 6,
+            "model_reasoning": "Hill Square to Grand Estate (Green Line) is 2 segments (Hill Square -> Garden Street -> Grand Estate). Grand Estate to North Market (Blue Line) is 4 segments (Grand Estate -> Park Plaza -> Crystal Street -> North Market). Total = 2 + 4 = 6.",
+            "raw_response": "{\n  \"NET_768920777_Q01\": {\n    \"reasoning\": \"Tracing the Blue Line from North Market to Hill Cross: North Market -> Crystal Street -> Park Plaza -> Grand Estate -> Crystal Park -> Hill Cross. The intermediate stations are Crystal Street, Park Plaza, Grand Estate, and Crystal Park.\",\n    \"answer\": 4\n  },\n  \"NET_768920777_Q02\": {\n    \"reasoning\": \"From Central Market (Orange Line), transfer at Hill Bridge to Red Line or Green Line, then transfer at Grand Estate to Blue Line, then to Hill Cross. Alternatively: Central Market (Orange) -> Hill Bridge (transfer to Red) -> Grand Estate (transfer to Blue) -> Crystal Park -> Hill Cross. That is 2 transfers.\",\n    \"answer\": 2\n  },\n  \"NET_768920777_Q03\": {\n    \"reasoning\": \"The legend identifies the Red Line (Loop) and the Yellow Line (Loop).\",\n    \"answer\": 2\n  },\n  \"NET_768920777_Q04\": {\n    \"reasoning\": \"Hill Square to Grand Estate (Green Line) is 2 segments (Hill Square -> Garden Street -> Grand Estate). Grand Estate to North Market (Blue Line) is 4 segments (Grand Estate -> Park Plaza -> Crystal Street -> North Market). Total = 2 + 4 = 6.\",\n    \"answer\": 6\n  },\n  \"NET_768920777_Q05\": {\n    \"reasoning\": \"The Yellow Line connects to the Green Line at Garden Square and to the Orange Line at Garden Nagar. It does not have a direct interchange with the Green Line.\",\n    \"answer\": false\n  },\n  \"NET_768920777_Q06\": {\n    \"reasoning\": \"Green Cross and Central Town are both on the Green Line. The path between them is Green Cross -> Hill Bridge -> Central Town. If Hill Bridge is closed, there is no other path on the Green Line connecting these two stations.\",\n    \"answer\": false\n  }\n}",
+            "latency_seconds": 1.022
+        },
+        {
+            "question_id": "NET_768920777_Q05",
+            "network_id": "NET_768920777",
+            "complexity_band": "easy",
+            "dimension": "Dimension 2 - Connectivity Understanding",
+            "expected_answer_type": "boolean",
+            "predicted_answer": false,
+            "model_reasoning": "The Yellow Line connects to the Green Line at Garden Square and to the Orange Line at Garden Nagar. It does not have a direct interchange with the Green Line.",
+            "raw_response": "{\n  \"NET_768920777_Q01\": {\n    \"reasoning\": \"Tracing the Blue Line from North Market to Hill Cross: North Market -> Crystal Street -> Park Plaza -> Grand Estate -> Crystal Park -> Hill Cross. The intermediate stations are Crystal Street, Park Plaza, Grand Estate, and Crystal Park.\",\n    \"answer\": 4\n  },\n  \"NET_768920777_Q02\": {\n    \"reasoning\": \"From Central Market (Orange Line), transfer at Hill Bridge to Red Line or Green Line, then transfer at Grand Estate to Blue Line, then to Hill Cross. Alternatively: Central Market (Orange) -> Hill Bridge (transfer to Red) -> Grand Estate (transfer to Blue) -> Crystal Park -> Hill Cross. That is 2 transfers.\",\n    \"answer\": 2\n  },\n  \"NET_768920777_Q03\": {\n    \"reasoning\": \"The legend identifies the Red Line (Loop) and the Yellow Line (Loop).\",\n    \"answer\": 2\n  },\n  \"NET_768920777_Q04\": {\n    \"reasoning\": \"Hill Square to Grand Estate (Green Line) is 2 segments (Hill Square -> Garden Street -> Grand Estate). Grand Estate to North Market (Blue Line) is 4 segments (Grand Estate -> Park Plaza -> Crystal Street -> North Market). Total = 2 + 4 = 6.\",\n    \"answer\": 6\n  },\n  \"NET_768920777_Q05\": {\n    \"reasoning\": \"The Yellow Line connects to the Green Line at Garden Square and to the Orange Line at Garden Nagar. It does not have a direct interchange with the Green Line.\",\n    \"answer\": false\n  },\n  \"NET_768920777_Q06\": {\n    \"reasoning\": \"Green Cross and Central Town are both on the Green Line. The path between them is Green Cross -> Hill Bridge -> Central Town. If Hill Bridge is closed, there is no other path on the Green Line connecting these two stations.\",\n    \"answer\": false\n  }\n}",
+            "latency_seconds": 1.022
+        },
+        {
+            "question_id": "NET_768920777_Q06",
+            "network_id": "NET_768920777",
+            "complexity_band": "easy",
+            "dimension": "Dimension 14 - Network Change and Failure Reasoning",
+            "expected_answer_type": "boolean",
+            "predicted_answer": false,
+            "model_reasoning": "Green Cross and Central Town are both on the Green Line. The path between them is Green Cross -> Hill Bridge -> Central Town. If Hill Bridge is closed, there is no other path on the Green Line connecting these two stations.",
+            "raw_response": "{\n  \"NET_768920777_Q01\": {\n    \"reasoning\": \"Tracing the Blue Line from North Market to Hill Cross: North Market -> Crystal Street -> Park Plaza -> Grand Estate -> Crystal Park -> Hill Cross. The intermediate stations are Crystal Street, Park Plaza, Grand Estate, and Crystal Park.\",\n    \"answer\": 4\n  },\n  \"NET_768920777_Q02\": {\n    \"reasoning\": \"From Central Market (Orange Line), transfer at Hill Bridge to Red Line or Green Line, then transfer at Grand Estate to Blue Line, then to Hill Cross. Alternatively: Central Market (Orange) -> Hill Bridge (transfer to Red) -> Grand Estate (transfer to Blue) -> Crystal Park -> Hill Cross. That is 2 transfers.\",\n    \"answer\": 2\n  },\n  \"NET_768920777_Q03\": {\n    \"reasoning\": \"The legend identifies the Red Line (Loop) and the Yellow Line (Loop).\",\n    \"answer\": 2\n  },\n  \"NET_768920777_Q04\": {\n    \"reasoning\": \"Hill Square to Grand Estate (Green Line) is 2 segments (Hill Square -> Garden Street -> Grand Estate). Grand Estate to North Market (Blue Line) is 4 segments (Grand Estate -> Park Plaza -> Crystal Street -> North Market). Total = 2 + 4 = 6.\",\n    \"answer\": 6\n  },\n  \"NET_768920777_Q05\": {\n    \"reasoning\": \"The Yellow Line connects to the Green Line at Garden Square and to the Orange Line at Garden Nagar. It does not have a direct interchange with the Green Line.\",\n    \"answer\": false\n  },\n  \"NET_768920777_Q06\": {\n    \"reasoning\": \"Green Cross and Central Town are both on the Green Line. The path between them is Green Cross -> Hill Bridge -> Central Town. If Hill Bridge is closed, there is no other path on the Green Line connecting these two stations.\",\n    \"answer\": false\n  }\n}",
+            "latency_seconds": 1.022
+        }
+    ]
+}

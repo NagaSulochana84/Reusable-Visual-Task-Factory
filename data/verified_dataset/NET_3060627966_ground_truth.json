@@ -1,0 +1,128 @@
+{
+    "network_id": "NET_3060627966",
+    "seed": 3060627966,
+    "complexity_band": "hard",
+    "image_path": "data\\generated_images\\NET_3060627966.png",
+    "verified_answer_count": 6,
+    "answers": [
+        {
+            "question_id": "NET_3060627966_Q01",
+            "dimension": "Dimension 1 - Basic Visual Recognition",
+            "category": "visual_recognition_station_count",
+            "answer_type": "integer",
+            "ground_truth": 6,
+            "supporting_evidence": {
+                "route_id": "R10",
+                "route_name": "Magenta Line",
+                "is_loop": false,
+                "ordered_stations": [
+                    "Cedar Estate",
+                    "Hill Town",
+                    "Silver Park",
+                    "Crystal Point",
+                    "Cedar Point",
+                    "River Point"
+                ]
+            },
+            "verified": true
+        },
+        {
+            "question_id": "NET_3060627966_Q02",
+            "dimension": "Dimension 3 - Multi-Hop Tracing",
+            "category": "multihop_intermediate_stop_count",
+            "answer_type": "integer",
+            "ground_truth": 4,
+            "supporting_evidence": {
+                "route_name": "Magenta Line",
+                "start_station": "Cedar Estate",
+                "end_station": "River Point",
+                "intermediate_stations": [
+                    "Hill Town",
+                    "Silver Park",
+                    "Crystal Point",
+                    "Cedar Point"
+                ]
+            },
+            "verified": true
+        },
+        {
+            "question_id": "NET_3060627966_Q03",
+            "dimension": "Dimension 13 - Global Network Understanding",
+            "category": "global_loop_identification",
+            "answer_type": "integer",
+            "ground_truth": 1,
+            "supporting_evidence": {
+                "loop_routes": [
+                    "Cyan Line"
+                ]
+            },
+            "verified": true
+        },
+        {
+            "question_id": "NET_3060627966_Q04",
+            "dimension": "Dimension 9 - Interchange Reasoning",
+            "category": "valid_interchange_lines",
+            "answer_type": "list",
+            "ground_truth": [
+                "Cyan Line",
+                "Pink Line"
+            ],
+            "supporting_evidence": {
+                "station_id": "S006",
+                "station_name": "River Harbor",
+                "routes": [
+                    "Cyan Line",
+                    "Pink Line"
+                ]
+            },
+            "verified": true
+        },
+        {
+            "question_id": "NET_3060627966_Q05",
+            "dimension": "Dimension 2 - Connectivity Understanding",
+            "category": "visual_crossing_trap",
+            "answer_type": "boolean",
+            "ground_truth": false,
+            "supporting_evidence": {
+                "route_a": "Purple Line",
+                "route_b": "Cyan Line",
+                "crossing_coordinates": [
+                    703.43,
+                    236.46
+                ],
+                "shared_stations": []
+            },
+            "verified": true
+        },
+        {
+            "question_id": "NET_3060627966_Q06",
+            "dimension": "Dimension 11 - Alternative Route Reasoning",
+            "category": "alternative_routes_and_transfers",
+            "answer_type": "integer",
+            "ground_truth": 1,
+            "supporting_evidence": {
+                "origin": "Oak Square",
+                "destination": "East Point",
+                "optimal_station_path": [
+                    "Oak Square",
+                    "Green Heights",
+                    "Garden Valley",
+                    "River Harbor",
+                    "East Gardens",
+                    "South Valley",
+                    "Crystal Park",
+                    "Cedar Point",
+                    "Grand Cross",
+                    "East Point"
+                ],
+                "routes_used": [
+                    "Cyan Line",
+                    "Pink Line"
+                ],
+                "total_stops": 9,
+                "multiple_simple_paths_exist": true
+            },
+            "verified": true
+        }
+    ]
+}

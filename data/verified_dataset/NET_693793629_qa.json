@@ -1,0 +1,112 @@
+{
+    "network_id": "NET_693793629",
+    "network_seed": 693793629,
+    "qa_seed": 20852853,
+    "complexity_band": "easy",
+    "image_filename": "NET_693793629.png",
+    "question_count": 6,
+    "questions": [
+        {
+            "question_id": "NET_693793629_Q01",
+            "dimension": "Dimension 11 - Alternative Route Reasoning",
+            "category": "alternative_routes_and_transfers",
+            "question_text": "Assuming all stations and lines are operating normally, what is the minimum number of line transfers required to travel from 'Green Point' to 'North Junction'?",
+            "answer_type": "integer",
+            "ground_truth": 1,
+            "supporting_evidence": {
+                "origin": "Green Point",
+                "destination": "North Junction",
+                "optimal_station_path": [
+                    "Green Point",
+                    "Silver Point",
+                    "Golden Road",
+                    "West Estate",
+                    "Metro Plaza",
+                    "North Junction"
+                ],
+                "routes_used": [
+                    "Green Line",
+                    "Red Line"
+                ],
+                "total_stops": 5,
+                "multiple_simple_paths_exist": true
+            }
+        },
+        {
+            "question_id": "NET_693793629_Q02",
+            "dimension": "Dimension 15 - Combined Multi-Dimensional Reasoning",
+            "category": "combined_transfer_and_stop_count",
+            "question_text": "A passenger starts at 'Metro Gardens' on the Green Line, transfers at 'Royal Estate' onto the Blue Line, and travels to 'Park Town' taking the shortest segment along each line. How many total train stops (segments) does this journey take?",
+            "answer_type": "integer",
+            "ground_truth": 3,
+            "supporting_evidence": {
+                "origin": "Metro Gardens",
+                "transfer_station": "Royal Estate",
+                "destination": "Park Town",
+                "start_line": "Green Line",
+                "end_line": "Blue Line",
+                "station_sequence": [
+                    "Metro Gardens",
+                    "Royal Estate",
+                    "West Plaza",
+                    "Park Town"
+                ],
+                "total_segments": 3
+            }
+        },
+        {
+            "question_id": "NET_693793629_Q03",
+            "dimension": "Dimension 13 - Global Network Understanding",
+            "category": "global_loop_identification",
+            "question_text": "How many metro lines on this map form closed circular loops?",
+            "answer_type": "integer",
+            "ground_truth": 1,
+            "supporting_evidence": {
+                "loop_routes": [
+                    "Green Line"
+                ]
+            }
+        },
+        {
+            "question_id": "NET_693793629_Q04",
+            "dimension": "Dimension 2 - Connectivity Understanding",
+            "category": "true_interchange_connection",
+            "question_text": "Do the Green Line and the Blue Line connect at a shared interchange station?",
+            "answer_type": "boolean",
+            "ground_truth": true,
+            "supporting_evidence": {
+                "route_a": "Green Line",
+                "route_b": "Blue Line",
+                "interchange_station": "Royal Estate"
+            }
+        },
+        {
+            "question_id": "NET_693793629_Q05",
+            "dimension": "Dimension 14 - Network Change and Failure Reasoning",
+            "category": "station_closure_reachability",
+            "question_text": "Suppose 'West Estate' station is temporarily closed and trains cannot pass through it. Can a passenger still travel between 'Metro Plaza' and 'Golden Road' using an alternative path?",
+            "answer_type": "boolean",
+            "ground_truth": false,
+            "supporting_evidence": {
+                "closed_station": "West Estate",
+                "origin": "Metro Plaza",
+                "destination": "Golden Road",
+                "is_graph_articulation_point": true,
+                "still_reachable": false
+            }
+        },
+        {
+            "question_id": "NET_693793629_Q06",
+            "dimension": "Dimension 1 - Basic Visual Recognition",
+            "category": "visual_recognition_line_identification",
+            "question_text": "Which metro line serves the station 'Park Town'?",
+            "answer_type": "string",
+            "ground_truth": "Blue Line",
+            "supporting_evidence": {
+                "station_id": "S013",
+                "station_name": "Park Town",
+                "route_id": "R02"
+            }
+        }
+    ]
+}

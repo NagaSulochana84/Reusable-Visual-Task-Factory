@@ -1,0 +1,138 @@
+{
+    "network_id": "NET_2466705310",
+    "network_seed": 2466705310,
+    "qa_seed": 648248401,
+    "complexity_band": "medium",
+    "image_filename": "NET_2466705310.png",
+    "question_count": 6,
+    "questions": [
+        {
+            "question_id": "NET_2466705310_Q01",
+            "dimension": "Dimension 13 - Global Network Understanding",
+            "category": "global_isolated_stations",
+            "question_text": "Which stations on the map are completely isolated and not connected to any metro line?",
+            "answer_type": "list",
+            "ground_truth": [
+                "Metro Town",
+                "West Junction"
+            ],
+            "supporting_evidence": {
+                "isolated_station_ids": [
+                    "S033",
+                    "S034"
+                ],
+                "isolated_station_names": [
+                    "Metro Town",
+                    "West Junction"
+                ]
+            }
+        },
+        {
+            "question_id": "NET_2466705310_Q02",
+            "dimension": "Dimension 15 - Combined Multi-Dimensional Reasoning",
+            "category": "combined_transfer_and_stop_count",
+            "question_text": "A passenger starts at 'Oak Cross' on the Purple Line, transfers at 'East Estate' onto the Orange Line, and travels to 'North Square' taking the shortest segment along each line. How many total train stops (segments) does this journey take?",
+            "answer_type": "integer",
+            "ground_truth": 3,
+            "supporting_evidence": {
+                "origin": "Oak Cross",
+                "transfer_station": "East Estate",
+                "destination": "North Square",
+                "start_line": "Purple Line",
+                "end_line": "Orange Line",
+                "station_sequence": [
+                    "Oak Cross",
+                    "East Estate",
+                    "Metro Bridge",
+                    "North Square"
+                ],
+                "total_segments": 3
+            }
+        },
+        {
+            "question_id": "NET_2466705310_Q03",
+            "dimension": "Dimension 14 - Network Change and Failure Reasoning",
+            "category": "station_closure_reachability",
+            "question_text": "Suppose 'East Estate' station is temporarily closed and trains cannot pass through it. Can a passenger still travel between 'Central Street' and 'Oak Cross' using an alternative path?",
+            "answer_type": "boolean",
+            "ground_truth": false,
+            "supporting_evidence": {
+                "closed_station": "East Estate",
+                "origin": "Central Street",
+                "destination": "Oak Cross",
+                "is_graph_articulation_point": true,
+                "still_reachable": false
+            }
+        },
+        {
+            "question_id": "NET_2466705310_Q04",
+            "dimension": "Dimension 11 - Alternative Route Reasoning",
+            "category": "alternative_routes_and_transfers",
+            "question_text": "Assuming all stations and lines are operating normally, what is the minimum number of line transfers required to travel from 'Maple Heights' to 'Oak Cross'?",
+            "answer_type": "integer",
+            "ground_truth": 4,
+            "supporting_evidence": {
+                "origin": "Maple Heights",
+                "destination": "Oak Cross",
+                "optimal_station_path": [
+                    "Maple Heights",
+                    "Silver Nagar",
+                    "North Circle",
+                    "Green Town",
+                    "Park Plaza",
+                    "Lake Circle",
+                    "Maple Market",
+                    "Lake Estate",
+                    "Central Valley",
+                    "Metro Bridge",
+                    "East Estate",
+                    "Oak Cross"
+                ],
+                "routes_used": [
+                    "Green Line",
+                    "Yellow Line",
+                    "Blue Line",
+                    "Orange Line",
+                    "Purple Line"
+                ],
+                "total_stops": 11,
+                "multiple_simple_paths_exist": false
+            }
+        },
+        {
+            "question_id": "NET_2466705310_Q05",
+            "dimension": "Dimension 3 - Multi-Hop Tracing",
+            "category": "multihop_intermediate_stop_count",
+            "question_text": "Following the Green Line directly from 'Silver Nagar' to 'Crystal Plaza' along the shortest segment, how many intermediate stations lie strictly between them?",
+            "answer_type": "integer",
+            "ground_truth": 2,
+            "supporting_evidence": {
+                "route_name": "Green Line",
+                "start_station": "Silver Nagar",
+                "end_station": "Crystal Plaza",
+                "intermediate_stations": [
+                    "North Circle",
+                    "Green Town"
+                ]
+            }
+        },
+        {
+            "question_id": "NET_2466705310_Q06",
+            "dimension": "Dimension 1 - Basic Visual Recognition",
+            "category": "visual_recognition_station_count",
+            "question_text": "How many distinct stations are located along the Pink Line?",
+            "answer_type": "integer",
+            "ground_truth": 3,
+            "supporting_evidence": {
+                "route_id": "R07",
+                "route_name": "Pink Line",
+                "is_loop": false,
+                "ordered_stations": [
+                    "Park Town",
+                    "Royal Nagar",
+                    "Golden Park"
+                ]
+            }
+        }
+    ]
+}

@@ -1,0 +1,125 @@
+{
+    "network_id": "NET_1484583782",
+    "seed": 1484583782,
+    "complexity_band": "easy",
+    "image_path": "data\\generated_images\\NET_1484583782.png",
+    "verified_answer_count": 6,
+    "answers": [
+        {
+            "question_id": "NET_1484583782_Q01",
+            "dimension": "Dimension 1 - Basic Visual Recognition",
+            "category": "visual_recognition_station_count",
+            "answer_type": "integer",
+            "ground_truth": 4,
+            "supporting_evidence": {
+                "route_id": "R01",
+                "route_name": "Red Line",
+                "is_loop": true,
+                "ordered_stations": [
+                    "Maple Nagar",
+                    "Garden Valley",
+                    "Golden Market",
+                    "North Park"
+                ]
+            },
+            "verified": true
+        },
+        {
+            "question_id": "NET_1484583782_Q02",
+            "dimension": "Dimension 3 - Multi-Hop Tracing",
+            "category": "multihop_intermediate_stop_count",
+            "answer_type": "integer",
+            "ground_truth": 4,
+            "supporting_evidence": {
+                "route_name": "Green Line",
+                "start_station": "Green Plaza",
+                "end_station": "Central Heights",
+                "intermediate_stations": [
+                    "Royal Estate",
+                    "South Estate",
+                    "Park Park",
+                    "Green Harbor"
+                ]
+            },
+            "verified": true
+        },
+        {
+            "question_id": "NET_1484583782_Q03",
+            "dimension": "Dimension 13 - Global Network Understanding",
+            "category": "global_loop_identification",
+            "answer_type": "integer",
+            "ground_truth": 1,
+            "supporting_evidence": {
+                "loop_routes": [
+                    "Red Line"
+                ]
+            },
+            "verified": true
+        },
+        {
+            "question_id": "NET_1484583782_Q04",
+            "dimension": "Dimension 14 - Network Change and Failure Reasoning",
+            "category": "station_closure_reachability",
+            "answer_type": "boolean",
+            "ground_truth": true,
+            "supporting_evidence": {
+                "closed_station": "Maple Nagar",
+                "origin": "Garden Valley",
+                "destination": "North Park",
+                "is_graph_articulation_point": true,
+                "still_reachable": true
+            },
+            "verified": true
+        },
+        {
+            "question_id": "NET_1484583782_Q05",
+            "dimension": "Dimension 15 - Combined Multi-Dimensional Reasoning",
+            "category": "combined_transfer_and_stop_count",
+            "answer_type": "integer",
+            "ground_truth": 4,
+            "supporting_evidence": {
+                "origin": "South Center",
+                "transfer_station": "North Park",
+                "destination": "Garden Valley",
+                "start_line": "Blue Line",
+                "end_line": "Red Line",
+                "station_sequence": [
+                    "South Center",
+                    "Golden Street",
+                    "North Park",
+                    "Golden Market",
+                    "Garden Valley"
+                ],
+                "total_segments": 4
+            },
+            "verified": true
+        },
+        {
+            "question_id": "NET_1484583782_Q06",
+            "dimension": "Dimension 11 - Alternative Route Reasoning",
+            "category": "alternative_routes_and_transfers",
+            "answer_type": "integer",
+            "ground_truth": 1,
+            "supporting_evidence": {
+                "origin": "Golden Square",
+                "destination": "Golden Market",
+                "optimal_station_path": [
+                    "Golden Square",
+                    "Garden Center",
+                    "Oak Road",
+                    "Central Cross",
+                    "Maple Nagar",
+                    "Garden Valley",
+                    "Golden Market"
+                ],
+                "routes_used": [
+                    "Yellow Line",
+                    "Red Line"
+                ],
+                "total_stops": 6,
+                "multiple_simple_paths_exist": true
+            },
+            "verified": true
+        }
+    ]
+}

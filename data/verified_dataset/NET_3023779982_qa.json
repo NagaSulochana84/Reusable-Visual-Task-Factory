@@ -1,0 +1,125 @@
+{
+    "network_id": "NET_3023779982",
+    "network_seed": 3023779982,
+    "qa_seed": 347111242,
+    "complexity_band": "medium",
+    "image_filename": "NET_3023779982.png",
+    "question_count": 6,
+    "questions": [
+        {
+            "question_id": "NET_3023779982_Q01",
+            "dimension": "Dimension 9 - Interchange Reasoning",
+            "category": "valid_interchange_lines",
+            "question_text": "Which metro lines intersect and allow transfers at 'Garden Center'?",
+            "answer_type": "list",
+            "ground_truth": [
+                "Red Line",
+                "Yellow Line"
+            ],
+            "supporting_evidence": {
+                "station_id": "S003",
+                "station_name": "Garden Center",
+                "routes": [
+                    "Red Line",
+                    "Yellow Line"
+                ]
+            }
+        },
+        {
+            "question_id": "NET_3023779982_Q02",
+            "dimension": "Dimension 15 - Combined Multi-Dimensional Reasoning",
+            "category": "combined_transfer_and_stop_count",
+            "question_text": "A passenger starts at 'Green Market' on the Orange Line, transfers at 'Metro Bridge' onto the Blue Line, and travels to 'Golden Street' taking the shortest segment along each line. How many total train stops (segments) does this journey take?",
+            "answer_type": "integer",
+            "ground_truth": 7,
+            "supporting_evidence": {
+                "origin": "Green Market",
+                "transfer_station": "Metro Bridge",
+                "destination": "Golden Street",
+                "start_line": "Orange Line",
+                "end_line": "Blue Line",
+                "station_sequence": [
+                    "Green Market",
+                    "Metro Bridge",
+                    "Royal Road",
+                    "Silver Town",
+                    "Green Square",
+                    "Garden Market",
+                    "Maple Market",
+                    "Golden Street"
+                ],
+                "total_segments": 7
+            }
+        },
+        {
+            "question_id": "NET_3023779982_Q03",
+            "dimension": "Dimension 14 - Network Change and Failure Reasoning",
+            "category": "station_closure_reachability",
+            "question_text": "Suppose 'Green Colony' station is temporarily closed and trains cannot pass through it. Can a passenger still travel between 'Cedar Valley' and 'Hill Nagar' using an alternative path?",
+            "answer_type": "boolean",
+            "ground_truth": true,
+            "supporting_evidence": {
+                "closed_station": "Green Colony",
+                "origin": "Cedar Valley",
+                "destination": "Hill Nagar",
+                "is_graph_articulation_point": false,
+                "still_reachable": true
+            }
+        },
+        {
+            "question_id": "NET_3023779982_Q04",
+            "dimension": "Dimension 2 - Connectivity Understanding",
+            "category": "true_interchange_connection",
+            "question_text": "Do the Green Line and the Blue Line connect at a shared interchange station?",
+            "answer_type": "boolean",
+            "ground_truth": true,
+            "supporting_evidence": {
+                "route_a": "Green Line",
+                "route_b": "Blue Line",
+                "interchange_station": "Golden Street"
+            }
+        },
+        {
+            "question_id": "NET_3023779982_Q05",
+            "dimension": "Dimension 1 - Basic Visual Recognition",
+            "category": "visual_recognition_station_count",
+            "question_text": "How many distinct stations are located along the Red Line?",
+            "answer_type": "integer",
+            "ground_truth": 13,
+            "supporting_evidence": {
+                "route_id": "R01",
+                "route_name": "Red Line",
+                "is_loop": true,
+                "ordered_stations": [
+                    "Crystal Cross",
+                    "Green Heights",
+                    "Cedar Plaza",
+                    "Oak Point",
+                    "Garden Center",
+                    "North Point",
+                    "Cedar Estate",
+                    "Crystal Road",
+                    "Silver Harbor",
+                    "Cedar Valley",
+                    "Green Colony",
+                    "West Road",
+                    "River Town"
+                ]
+            }
+        },
+        {
+            "question_id": "NET_3023779982_Q06",
+            "dimension": "Dimension 13 - Global Network Understanding",
+            "category": "global_loop_identification",
+            "question_text": "How many metro lines on this map form closed circular loops?",
+            "answer_type": "integer",
+            "ground_truth": 2,
+            "supporting_evidence": {
+                "loop_routes": [
+                    "Blue Line",
+                    "Red Line"
+                ]
+            }
+        }
+    ]
+}

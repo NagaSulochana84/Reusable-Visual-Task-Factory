@@ -1,0 +1,44 @@
+{
+    "network_id": "NET_1234182348",
+    "complexity_band": "medium",
+    "image_path": "data\\generated_images\\NET_1234182348.png",
+    "question_count": 6,
+    "questions": [
+        {
+            "question_id": "NET_1234182348_Q01",
+            "dimension": "Dimension 14 - Network Change and Failure Reasoning",
+            "question_text": "Suppose 'River Road' station is temporarily closed and trains cannot pass through it. Can a passenger still travel between 'Oak Market' and 'Crystal Heights' using an alternative path?",
+            "expected_answer_type": "boolean"
+        },
+        {
+            "question_id": "NET_1234182348_Q02",
+            "dimension": "Dimension 3 - Multi-Hop Tracing",
+            "question_text": "Following the Green Line directly from 'Golden Cross' to 'Green Road' along the shortest segment, how many intermediate stations lie strictly between them?",
+            "expected_answer_type": "integer"
+        },
+        {
+            "question_id": "NET_1234182348_Q03",
+            "dimension": "Dimension 1 - Basic Visual Recognition",
+            "question_text": "How many distinct stations are located along the Blue Line?",
+            "expected_answer_type": "integer"
+        },
+        {
+            "question_id": "NET_1234182348_Q04",
+            "dimension": "Dimension 9 - Interchange Reasoning",
+            "question_text": "Which metro lines intersect and allow transfers at 'South Harbor'?",
+            "expected_answer_type": "list"
+        },
+        {
+            "question_id": "NET_1234182348_Q05",
+            "dimension": "Dimension 2 - Connectivity Understanding",
+            "question_text": "Do the Red Line and the Pink Line connect at a shared interchange station?",
+            "expected_answer_type": "boolean"
+        },
+        {
+            "question_id": "NET_1234182348_Q06",
+            "dimension": "Dimension 11 - Alternative Route Reasoning",
+            "question_text": "Assuming all stations and lines are operating normally, what is the minimum number of line transfers required to travel from 'West Estate' to 'Maple Center'?",
+            "expected_answer_type": "integer"
+        }
+    ]
+}

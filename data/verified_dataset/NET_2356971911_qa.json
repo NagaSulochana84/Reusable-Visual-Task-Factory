@@ -1,0 +1,128 @@
+{
+    "network_id": "NET_2356971911",
+    "network_seed": 2356971911,
+    "qa_seed": 338132790,
+    "complexity_band": "medium",
+    "image_filename": "NET_2356971911.png",
+    "question_count": 6,
+    "questions": [
+        {
+            "question_id": "NET_2356971911_Q01",
+            "dimension": "Dimension 2 - Connectivity Understanding",
+            "category": "true_interchange_connection",
+            "question_text": "Do the Yellow Line and the Green Line connect at a shared interchange station?",
+            "answer_type": "boolean",
+            "ground_truth": true,
+            "supporting_evidence": {
+                "route_a": "Yellow Line",
+                "route_b": "Green Line",
+                "interchange_station": "Silver Junction"
+            }
+        },
+        {
+            "question_id": "NET_2356971911_Q02",
+            "dimension": "Dimension 3 - Multi-Hop Tracing",
+            "category": "multihop_intermediate_stop_count",
+            "question_text": "Following the Yellow Line directly from 'Metro Heights' to 'Lake Heights' along the shortest segment, how many intermediate stations lie strictly between them?",
+            "answer_type": "integer",
+            "ground_truth": 6,
+            "supporting_evidence": {
+                "route_name": "Yellow Line",
+                "start_station": "Metro Heights",
+                "end_station": "Lake Heights",
+                "intermediate_stations": [
+                    "Green Harbor",
+                    "Park Cross",
+                    "Crystal Point",
+                    "Silver Junction",
+                    "Park Plaza",
+                    "Golden Market"
+                ]
+            }
+        },
+        {
+            "question_id": "NET_2356971911_Q03",
+            "dimension": "Dimension 15 - Combined Multi-Dimensional Reasoning",
+            "category": "combined_transfer_and_stop_count",
+            "question_text": "A passenger starts at 'Cedar Colony' on the Purple Line, transfers at 'Central Bridge' onto the Blue Line, and travels to 'Hill Road' taking the shortest segment along each line. How many total train stops (segments) does this journey take?",
+            "answer_type": "integer",
+            "ground_truth": 5,
+            "supporting_evidence": {
+                "origin": "Cedar Colony",
+                "transfer_station": "Central Bridge",
+                "destination": "Hill Road",
+                "start_line": "Purple Line",
+                "end_line": "Blue Line",
+                "station_sequence": [
+                    "Cedar Colony",
+                    "River Center",
+                    "Golden Market",
+                    "Crystal Nagar",
+                    "Central Bridge",
+                    "Hill Road"
+                ],
+                "total_segments": 5
+            }
+        },
+        {
+            "question_id": "NET_2356971911_Q04",
+            "dimension": "Dimension 1 - Basic Visual Recognition",
+            "category": "visual_recognition_station_count",
+            "question_text": "How many distinct stations are located along the Orange Line?",
+            "answer_type": "integer",
+            "ground_truth": 8,
+            "supporting_evidence": {
+                "route_id": "R05",
+                "route_name": "Orange Line",
+                "is_loop": false,
+                "ordered_stations": [
+                    "Park Point",
+                    "Garden Point",
+                    "South Town",
+                    "Oak Valley",
+                    "Hill Gardens",
+                    "Cedar Road",
+                    "South Park",
+                    "Hill Harbor"
+                ]
+            }
+        },
+        {
+            "question_id": "NET_2356971911_Q05",
+            "dimension": "Dimension 13 - Global Network Understanding",
+            "category": "global_loop_identification",
+            "question_text": "How many metro lines on this map form closed circular loops?",
+            "answer_type": "integer",
+            "ground_truth": 2,
+            "supporting_evidence": {
+                "loop_routes": [
+                    "Blue Line",
+                    "Red Line"
+                ]
+            }
+        },
+        {
+            "question_id": "NET_2356971911_Q06",
+            "dimension": "Dimension 11 - Alternative Route Reasoning",
+            "category": "alternative_routes_and_transfers",
+            "question_text": "Assuming all stations and lines are operating normally, what is the minimum number of line transfers required to travel from 'Crystal Point' to 'Grand Nagar'?",
+            "answer_type": "integer",
+            "ground_truth": 1,
+            "supporting_evidence": {
+                "origin": "Crystal Point",
+                "destination": "Grand Nagar",
+                "optimal_station_path": [
+                    "Crystal Point",
+                    "Silver Junction",
+                    "Grand Nagar"
+                ],
+                "routes_used": [
+                    "Yellow Line",
+                    "Green Line"
+                ],
+                "total_stops": 2,
+                "multiple_simple_paths_exist": false
+            }
+        }
+    ]
+}

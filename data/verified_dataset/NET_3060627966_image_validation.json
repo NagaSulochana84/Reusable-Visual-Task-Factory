@@ -1,0 +1,19 @@
+{
+    "network_id": "NET_3060627966",
+    "complexity_band": "hard",
+    "image_path": "C:\\Users\\Shiva\\Reusable-Visual-Task-Factory\\data\\generated_images\\NET_3060627966.png",
+    "is_valid": true,
+    "checks": {
+        "image_dimensions": [
+            1200,
+            900
+        ],
+        "station_count_verified": 62,
+        "route_count_verified": 11,
+        "interchange_count_verified": 18,
+        "visual_crossing_count_verified": 2,
+        "minimum_station_spacing_px": 24.27
+    },
+    "errors": [],
+    "warnings": []
+}

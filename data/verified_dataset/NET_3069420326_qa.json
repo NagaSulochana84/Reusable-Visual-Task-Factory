@@ -1,0 +1,125 @@
+{
+    "network_id": "NET_3069420326",
+    "network_seed": 3069420326,
+    "qa_seed": 306102027,
+    "complexity_band": "medium",
+    "image_filename": "NET_3069420326.png",
+    "question_count": 6,
+    "questions": [
+        {
+            "question_id": "NET_3069420326_Q01",
+            "dimension": "Dimension 2 - Connectivity Understanding",
+            "category": "true_interchange_connection",
+            "question_text": "Do the Green Line and the Blue Line connect at a shared interchange station?",
+            "answer_type": "boolean",
+            "ground_truth": true,
+            "supporting_evidence": {
+                "route_a": "Green Line",
+                "route_b": "Blue Line",
+                "interchange_station": "Grand Cross"
+            }
+        },
+        {
+            "question_id": "NET_3069420326_Q02",
+            "dimension": "Dimension 13 - Global Network Understanding",
+            "category": "global_loop_identification",
+            "question_text": "How many metro lines on this map form closed circular loops?",
+            "answer_type": "integer",
+            "ground_truth": 2,
+            "supporting_evidence": {
+                "loop_routes": [
+                    "Blue Line",
+                    "Red Line"
+                ]
+            }
+        },
+        {
+            "question_id": "NET_3069420326_Q03",
+            "dimension": "Dimension 3 - Multi-Hop Tracing",
+            "category": "multihop_intermediate_stop_count",
+            "question_text": "Following the Green Line directly from 'Maple Square' to 'Oak Nagar' along the shortest segment, how many intermediate stations lie strictly between them?",
+            "answer_type": "integer",
+            "ground_truth": 12,
+            "supporting_evidence": {
+                "route_name": "Green Line",
+                "start_station": "Maple Square",
+                "end_station": "Oak Nagar",
+                "intermediate_stations": [
+                    "Cedar Plaza",
+                    "Grand Estate",
+                    "Golden Circle",
+                    "Hill Estate",
+                    "Grand Market",
+                    "Crystal Town",
+                    "Grand Cross",
+                    "Maple Street",
+                    "South Square",
+                    "Crystal Harbor",
+                    "Green Market",
+                    "North Road"
+                ]
+            }
+        },
+        {
+            "question_id": "NET_3069420326_Q04",
+            "dimension": "Dimension 1 - Basic Visual Recognition",
+            "category": "visual_recognition_station_count",
+            "question_text": "How many distinct stations are located along the Blue Line?",
+            "answer_type": "integer",
+            "ground_truth": 6,
+            "supporting_evidence": {
+                "route_id": "R02",
+                "route_name": "Blue Line",
+                "is_loop": true,
+                "ordered_stations": [
+                    "Metro Estate",
+                    "Royal Street",
+                    "Crystal Nagar",
+                    "Hill Road",
+                    "River Cross",
+                    "Grand Cross"
+                ]
+            }
+        },
+        {
+            "question_id": "NET_3069420326_Q05",
+            "dimension": "Dimension 15 - Combined Multi-Dimensional Reasoning",
+            "category": "combined_transfer_and_stop_count",
+            "question_text": "A passenger starts at 'Crystal Town' on the Green Line, transfers at 'Golden Circle' onto the Red Line, and travels to 'Silver Colony' taking the shortest segment along each line. How many total train stops (segments) does this journey take?",
+            "answer_type": "integer",
+            "ground_truth": 6,
+            "supporting_evidence": {
+                "origin": "Crystal Town",
+                "transfer_station": "Golden Circle",
+                "destination": "Silver Colony",
+                "start_line": "Green Line",
+                "end_line": "Red Line",
+                "station_sequence": [
+                    "Crystal Town",
+                    "Grand Market",
+                    "Hill Estate",
+                    "Golden Circle",
+                    "Cedar Gardens",
+                    "Grand Plaza",
+                    "Silver Colony"
+                ],
+                "total_segments": 6
+            }
+        },
+        {
+            "question_id": "NET_3069420326_Q06",
+            "dimension": "Dimension 14 - Network Change and Failure Reasoning",
+            "category": "station_closure_reachability",
+            "question_text": "Suppose 'Golden Circle' station is temporarily closed and trains cannot pass through it. Can a passenger still travel between 'Cedar Gardens' and 'Grand Estate' using an alternative path?",
+            "answer_type": "boolean",
+            "ground_truth": true,
+            "supporting_evidence": {
+                "closed_station": "Golden Circle",
+                "origin": "Cedar Gardens",
+                "destination": "Grand Estate",
+                "is_graph_articulation_point": false,
+                "still_reachable": true
+            }
+        }
+    ]
+}

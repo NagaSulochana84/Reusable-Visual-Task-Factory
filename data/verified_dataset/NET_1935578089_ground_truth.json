@@ -1,0 +1,107 @@
+{
+    "network_id": "NET_1935578089",
+    "seed": 1935578089,
+    "complexity_band": "easy",
+    "image_path": "data\\generated_images\\NET_1935578089.png",
+    "verified_answer_count": 6,
+    "answers": [
+        {
+            "question_id": "NET_1935578089_Q01",
+            "dimension": "Dimension 4 - Interchange Reasoning",
+            "category": "invalid_transfer_trap",
+            "answer_type": "boolean",
+            "ground_truth": false,
+            "supporting_evidence": {
+                "station_name": "North Point",
+                "station_type": "regular",
+                "actual_routes": [
+                    "Blue Line"
+                ],
+                "queried_other_route": "Yellow Line"
+            },
+            "verified": true
+        },
+        {
+            "question_id": "NET_1935578089_Q02",
+            "dimension": "Dimension 11 - Alternative Route Reasoning",
+            "category": "alternative_routes_and_transfers",
+            "answer_type": "integer",
+            "ground_truth": 1,
+            "supporting_evidence": {
+                "origin": "Cedar Cross",
+                "destination": "Golden Square",
+                "optimal_station_path": [
+                    "Cedar Cross",
+                    "Golden Market",
+                    "Golden Square"
+                ],
+                "routes_used": [
+                    "Green Line",
+                    "Orange Line"
+                ],
+                "total_stops": 2,
+                "multiple_simple_paths_exist": true
+            },
+            "verified": true
+        },
+        {
+            "question_id": "NET_1935578089_Q03",
+            "dimension": "Dimension 14 - Network Change and Failure Reasoning",
+            "category": "station_closure_reachability",
+            "answer_type": "boolean",
+            "ground_truth": false,
+            "supporting_evidence": {
+                "closed_station": "Golden Market",
+                "origin": "Cedar Cross",
+                "destination": "Golden Square",
+                "is_graph_articulation_point": true,
+                "still_reachable": false
+            },
+            "verified": true
+        },
+        {
+            "question_id": "NET_1935578089_Q04",
+            "dimension": "Dimension 13 - Global Network Understanding",
+            "category": "global_loop_identification",
+            "answer_type": "integer",
+            "ground_truth": 2,
+            "supporting_evidence": {
+                "loop_routes": [
+                    "Blue Line",
+                    "Orange Line"
+                ]
+            },
+            "verified": true
+        },
+        {
+            "question_id": "NET_1935578089_Q05",
+            "dimension": "Dimension 1 - Basic Visual Recognition",
+            "category": "visual_recognition_station_count",
+            "answer_type": "integer",
+            "ground_truth": 2,
+            "supporting_evidence": {
+                "route_id": "R01",
+                "route_name": "Red Line",
+                "is_loop": false,
+                "ordered_stations": [
+                    "Crystal Road",
+                    "Lake Center"
+                ]
+            },
+            "verified": true
+        },
+        {
+            "question_id": "NET_1935578089_Q06",
+            "dimension": "Dimension 2 - Connectivity Understanding",
+            "category": "true_interchange_connection",
+            "answer_type": "boolean",
+            "ground_truth": true,
+            "supporting_evidence": {
+                "route_a": "Orange Line",
+                "route_b": "Green Line",
+                "interchange_station": "Golden Market"
+            },
+            "verified": true
+        }
+    ]
+}

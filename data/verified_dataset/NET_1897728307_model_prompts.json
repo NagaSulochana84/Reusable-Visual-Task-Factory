@@ -1,0 +1,44 @@
+{
+    "network_id": "NET_1897728307",
+    "complexity_band": "hard",
+    "image_path": "data\\generated_images\\NET_1897728307.png",
+    "question_count": 6,
+    "questions": [
+        {
+            "question_id": "NET_1897728307_Q01",
+            "dimension": "Dimension 4 - Interchange Reasoning",
+            "question_text": "Can a passenger transfer between the Red Line and the Green Line at 'Grand Valley'?",
+            "expected_answer_type": "boolean"
+        },
+        {
+            "question_id": "NET_1897728307_Q02",
+            "dimension": "Dimension 11 - Alternative Route Reasoning",
+            "question_text": "Assuming all stations and lines are operating normally, what is the minimum number of line transfers required to travel from 'Cedar Park' to 'Green Heights'?",
+            "expected_answer_type": "integer"
+        },
+        {
+            "question_id": "NET_1897728307_Q03",
+            "dimension": "Dimension 3 - Multi-Hop Tracing",
+            "question_text": "Following the Pink Line directly from 'Metro Bridge' to 'North Bridge' along the shortest segment, how many intermediate stations lie strictly between them?",
+            "expected_answer_type": "integer"
+        },
+        {
+            "question_id": "NET_1897728307_Q04",
+            "dimension": "Dimension 2 - Connectivity Understanding",
+            "question_text": "Do the Green Line and the Brown Line connect at a shared interchange station?",
+            "expected_answer_type": "boolean"
+        },
+        {
+            "question_id": "NET_1897728307_Q05",
+            "dimension": "Dimension 15 - Combined Multi-Dimensional Reasoning",
+            "question_text": "A passenger starts at 'Oak Market' on the Orange Line, transfers at 'Silver Bridge' onto the Pink Line, and travels to 'Garden Square' taking the shortest segment along each line. How many total train stops (segments) does this journey take?",
+            "expected_answer_type": "integer"
+        },
+        {
+            "question_id": "NET_1897728307_Q06",
+            "dimension": "Dimension 14 - Network Change and Failure Reasoning",
+            "question_text": "Suppose 'Maple Gardens' station is temporarily closed and trains cannot pass through it. Can a passenger still travel between 'Metro Gardens' and 'West Plaza' using an alternative path?",
+            "expected_answer_type": "boolean"
+        }
+    ]
+}

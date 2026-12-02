@@ -1,0 +1,381 @@
+{
+    "network_id": "NET_693793629",
+    "seed": 693793629,
+    "complexity_band": "easy",
+    "stations": [
+        {
+            "id": "S001",
+            "name": "West Estate",
+            "routes": [
+                "R01",
+                "R02",
+                "R03"
+            ],
+            "type": "interchange"
+        },
+        {
+            "id": "S002",
+            "name": "Royal Estate",
+            "routes": [
+                "R02",
+                "R03"
+            ],
+            "type": "interchange"
+        },
+        {
+            "id": "S003",
+            "name": "Golden Road",
+            "routes": [
+                "R03"
+            ],
+            "type": "regular"
+        },
+        {
+            "id": "S004",
+            "name": "Green Point",
+            "routes": [
+                "R03"
+            ],
+            "type": "regular"
+        },
+        {
+            "id": "S005",
+            "name": "North Center",
+            "routes": [
+                "R01"
+            ],
+            "type": "regular"
+        },
+        {
+            "id": "S006",
+            "name": "Royal Junction",
+            "routes": [
+                "R02"
+            ],
+            "type": "regular"
+        },
+        {
+            "id": "S007",
+            "name": "Garden Plaza",
+            "routes": [
+                "R02"
+            ],
+            "type": "regular"
+        },
+        {
+            "id": "S008",
+            "name": "Maple Road",
+            "routes": [
+                "R01"
+            ],
+            "type": "regular"
+        },
+        {
+            "id": "S009",
+            "name": "West Plaza",
+            "routes": [
+                "R02"
+            ],
+            "type": "regular"
+        },
+        {
+            "id": "S010",
+            "name": "Metro Gardens",
+            "routes": [
+                "R03"
+            ],
+            "type": "regular"
+        },
+        {
+            "id": "S011",
+            "name": "East Plaza",
+            "routes": [
+                "R03"
+            ],
+            "type": "regular"
+        },
+        {
+            "id": "S012",
+            "name": "Green Nagar",
+            "routes": [
+                "R02"
+            ],
+            "type": "regular"
+        },
+        {
+            "id": "S013",
+            "name": "Park Town",
+            "routes": [
+                "R02"
+            ],
+            "type": "regular"
+        },
+        {
+            "id": "S014",
+            "name": "North Junction",
+            "routes": [
+                "R01"
+            ],
+            "type": "regular"
+        },
+        {
+            "id": "S015",
+            "name": "Golden Estate",
+            "routes": [
+                "R01"
+            ],
+            "type": "regular"
+        },
+        {
+            "id": "S016",
+            "name": "Silver Point",
+            "routes": [
+                "R03"
+            ],
+            "type": "regular"
+        },
+        {
+            "id": "S017",
+            "name": "Metro Plaza",
+            "routes": [
+                "R01"
+            ],
+            "type": "regular"
+        },
+        {
+            "id": "S018",
+            "name": "West Junction",
+            "routes": [
+                "R02"
+            ],
+            "type": "regular"
+        },
+        {
+            "id": "S019",
+            "name": "Royal Circle",
+            "routes": [
+                "R02"
+            ],
+            "type": "regular"
+        }
+    ],
+    "routes": [
+        {
+            "id": "R01",
+            "name": "Red Line",
+            "stations": [
+                "S008",
+                "S014",
+                "S017",
+                "S001",
+                "S005",
+                "S015"
+            ],
+            "is_loop": false
+        },
+        {
+            "id": "R02",
+            "name": "Blue Line",
+            "stations": [
+                "S007",
+                "S013",
+                "S009",
+                "S002",
+                "S018",
+                "S019",
+                "S012",
+                "S001",
+                "S006"
+            ],
+            "is_loop": false
+        },
+        {
+            "id": "R03",
+            "name": "Green Line",
+            "stations": [
+                "S016",
+                "S004",
+                "S002",
+                "S010",
+                "S011",
+                "S001",
+                "S003"
+            ],
+            "is_loop": true
+        }
+    ],
+    "connections": [
+        {
+            "station_a": "S008",
+            "station_b": "S014",
+            "routes": [
+                "R01"
+            ]
+        },
+        {
+            "station_a": "S014",
+            "station_b": "S017",
+            "routes": [
+                "R01"
+            ]
+        },
+        {
+            "station_a": "S001",
+            "station_b": "S017",
+            "routes": [
+                "R01"
+            ]
+        },
+        {
+            "station_a": "S001",
+            "station_b": "S005",
+            "routes": [
+                "R01"
+            ]
+        },
+        {
+            "station_a": "S005",
+            "station_b": "S015",
+            "routes": [
+                "R01"
+            ]
+        },
+        {
+            "station_a": "S007",
+            "station_b": "S013",
+            "routes": [
+                "R02"
+            ]
+        },
+        {
+            "station_a": "S009",
+            "station_b": "S013",
+            "routes": [
+                "R02"
+            ]
+        },
+        {
+            "station_a": "S002",
+            "station_b": "S009",
+            "routes": [
+                "R02"
+            ]
+        },
+        {
+            "station_a": "S002",
+            "station_b": "S018",
+            "routes": [
+                "R02"
+            ]
+        },
+        {
+            "station_a": "S018",
+            "station_b": "S019",
+            "routes": [
+                "R02"
+            ]
+        },
+        {
+            "station_a": "S012",
+            "station_b": "S019",
+            "routes": [
+                "R02"
+            ]
+        },
+        {
+            "station_a": "S001",
+            "station_b": "S012",
+            "routes": [
+                "R02"
+            ]
+        },
+        {
+            "station_a": "S001",
+            "station_b": "S006",
+            "routes": [
+                "R02"
+            ]
+        },
+        {
+            "station_a": "S004",
+            "station_b": "S016",
+            "routes": [
+                "R03"
+            ]
+        },
+        {
+            "station_a": "S002",
+            "station_b": "S004",
+            "routes": [
+                "R03"
+            ]
+        },
+        {
+            "station_a": "S002",
+            "station_b": "S010",
+            "routes": [
+                "R03"
+            ]
+        },
+        {
+            "station_a": "S010",
+            "station_b": "S011",
+            "routes": [
+                "R03"
+            ]
+        },
+        {
+            "station_a": "S001",
+            "station_b": "S011",
+            "routes": [
+                "R03"
+            ]
+        },
+        {
+            "station_a": "S001",
+            "station_b": "S003",
+            "routes": [
+                "R03"
+            ]
+        },
+        {
+            "station_a": "S003",
+            "station_b": "S016",
+            "routes": [
+                "R03"
+            ]
+        }
+    ],
+    "interchanges": [
+        {
+            "station_id": "S001",
+            "station_name": "West Estate",
+            "routes": [
+                "R01",
+                "R02",
+                "R03"
+            ]
+        },
+        {
+            "station_id": "S002",
+            "station_name": "Royal Estate",
+            "routes": [
+                "R02",
+                "R03"
+            ]
+        }
+    ],
+    "isolated_stations": [],
+    "visual_crossings": [],
+    "statistics": {
+        "station_count": 19,
+        "route_count": 3,
+        "connection_count": 20,
+        "interchange_count": 2,
+        "isolated_station_count": 0,
+        "component_count": 1,
+        "branching_station_count": 2,
+        "loop_route_count": 1,
+        "visual_crossing_candidate_count": 0
+    }
+}

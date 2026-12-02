@@ -1,0 +1,127 @@
+{
+    "network_id": "NET_3090927023",
+    "seed": 3090927023,
+    "complexity_band": "medium",
+    "image_path": "data\\generated_images\\NET_3090927023.png",
+    "verified_answer_count": 6,
+    "answers": [
+        {
+            "question_id": "NET_3090927023_Q01",
+            "dimension": "Dimension 3 - Multi-Hop Tracing",
+            "category": "multihop_intermediate_stop_count",
+            "answer_type": "integer",
+            "ground_truth": 12,
+            "supporting_evidence": {
+                "route_name": "Yellow Line",
+                "start_station": "Lake Square",
+                "end_station": "Central Junction",
+                "intermediate_stations": [
+                    "River Point",
+                    "Golden Gardens",
+                    "Central Plaza",
+                    "Golden Center",
+                    "Cedar Square",
+                    "Garden Gardens",
+                    "Crystal Center",
+                    "Cedar Cross",
+                    "Garden Valley",
+                    "Crystal Colony",
+                    "Golden Park",
+                    "Cedar Road"
+                ]
+            },
+            "verified": true
+        },
+        {
+            "question_id": "NET_3090927023_Q02",
+            "dimension": "Dimension 10 - Route Existence and Reachability",
+            "category": "unreachable_isolated_station",
+            "answer_type": "boolean",
+            "ground_truth": false,
+            "supporting_evidence": {
+                "origin": "Hill Cross",
+                "destination": "Green Road",
+                "reason": "Destination is an isolated station with no track connections."
+            },
+            "verified": true
+        },
+        {
+            "question_id": "NET_3090927023_Q03",
+            "dimension": "Dimension 1 - Basic Visual Recognition",
+            "category": "visual_recognition_station_count",
+            "answer_type": "integer",
+            "ground_truth": 11,
+            "supporting_evidence": {
+                "route_id": "R03",
+                "route_name": "Green Line",
+                "is_loop": false,
+                "ordered_stations": [
+                    "Hill Market",
+                    "Metro Junction",
+                    "Green Park",
+                    "Central Road",
+                    "Hill Road",
+                    "North Valley",
+                    "Lake Market",
+                    "Garden Heights",
+                    "River Harbor",
+                    "Maple Cross",
+                    "South Valley"
+                ]
+            },
+            "verified": true
+        },
+        {
+            "question_id": "NET_3090927023_Q04",
+            "dimension": "Dimension 13 - Global Network Understanding",
+            "category": "global_isolated_stations",
+            "answer_type": "list",
+            "ground_truth": [
+                "Green Road"
+            ],
+            "supporting_evidence": {
+                "isolated_station_ids": [
+                    "S059"
+                ],
+                "isolated_station_names": [
+                    "Green Road"
+                ]
+            },
+            "verified": true
+        },
+        {
+            "question_id": "NET_3090927023_Q05",
+            "dimension": "Dimension 14 - Network Change and Failure Reasoning",
+            "category": "station_closure_reachability",
+            "answer_type": "boolean",
+            "ground_truth": false,
+            "supporting_evidence": {
+                "closed_station": "Maple Harbor",
+                "origin": "Maple Gardens",
+                "destination": "Lake Town",
+                "is_graph_articulation_point": true,
+                "still_reachable": false
+            },
+            "verified": true
+        },
+        {
+            "question_id": "NET_3090927023_Q06",
+            "dimension": "Dimension 9 - Interchange Reasoning",
+            "category": "valid_interchange_lines",
+            "answer_type": "list",
+            "ground_truth": [
+                "Red Line",
+                "Yellow Line"
+            ],
+            "supporting_evidence": {
+                "station_id": "S004",
+                "station_name": "Central Junction",
+                "routes": [
+                    "Red Line",
+                    "Yellow Line"
+                ]
+            },
+            "verified": true
+        }
+    ]
+}

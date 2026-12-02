@@ -1,0 +1,44 @@
+{
+    "network_id": "NET_2855199303",
+    "complexity_band": "medium",
+    "image_path": "data\\generated_images\\NET_2855199303.png",
+    "question_count": 6,
+    "questions": [
+        {
+            "question_id": "NET_2855199303_Q01",
+            "dimension": "Dimension 1 - Basic Visual Recognition",
+            "question_text": "How many distinct stations are located along the Yellow Line?",
+            "expected_answer_type": "integer"
+        },
+        {
+            "question_id": "NET_2855199303_Q02",
+            "dimension": "Dimension 9 - Interchange Reasoning",
+            "question_text": "Which metro lines intersect and allow transfers at 'Metro Junction'?",
+            "expected_answer_type": "list"
+        },
+        {
+            "question_id": "NET_2855199303_Q03",
+            "dimension": "Dimension 13 - Global Network Understanding",
+            "question_text": "How many metro lines on this map form closed circular loops?",
+            "expected_answer_type": "integer"
+        },
+        {
+            "question_id": "NET_2855199303_Q04",
+            "dimension": "Dimension 2 - Connectivity Understanding",
+            "question_text": "Do the Blue Line and the Green Line connect at a shared interchange station?",
+            "expected_answer_type": "boolean"
+        },
+        {
+            "question_id": "NET_2855199303_Q05",
+            "dimension": "Dimension 14 - Network Change and Failure Reasoning",
+            "question_text": "Suppose 'River Plaza' station is temporarily closed and trains cannot pass through it. Can a passenger still travel between 'Royal Valley' and 'Cedar Street' using an alternative path?",
+            "expected_answer_type": "boolean"
+        },
+        {
+            "question_id": "NET_2855199303_Q06",
+            "dimension": "Dimension 11 - Alternative Route Reasoning",
+            "question_text": "Assuming all stations and lines are operating normally, what is the minimum number of line transfers required to travel from 'River Road' to 'West Harbor'?",
+            "expected_answer_type": "integer"
+        }
+    ]
+}

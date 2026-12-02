@@ -1,0 +1,119 @@
+{
+    "network_id": "NET_2362460212",
+    "network_seed": 2362460212,
+    "qa_seed": 436694373,
+    "complexity_band": "medium",
+    "image_filename": "NET_2362460212.png",
+    "question_count": 6,
+    "questions": [
+        {
+            "question_id": "NET_2362460212_Q01",
+            "dimension": "Dimension 15 - Combined Multi-Dimensional Reasoning",
+            "category": "combined_transfer_and_stop_count",
+            "question_text": "A passenger starts at 'East Estate' on the Purple Line, transfers at 'Central Colony' onto the Blue Line, and travels to 'Crystal Junction' taking the shortest segment along each line. How many total train stops (segments) does this journey take?",
+            "answer_type": "integer",
+            "ground_truth": 8,
+            "supporting_evidence": {
+                "origin": "East Estate",
+                "transfer_station": "Central Colony",
+                "destination": "Crystal Junction",
+                "start_line": "Purple Line",
+                "end_line": "Blue Line",
+                "station_sequence": [
+                    "East Estate",
+                    "Crystal Heights",
+                    "Oak Street",
+                    "Metro Circle",
+                    "Metro Colony",
+                    "Grand Street",
+                    "Central Colony",
+                    "Garden Park",
+                    "Crystal Junction"
+                ],
+                "total_segments": 8
+            }
+        },
+        {
+            "question_id": "NET_2362460212_Q02",
+            "dimension": "Dimension 10 - Route Existence and Reachability",
+            "category": "unreachable_isolated_station",
+            "question_text": "Is it possible to travel from 'Oak Center' to 'Green Estate' using the metro network?",
+            "answer_type": "boolean",
+            "ground_truth": false,
+            "supporting_evidence": {
+                "origin": "Oak Center",
+                "destination": "Green Estate",
+                "reason": "Destination is an isolated station with no track connections."
+            }
+        },
+        {
+            "question_id": "NET_2362460212_Q03",
+            "dimension": "Dimension 1 - Basic Visual Recognition",
+            "category": "visual_recognition_station_count",
+            "question_text": "How many distinct stations are located along the Blue Line?",
+            "answer_type": "integer",
+            "ground_truth": 10,
+            "supporting_evidence": {
+                "route_id": "R02",
+                "route_name": "Blue Line",
+                "is_loop": false,
+                "ordered_stations": [
+                    "Central Harbor",
+                    "Silver Valley",
+                    "Central Colony",
+                    "Garden Park",
+                    "Crystal Junction",
+                    "Central Cross",
+                    "South Harbor",
+                    "Royal Gardens",
+                    "Hill Center",
+                    "North Cross"
+                ]
+            }
+        },
+        {
+            "question_id": "NET_2362460212_Q04",
+            "dimension": "Dimension 4 - Interchange Reasoning",
+            "category": "invalid_transfer_trap",
+            "question_text": "Can a passenger transfer between the Green Line and the Red Line at 'Park Point'?",
+            "answer_type": "boolean",
+            "ground_truth": false,
+            "supporting_evidence": {
+                "station_name": "Park Point",
+                "station_type": "regular",
+                "actual_routes": [
+                    "Green Line"
+                ],
+                "queried_other_route": "Red Line"
+            }
+        },
+        {
+            "question_id": "NET_2362460212_Q05",
+            "dimension": "Dimension 2 - Connectivity Understanding",
+            "category": "true_interchange_connection",
+            "question_text": "Do the Red Line and the Green Line connect at a shared interchange station?",
+            "answer_type": "boolean",
+            "ground_truth": true,
+            "supporting_evidence": {
+                "route_a": "Red Line",
+                "route_b": "Green Line",
+                "interchange_station": "Lake Town"
+            }
+        },
+        {
+            "question_id": "NET_2362460212_Q06",
+            "dimension": "Dimension 14 - Network Change and Failure Reasoning",
+            "category": "station_closure_reachability",
+            "question_text": "Suppose 'Oak Center' station is temporarily closed and trains cannot pass through it. Can a passenger still travel between 'Oak Heights' and 'River Junction' using an alternative path?",
+            "answer_type": "boolean",
+            "ground_truth": true,
+            "supporting_evidence": {
+                "closed_station": "Oak Center",
+                "origin": "Oak Heights",
+                "destination": "River Junction",
+                "is_graph_articulation_point": false,
+                "still_reachable": true
+            }
+        }
+    ]
+}

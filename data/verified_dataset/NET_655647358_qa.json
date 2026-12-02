@@ -1,0 +1,144 @@
+{
+    "network_id": "NET_655647358",
+    "network_seed": 655647358,
+    "qa_seed": 165426392,
+    "complexity_band": "hard",
+    "image_filename": "NET_655647358.png",
+    "question_count": 6,
+    "questions": [
+        {
+            "question_id": "NET_655647358_Q01",
+            "dimension": "Dimension 14 - Network Change and Failure Reasoning",
+            "category": "station_closure_reachability",
+            "question_text": "Suppose 'West Estate' station is temporarily closed and trains cannot pass through it. Can a passenger still travel between 'Hill Gardens' and 'Silver Valley' using an alternative path?",
+            "answer_type": "boolean",
+            "ground_truth": false,
+            "supporting_evidence": {
+                "closed_station": "West Estate",
+                "origin": "Hill Gardens",
+                "destination": "Silver Valley",
+                "is_graph_articulation_point": true,
+                "still_reachable": false
+            }
+        },
+        {
+            "question_id": "NET_655647358_Q02",
+            "dimension": "Dimension 2 - Connectivity Understanding",
+            "category": "visual_crossing_trap",
+            "question_text": "At the point on the map where the Purple Line and the Magenta Line visually cross each other, is there an interchange station connecting these two lines where a passenger can transfer?",
+            "answer_type": "boolean",
+            "ground_truth": false,
+            "supporting_evidence": {
+                "route_a": "Purple Line",
+                "route_b": "Magenta Line",
+                "crossing_coordinates": [
+                    441.21,
+                    486.54
+                ],
+                "shared_stations": []
+            }
+        },
+        {
+            "question_id": "NET_655647358_Q03",
+            "dimension": "Dimension 15 - Combined Multi-Dimensional Reasoning",
+            "category": "combined_transfer_and_stop_count",
+            "question_text": "A passenger starts at 'Oak Valley' on the Pink Line, transfers at 'North Street' onto the Purple Line, and travels to 'Metro Town' taking the shortest segment along each line. How many total train stops (segments) does this journey take?",
+            "answer_type": "integer",
+            "ground_truth": 14,
+            "supporting_evidence": {
+                "origin": "Oak Valley",
+                "transfer_station": "North Street",
+                "destination": "Metro Town",
+                "start_line": "Pink Line",
+                "end_line": "Purple Line",
+                "station_sequence": [
+                    "Oak Valley",
+                    "East Point",
+                    "Hill Bridge",
+                    "North Square",
+                    "Central Circle",
+                    "Grand Plaza",
+                    "South Point",
+                    "South Junction",
+                    "North Street",
+                    "Crystal Harbor",
+                    "West Bridge",
+                    "Golden Road",
+                    "West Estate",
+                    "Maple Road",
+                    "Metro Town"
+                ],
+                "total_segments": 14
+            }
+        },
+        {
+            "question_id": "NET_655647358_Q04",
+            "dimension": "Dimension 9 - Interchange Reasoning",
+            "category": "valid_interchange_lines",
+            "question_text": "Which metro lines intersect and allow transfers at 'East Park'?",
+            "answer_type": "list",
+            "ground_truth": [
+                "Orange Line",
+                "Purple Line"
+            ],
+            "supporting_evidence": {
+                "station_id": "S010",
+                "station_name": "East Park",
+                "routes": [
+                    "Orange Line",
+                    "Purple Line"
+                ]
+            }
+        },
+        {
+            "question_id": "NET_655647358_Q05",
+            "dimension": "Dimension 3 - Multi-Hop Tracing",
+            "category": "multihop_intermediate_stop_count",
+            "question_text": "Following the Brown Line directly from 'Park Valley' to 'River Road' along the shortest segment, how many intermediate stations lie strictly between them?",
+            "answer_type": "integer",
+            "ground_truth": 7,
+            "supporting_evidence": {
+                "route_name": "Brown Line",
+                "start_station": "Park Valley",
+                "end_station": "River Road",
+                "intermediate_stations": [
+                    "Oak Town",
+                    "Golden Harbor",
+                    "Metro Estate",
+                    "South Estate",
+                    "Cedar Valley",
+                    "Royal Colony",
+                    "Maple Street"
+                ]
+            }
+        },
+        {
+            "question_id": "NET_655647358_Q06",
+            "dimension": "Dimension 11 - Alternative Route Reasoning",
+            "category": "alternative_routes_and_transfers",
+            "question_text": "Assuming all stations and lines are operating normally, what is the minimum number of line transfers required to travel from 'Metro Square' to 'East Park'?",
+            "answer_type": "integer",
+            "ground_truth": 1,
+            "supporting_evidence": {
+                "origin": "Metro Square",
+                "destination": "East Park",
+                "optimal_station_path": [
+                    "Metro Square",
+                    "Central Center",
+                    "Oak Valley",
+                    "East Point",
+                    "Hill Bridge",
+                    "North Square",
+                    "Central Cross",
+                    "East Park"
+                ],
+                "routes_used": [
+                    "Pink Line",
+                    "Orange Line"
+                ],
+                "total_stops": 7,
+                "multiple_simple_paths_exist": true
+            }
+        }
+    ]
+}

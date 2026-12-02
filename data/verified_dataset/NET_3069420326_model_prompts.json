@@ -1,0 +1,44 @@
+{
+    "network_id": "NET_3069420326",
+    "complexity_band": "medium",
+    "image_path": "data\\generated_images\\NET_3069420326.png",
+    "question_count": 6,
+    "questions": [
+        {
+            "question_id": "NET_3069420326_Q01",
+            "dimension": "Dimension 2 - Connectivity Understanding",
+            "question_text": "Do the Green Line and the Blue Line connect at a shared interchange station?",
+            "expected_answer_type": "boolean"
+        },
+        {
+            "question_id": "NET_3069420326_Q02",
+            "dimension": "Dimension 13 - Global Network Understanding",
+            "question_text": "How many metro lines on this map form closed circular loops?",
+            "expected_answer_type": "integer"
+        },
+        {
+            "question_id": "NET_3069420326_Q03",
+            "dimension": "Dimension 3 - Multi-Hop Tracing",
+            "question_text": "Following the Green Line directly from 'Maple Square' to 'Oak Nagar' along the shortest segment, how many intermediate stations lie strictly between them?",
+            "expected_answer_type": "integer"
+        },
+        {
+            "question_id": "NET_3069420326_Q04",
+            "dimension": "Dimension 1 - Basic Visual Recognition",
+            "question_text": "How many distinct stations are located along the Blue Line?",
+            "expected_answer_type": "integer"
+        },
+        {
+            "question_id": "NET_3069420326_Q05",
+            "dimension": "Dimension 15 - Combined Multi-Dimensional Reasoning",
+            "question_text": "A passenger starts at 'Crystal Town' on the Green Line, transfers at 'Golden Circle' onto the Red Line, and travels to 'Silver Colony' taking the shortest segment along each line. How many total train stops (segments) does this journey take?",
+            "expected_answer_type": "integer"
+        },
+        {
+            "question_id": "NET_3069420326_Q06",
+            "dimension": "Dimension 14 - Network Change and Failure Reasoning",
+            "question_text": "Suppose 'Golden Circle' station is temporarily closed and trains cannot pass through it. Can a passenger still travel between 'Cedar Gardens' and 'Grand Estate' using an alternative path?",
+            "expected_answer_type": "boolean"
+        }
+    ]
+}

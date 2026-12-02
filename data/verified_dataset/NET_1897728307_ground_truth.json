@@ -1,0 +1,147 @@
+{
+    "network_id": "NET_1897728307",
+    "seed": 1897728307,
+    "complexity_band": "hard",
+    "image_path": "data\\generated_images\\NET_1897728307.png",
+    "verified_answer_count": 6,
+    "answers": [
+        {
+            "question_id": "NET_1897728307_Q01",
+            "dimension": "Dimension 4 - Interchange Reasoning",
+            "category": "invalid_transfer_trap",
+            "answer_type": "boolean",
+            "ground_truth": false,
+            "supporting_evidence": {
+                "station_name": "Grand Valley",
+                "station_type": "regular",
+                "actual_routes": [
+                    "Red Line"
+                ],
+                "queried_other_route": "Green Line"
+            },
+            "verified": true
+        },
+        {
+            "question_id": "NET_1897728307_Q02",
+            "dimension": "Dimension 11 - Alternative Route Reasoning",
+            "category": "alternative_routes_and_transfers",
+            "answer_type": "integer",
+            "ground_truth": 3,
+            "supporting_evidence": {
+                "origin": "Cedar Park",
+                "destination": "Green Heights",
+                "optimal_station_path": [
+                    "Cedar Park",
+                    "Maple Town",
+                    "North Valley",
+                    "East Point",
+                    "Oak Gardens",
+                    "Grand Nagar",
+                    "East Center",
+                    "Maple Junction",
+                    "Oak Colony",
+                    "Hill Valley",
+                    "South Market",
+                    "Golden Circle",
+                    "Crystal Road",
+                    "Maple Gardens",
+                    "River Street",
+                    "Garden Colony",
+                    "Cedar Circle",
+                    "Golden Nagar",
+                    "Golden Street",
+                    "Green Heights"
+                ],
+                "routes_used": [
+                    "Purple Line",
+                    "Red Line",
+                    "Yellow Line",
+                    "Pink Line"
+                ],
+                "total_stops": 19,
+                "multiple_simple_paths_exist": false
+            },
+            "verified": true
+        },
+        {
+            "question_id": "NET_1897728307_Q03",
+            "dimension": "Dimension 3 - Multi-Hop Tracing",
+            "category": "multihop_intermediate_stop_count",
+            "answer_type": "integer",
+            "ground_truth": 14,
+            "supporting_evidence": {
+                "route_name": "Pink Line",
+                "start_station": "Metro Bridge",
+                "end_station": "North Bridge",
+                "intermediate_stations": [
+                    "Garden Square",
+                    "Garden Bridge",
+                    "Metro Center",
+                    "Silver Bridge",
+                    "Green Heights",
+                    "Golden Street",
+                    "Golden Nagar",
+                    "Cedar Circle",
+                    "Garden Colony",
+                    "River Street",
+                    "Maple Gardens",
+                    "West Plaza",
+                    "Grand Town",
+                    "Oak Center"
+                ]
+            },
+            "verified": true
+        },
+        {
+            "question_id": "NET_1897728307_Q04",
+            "dimension": "Dimension 2 - Connectivity Understanding",
+            "category": "true_interchange_connection",
+            "answer_type": "boolean",
+            "ground_truth": true,
+            "supporting_evidence": {
+                "route_a": "Green Line",
+                "route_b": "Brown Line",
+                "interchange_station": "Green Bridge"
+            },
+            "verified": true
+        },
+        {
+            "question_id": "NET_1897728307_Q05",
+            "dimension": "Dimension 15 - Combined Multi-Dimensional Reasoning",
+            "category": "combined_transfer_and_stop_count",
+            "answer_type": "integer",
+            "ground_truth": 4,
+            "supporting_evidence": {
+                "origin": "Oak Market",
+                "transfer_station": "Silver Bridge",
+                "destination": "Garden Square",
+                "start_line": "Orange Line",
+                "end_line": "Pink Line",
+                "station_sequence": [
+                    "Oak Market",
+                    "Silver Bridge",
+                    "Metro Center",
+                    "Garden Bridge",
+                    "Garden Square"
+                ],
+                "total_segments": 4
+            },
+            "verified": true
+        },
+        {
+            "question_id": "NET_1897728307_Q06",
+            "dimension": "Dimension 14 - Network Change and Failure Reasoning",
+            "category": "station_closure_reachability",
+            "answer_type": "boolean",
+            "ground_truth": false,
+            "supporting_evidence": {
+                "closed_station": "Maple Gardens",
+                "origin": "Metro Gardens",
+                "destination": "West Plaza",
+                "is_graph_articulation_point": true,
+                "still_reachable": false
+            },
+            "verified": true
+        }
+    ]
+}

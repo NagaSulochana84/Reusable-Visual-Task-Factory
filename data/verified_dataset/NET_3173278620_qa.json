@@ -1,0 +1,112 @@
+{
+    "network_id": "NET_3173278620",
+    "network_seed": 3173278620,
+    "qa_seed": 896247486,
+    "complexity_band": "medium",
+    "image_filename": "NET_3173278620.png",
+    "question_count": 6,
+    "questions": [
+        {
+            "question_id": "NET_3173278620_Q01",
+            "dimension": "Dimension 9 - Interchange Reasoning",
+            "category": "valid_interchange_lines",
+            "question_text": "Which metro lines intersect and allow transfers at 'Silver Park'?",
+            "answer_type": "list",
+            "ground_truth": [
+                "Green Line",
+                "Orange Line"
+            ],
+            "supporting_evidence": {
+                "station_id": "S009",
+                "station_name": "Silver Park",
+                "routes": [
+                    "Green Line",
+                    "Orange Line"
+                ]
+            }
+        },
+        {
+            "question_id": "NET_3173278620_Q02",
+            "dimension": "Dimension 14 - Network Change and Failure Reasoning",
+            "category": "station_closure_reachability",
+            "question_text": "Suppose 'Central Park' station is temporarily closed and trains cannot pass through it. Can a passenger still travel between 'Metro Gardens' and 'Cedar Nagar' using an alternative path?",
+            "answer_type": "boolean",
+            "ground_truth": false,
+            "supporting_evidence": {
+                "closed_station": "Central Park",
+                "origin": "Metro Gardens",
+                "destination": "Cedar Nagar",
+                "is_graph_articulation_point": true,
+                "still_reachable": false
+            }
+        },
+        {
+            "question_id": "NET_3173278620_Q03",
+            "dimension": "Dimension 3 - Multi-Hop Tracing",
+            "category": "multihop_intermediate_stop_count",
+            "question_text": "Following the Purple Line directly from 'Grand Circle' to 'Central Junction' along the shortest segment, how many intermediate stations lie strictly between them?",
+            "answer_type": "integer",
+            "ground_truth": 3,
+            "supporting_evidence": {
+                "route_name": "Purple Line",
+                "start_station": "Grand Circle",
+                "end_station": "Central Junction",
+                "intermediate_stations": [
+                    "Park Cross",
+                    "West Center",
+                    "River Estate"
+                ]
+            }
+        },
+        {
+            "question_id": "NET_3173278620_Q04",
+            "dimension": "Dimension 2 - Connectivity Understanding",
+            "category": "true_interchange_connection",
+            "question_text": "Do the Orange Line and the Yellow Line connect at a shared interchange station?",
+            "answer_type": "boolean",
+            "ground_truth": true,
+            "supporting_evidence": {
+                "route_a": "Orange Line",
+                "route_b": "Yellow Line",
+                "interchange_station": "Central Park"
+            }
+        },
+        {
+            "question_id": "NET_3173278620_Q05",
+            "dimension": "Dimension 10 - Route Existence and Reachability",
+            "category": "unreachable_isolated_station",
+            "question_text": "Is it possible to travel from 'Central Park' to 'Metro Bridge' using the metro network?",
+            "answer_type": "boolean",
+            "ground_truth": false,
+            "supporting_evidence": {
+                "origin": "Central Park",
+                "destination": "Metro Bridge",
+                "reason": "Destination is an isolated station with no track connections."
+            }
+        },
+        {
+            "question_id": "NET_3173278620_Q06",
+            "dimension": "Dimension 15 - Combined Multi-Dimensional Reasoning",
+            "category": "combined_transfer_and_stop_count",
+            "question_text": "A passenger starts at 'Maple Cross' on the Yellow Line, transfers at 'Central Park' onto the Orange Line, and travels to 'Lake Square' taking the shortest segment along each line. How many total train stops (segments) does this journey take?",
+            "answer_type": "integer",
+            "ground_truth": 5,
+            "supporting_evidence": {
+                "origin": "Maple Cross",
+                "transfer_station": "Central Park",
+                "destination": "Lake Square",
+                "start_line": "Yellow Line",
+                "end_line": "Orange Line",
+                "station_sequence": [
+                    "Maple Cross",
+                    "Lake Bridge",
+                    "Central Park",
+                    "Cedar Nagar",
+                    "Royal Nagar",
+                    "Lake Square"
+                ],
+                "total_segments": 5
+            }
+        }
+    ]
+}

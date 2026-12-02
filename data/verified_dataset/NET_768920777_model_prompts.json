@@ -1,0 +1,44 @@
+{
+    "network_id": "NET_768920777",
+    "complexity_band": "easy",
+    "image_path": "data\\generated_images\\NET_768920777.png",
+    "question_count": 6,
+    "questions": [
+        {
+            "question_id": "NET_768920777_Q01",
+            "dimension": "Dimension 3 - Multi-Hop Tracing",
+            "question_text": "Following the Blue Line directly from 'North Market' to 'Hill Cross' along the shortest segment, how many intermediate stations lie strictly between them?",
+            "expected_answer_type": "integer"
+        },
+        {
+            "question_id": "NET_768920777_Q02",
+            "dimension": "Dimension 11 - Alternative Route Reasoning",
+            "question_text": "Assuming all stations and lines are operating normally, what is the minimum number of line transfers required to travel from 'Central Market' to 'Hill Cross'?",
+            "expected_answer_type": "integer"
+        },
+        {
+            "question_id": "NET_768920777_Q03",
+            "dimension": "Dimension 13 - Global Network Understanding",
+            "question_text": "How many metro lines on this map form closed circular loops?",
+            "expected_answer_type": "integer"
+        },
+        {
+            "question_id": "NET_768920777_Q04",
+            "dimension": "Dimension 15 - Combined Multi-Dimensional Reasoning",
+            "question_text": "A passenger starts at 'Hill Square' on the Green Line, transfers at 'Grand Estate' onto the Blue Line, and travels to 'North Market' taking the shortest segment along each line. How many total train stops (segments) does this journey take?",
+            "expected_answer_type": "integer"
+        },
+        {
+            "question_id": "NET_768920777_Q05",
+            "dimension": "Dimension 2 - Connectivity Understanding",
+            "question_text": "Do the Yellow Line and the Green Line connect at a shared interchange station?",
+            "expected_answer_type": "boolean"
+        },
+        {
+            "question_id": "NET_768920777_Q06",
+            "dimension": "Dimension 14 - Network Change and Failure Reasoning",
+            "question_text": "Suppose 'Hill Bridge' station is temporarily closed and trains cannot pass through it. Can a passenger still travel between 'Green Cross' and 'Central Town' using an alternative path?",
+            "expected_answer_type": "boolean"
+        }
+    ]
+}

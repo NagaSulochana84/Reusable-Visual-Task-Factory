@@ -1,0 +1,107 @@
+{
+    "network_id": "NET_1907868060",
+    "network_seed": 1907868060,
+    "qa_seed": 659550594,
+    "complexity_band": "hard",
+    "image_filename": "NET_1907868060.png",
+    "question_count": 6,
+    "questions": [
+        {
+            "question_id": "NET_1907868060_Q01",
+            "dimension": "Dimension 2 - Connectivity Understanding",
+            "category": "true_interchange_connection",
+            "question_text": "Do the Lime Line and the Cyan Line connect at a shared interchange station?",
+            "answer_type": "boolean",
+            "ground_truth": true,
+            "supporting_evidence": {
+                "route_a": "Lime Line",
+                "route_b": "Cyan Line",
+                "interchange_station": "Garden Estate"
+            }
+        },
+        {
+            "question_id": "NET_1907868060_Q02",
+            "dimension": "Dimension 9 - Interchange Reasoning",
+            "category": "valid_interchange_lines",
+            "question_text": "Which metro lines intersect and allow transfers at 'Lake Road'?",
+            "answer_type": "list",
+            "ground_truth": [
+                "Blue Line",
+                "Teal Line"
+            ],
+            "supporting_evidence": {
+                "station_id": "S013",
+                "station_name": "Lake Road",
+                "routes": [
+                    "Blue Line",
+                    "Teal Line"
+                ]
+            }
+        },
+        {
+            "question_id": "NET_1907868060_Q03",
+            "dimension": "Dimension 10 - Route Existence and Reachability",
+            "category": "unreachable_isolated_station",
+            "question_text": "Is it possible to travel from 'River Road' to 'Crystal Valley' using the metro network?",
+            "answer_type": "boolean",
+            "ground_truth": false,
+            "supporting_evidence": {
+                "origin": "River Road",
+                "destination": "Crystal Valley",
+                "reason": "Destination is an isolated station with no track connections."
+            }
+        },
+        {
+            "question_id": "NET_1907868060_Q04",
+            "dimension": "Dimension 15 - Combined Multi-Dimensional Reasoning",
+            "category": "combined_transfer_and_stop_count",
+            "question_text": "A passenger starts at 'East Park' on the Blue Line, transfers at 'Green Estate' onto the Purple Line, and travels to 'South Circle' taking the shortest segment along each line. How many total train stops (segments) does this journey take?",
+            "answer_type": "integer",
+            "ground_truth": 3,
+            "supporting_evidence": {
+                "origin": "East Park",
+                "transfer_station": "Green Estate",
+                "destination": "South Circle",
+                "start_line": "Blue Line",
+                "end_line": "Purple Line",
+                "station_sequence": [
+                    "East Park",
+                    "Maple Point",
+                    "Green Estate",
+                    "South Circle"
+                ],
+                "total_segments": 3
+            }
+        },
+        {
+            "question_id": "NET_1907868060_Q05",
+            "dimension": "Dimension 1 - Basic Visual Recognition",
+            "category": "visual_recognition_line_identification",
+            "question_text": "Which metro line serves the station 'Metro Junction'?",
+            "answer_type": "string",
+            "ground_truth": "Cyan Line",
+            "supporting_evidence": {
+                "station_id": "S066",
+                "station_name": "Metro Junction",
+                "route_id": "R09"
+            }
+        },
+        {
+            "question_id": "NET_1907868060_Q06",
+            "dimension": "Dimension 3 - Multi-Hop Tracing",
+            "category": "multihop_intermediate_stop_count",
+            "question_text": "Following the Teal Line directly from 'Park Center' to 'Garden Junction' along the shortest segment, how many intermediate stations lie strictly between them?",
+            "answer_type": "integer",
+            "ground_truth": 2,
+            "supporting_evidence": {
+                "route_name": "Teal Line",
+                "start_station": "Park Center",
+                "end_station": "Garden Junction",
+                "intermediate_stations": [
+                    "Lake Road",
+                    "Garden Circle"
+                ]
+            }
+        }
+    ]
+}

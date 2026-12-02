@@ -1,0 +1,44 @@
+{
+    "network_id": "NET_598497081",
+    "complexity_band": "medium",
+    "image_path": "data\\generated_images\\NET_598497081.png",
+    "question_count": 6,
+    "questions": [
+        {
+            "question_id": "NET_598497081_Q01",
+            "dimension": "Dimension 14 - Network Change and Failure Reasoning",
+            "question_text": "Suppose 'Silver Colony' station is temporarily closed and trains cannot pass through it. Can a passenger still travel between 'West Town' and 'Garden Junction' using an alternative path?",
+            "expected_answer_type": "boolean"
+        },
+        {
+            "question_id": "NET_598497081_Q02",
+            "dimension": "Dimension 15 - Combined Multi-Dimensional Reasoning",
+            "question_text": "A passenger starts at 'Maple Harbor' on the Green Line, transfers at 'Royal Street' onto the Red Line, and travels to 'Cedar Harbor' taking the shortest segment along each line. How many total train stops (segments) does this journey take?",
+            "expected_answer_type": "integer"
+        },
+        {
+            "question_id": "NET_598497081_Q03",
+            "dimension": "Dimension 10 - Route Existence and Reachability",
+            "question_text": "Is it possible to travel from 'Silver Road' to 'Lake Circle' using the metro network?",
+            "expected_answer_type": "boolean"
+        },
+        {
+            "question_id": "NET_598497081_Q04",
+            "dimension": "Dimension 1 - Basic Visual Recognition",
+            "question_text": "How many distinct stations are located along the Green Line?",
+            "expected_answer_type": "integer"
+        },
+        {
+            "question_id": "NET_598497081_Q05",
+            "dimension": "Dimension 2 - Connectivity Understanding",
+            "question_text": "Do the Yellow Line and the Orange Line connect at a shared interchange station?",
+            "expected_answer_type": "boolean"
+        },
+        {
+            "question_id": "NET_598497081_Q06",
+            "dimension": "Dimension 13 - Global Network Understanding",
+            "question_text": "Which stations on the map are completely isolated and not connected to any metro line?",
+            "expected_answer_type": "list"
+        }
+    ]
+}

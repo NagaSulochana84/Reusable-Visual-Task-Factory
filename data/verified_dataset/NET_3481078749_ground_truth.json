@@ -1,0 +1,117 @@
+{
+    "network_id": "NET_3481078749",
+    "seed": 3481078749,
+    "complexity_band": "hard",
+    "image_path": "data\\generated_images\\NET_3481078749.png",
+    "verified_answer_count": 6,
+    "answers": [
+        {
+            "question_id": "NET_3481078749_Q01",
+            "dimension": "Dimension 14 - Network Change and Failure Reasoning",
+            "category": "station_closure_reachability",
+            "answer_type": "boolean",
+            "ground_truth": true,
+            "supporting_evidence": {
+                "closed_station": "Silver Harbor",
+                "origin": "Golden Plaza",
+                "destination": "Park Junction",
+                "is_graph_articulation_point": true,
+                "still_reachable": true
+            },
+            "verified": true
+        },
+        {
+            "question_id": "NET_3481078749_Q02",
+            "dimension": "Dimension 10 - Route Existence and Reachability",
+            "category": "unreachable_isolated_station",
+            "answer_type": "boolean",
+            "ground_truth": false,
+            "supporting_evidence": {
+                "origin": "Park Harbor",
+                "destination": "Green Cross",
+                "reason": "Destination is an isolated station with no track connections."
+            },
+            "verified": true
+        },
+        {
+            "question_id": "NET_3481078749_Q03",
+            "dimension": "Dimension 15 - Combined Multi-Dimensional Reasoning",
+            "category": "combined_transfer_and_stop_count",
+            "answer_type": "integer",
+            "ground_truth": 4,
+            "supporting_evidence": {
+                "origin": "Metro Estate",
+                "transfer_station": "Silver Harbor",
+                "destination": "Green Plaza",
+                "start_line": "Brown Line",
+                "end_line": "Purple Line",
+                "station_sequence": [
+                    "Metro Estate",
+                    "Silver Harbor",
+                    "Golden Plaza",
+                    "Cedar Center",
+                    "Green Plaza"
+                ],
+                "total_segments": 4
+            },
+            "verified": true
+        },
+        {
+            "question_id": "NET_3481078749_Q04",
+            "dimension": "Dimension 1 - Basic Visual Recognition",
+            "category": "visual_recognition_station_count",
+            "answer_type": "integer",
+            "ground_truth": 11,
+            "supporting_evidence": {
+                "route_id": "R08",
+                "route_name": "Brown Line",
+                "is_loop": false,
+                "ordered_stations": [
+                    "Lake Park",
+                    "Golden Center",
+                    "Silver Gardens",
+                    "Royal Nagar",
+                    "Silver Market",
+                    "Green Heights",
+                    "Central Estate",
+                    "Metro Estate",
+                    "Silver Harbor",
+                    "Silver Point",
+                    "Green Center"
+                ]
+            },
+            "verified": true
+        },
+        {
+            "question_id": "NET_3481078749_Q05",
+            "dimension": "Dimension 13 - Global Network Understanding",
+            "category": "global_loop_identification",
+            "answer_type": "integer",
+            "ground_truth": 2,
+            "supporting_evidence": {
+                "loop_routes": [
+                    "Green Line",
+                    "Purple Line"
+                ]
+            },
+            "verified": true
+        },
+        {
+            "question_id": "NET_3481078749_Q06",
+            "dimension": "Dimension 2 - Connectivity Understanding",
+            "category": "visual_crossing_trap",
+            "answer_type": "boolean",
+            "ground_truth": false,
+            "supporting_evidence": {
+                "route_a": "Red Line",
+                "route_b": "Yellow Line",
+                "crossing_coordinates": [
+                    887.92,
+                    211.49
+                ],
+                "shared_stations": []
+            },
+            "verified": true
+        }
+    ]
+}

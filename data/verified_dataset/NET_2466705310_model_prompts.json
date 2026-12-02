@@ -1,0 +1,44 @@
+{
+    "network_id": "NET_2466705310",
+    "complexity_band": "medium",
+    "image_path": "data\\generated_images\\NET_2466705310.png",
+    "question_count": 6,
+    "questions": [
+        {
+            "question_id": "NET_2466705310_Q01",
+            "dimension": "Dimension 13 - Global Network Understanding",
+            "question_text": "Which stations on the map are completely isolated and not connected to any metro line?",
+            "expected_answer_type": "list"
+        },
+        {
+            "question_id": "NET_2466705310_Q02",
+            "dimension": "Dimension 15 - Combined Multi-Dimensional Reasoning",
+            "question_text": "A passenger starts at 'Oak Cross' on the Purple Line, transfers at 'East Estate' onto the Orange Line, and travels to 'North Square' taking the shortest segment along each line. How many total train stops (segments) does this journey take?",
+            "expected_answer_type": "integer"
+        },
+        {
+            "question_id": "NET_2466705310_Q03",
+            "dimension": "Dimension 14 - Network Change and Failure Reasoning",
+            "question_text": "Suppose 'East Estate' station is temporarily closed and trains cannot pass through it. Can a passenger still travel between 'Central Street' and 'Oak Cross' using an alternative path?",
+            "expected_answer_type": "boolean"
+        },
+        {
+            "question_id": "NET_2466705310_Q04",
+            "dimension": "Dimension 11 - Alternative Route Reasoning",
+            "question_text": "Assuming all stations and lines are operating normally, what is the minimum number of line transfers required to travel from 'Maple Heights' to 'Oak Cross'?",
+            "expected_answer_type": "integer"
+        },
+        {
+            "question_id": "NET_2466705310_Q05",
+            "dimension": "Dimension 3 - Multi-Hop Tracing",
+            "question_text": "Following the Green Line directly from 'Silver Nagar' to 'Crystal Plaza' along the shortest segment, how many intermediate stations lie strictly between them?",
+            "expected_answer_type": "integer"
+        },
+        {
+            "question_id": "NET_2466705310_Q06",
+            "dimension": "Dimension 1 - Basic Visual Recognition",
+            "question_text": "How many distinct stations are located along the Pink Line?",
+            "expected_answer_type": "integer"
+        }
+    ]
+}

@@ -1,0 +1,44 @@
+{
+    "network_id": "NET_3481078749",
+    "complexity_band": "hard",
+    "image_path": "data\\generated_images\\NET_3481078749.png",
+    "question_count": 6,
+    "questions": [
+        {
+            "question_id": "NET_3481078749_Q01",
+            "dimension": "Dimension 14 - Network Change and Failure Reasoning",
+            "question_text": "Suppose 'Silver Harbor' station is temporarily closed and trains cannot pass through it. Can a passenger still travel between 'Golden Plaza' and 'Park Junction' using an alternative path?",
+            "expected_answer_type": "boolean"
+        },
+        {
+            "question_id": "NET_3481078749_Q02",
+            "dimension": "Dimension 10 - Route Existence and Reachability",
+            "question_text": "Is it possible to travel from 'Park Harbor' to 'Green Cross' using the metro network?",
+            "expected_answer_type": "boolean"
+        },
+        {
+            "question_id": "NET_3481078749_Q03",
+            "dimension": "Dimension 15 - Combined Multi-Dimensional Reasoning",
+            "question_text": "A passenger starts at 'Metro Estate' on the Brown Line, transfers at 'Silver Harbor' onto the Purple Line, and travels to 'Green Plaza' taking the shortest segment along each line. How many total train stops (segments) does this journey take?",
+            "expected_answer_type": "integer"
+        },
+        {
+            "question_id": "NET_3481078749_Q04",
+            "dimension": "Dimension 1 - Basic Visual Recognition",
+            "question_text": "How many distinct stations are located along the Brown Line?",
+            "expected_answer_type": "integer"
+        },
+        {
+            "question_id": "NET_3481078749_Q05",
+            "dimension": "Dimension 13 - Global Network Understanding",
+            "question_text": "How many metro lines on this map form closed circular loops?",
+            "expected_answer_type": "integer"
+        },
+        {
+            "question_id": "NET_3481078749_Q06",
+            "dimension": "Dimension 2 - Connectivity Understanding",
+            "question_text": "At the point on the map where the Red Line and the Yellow Line visually cross each other, is there an interchange station connecting these two lines where a passenger can transfer?",
+            "expected_answer_type": "boolean"
+        }
+    ]
+}

@@ -1,0 +1,19 @@
+{
+    "network_id": "NET_163071910",
+    "complexity_band": "hard",
+    "image_path": "C:\\Users\\Shiva\\Desktop\\metro junction chain\\data\\generated_images\\NET_163071910.png",
+    "is_valid": true,
+    "checks": {
+        "image_dimensions": [
+            1200,
+            900
+        ],
+        "station_count_verified": 91,
+        "route_count_verified": 8,
+        "interchange_count_verified": 12,
+        "visual_crossing_count_verified": 3,
+        "minimum_station_spacing_px": 43.21
+    },
+    "errors": [],
+    "warnings": []
+}

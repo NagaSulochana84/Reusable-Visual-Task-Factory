@@ -1,0 +1,132 @@
+{
+    "network_id": "NET_163071910",
+    "network_seed": 163071910,
+    "qa_seed": 343675848,
+    "complexity_band": "hard",
+    "image_filename": "NET_163071910.png",
+    "question_count": 6,
+    "questions": [
+        {
+            "question_id": "NET_163071910_Q01",
+            "dimension": "Dimension 1 - Basic Visual Recognition",
+            "category": "visual_recognition_station_count",
+            "question_text": "How many distinct stations are located along the Red Line?",
+            "answer_type": "integer",
+            "ground_truth": 13,
+            "supporting_evidence": {
+                "route_id": "R01",
+                "route_name": "Red Line",
+                "is_loop": true,
+                "ordered_stations": [
+                    "Lake Bridge",
+                    "Silver Estate",
+                    "Park Harbor",
+                    "Crystal Bridge",
+                    "Maple Heights",
+                    "River Bridge",
+                    "Silver Bridge",
+                    "West Center",
+                    "Central Road",
+                    "Grand Nagar",
+                    "East Valley",
+                    "West Square",
+                    "Maple Park"
+                ]
+            }
+        },
+        {
+            "question_id": "NET_163071910_Q02",
+            "dimension": "Dimension 14 - Network Change and Failure Reasoning",
+            "category": "station_closure_reachability",
+            "question_text": "Suppose 'West Center' station is temporarily closed and trains cannot pass through it. Can a passenger still travel between 'Silver Bridge' and 'Royal Heights' using an alternative path?",
+            "answer_type": "boolean",
+            "ground_truth": true,
+            "supporting_evidence": {
+                "closed_station": "West Center",
+                "origin": "Silver Bridge",
+                "destination": "Royal Heights",
+                "is_graph_articulation_point": true,
+                "still_reachable": true
+            }
+        },
+        {
+            "question_id": "NET_163071910_Q03",
+            "dimension": "Dimension 11 - Alternative Route Reasoning",
+            "category": "alternative_routes_and_transfers",
+            "question_text": "Assuming all stations and lines are operating normally, what is the minimum number of line transfers required to travel from 'Metro Plaza' to 'Park Bridge'?",
+            "answer_type": "integer",
+            "ground_truth": 1,
+            "supporting_evidence": {
+                "origin": "Metro Plaza",
+                "destination": "Park Bridge",
+                "optimal_station_path": [
+                    "Metro Plaza",
+                    "Cedar Center",
+                    "Green Nagar",
+                    "Grand Square",
+                    "Central Bridge",
+                    "North Cross",
+                    "Park Bridge"
+                ],
+                "routes_used": [
+                    "Brown Line",
+                    "Orange Line"
+                ],
+                "total_stops": 6,
+                "multiple_simple_paths_exist": true
+            }
+        },
+        {
+            "question_id": "NET_163071910_Q04",
+            "dimension": "Dimension 2 - Connectivity Understanding",
+            "category": "true_interchange_connection",
+            "question_text": "Do the Green Line and the Pink Line connect at a shared interchange station?",
+            "answer_type": "boolean",
+            "ground_truth": true,
+            "supporting_evidence": {
+                "route_a": "Green Line",
+                "route_b": "Pink Line",
+                "interchange_station": "Central Valley"
+            }
+        },
+        {
+            "question_id": "NET_163071910_Q05",
+            "dimension": "Dimension 15 - Combined Multi-Dimensional Reasoning",
+            "category": "combined_transfer_and_stop_count",
+            "question_text": "A passenger starts at 'Royal Heights' on the Purple Line, transfers at 'West Center' onto the Red Line, and travels to 'East Valley' taking the shortest segment along each line. How many total train stops (segments) does this journey take?",
+            "answer_type": "integer",
+            "ground_truth": 4,
+            "supporting_evidence": {
+                "origin": "Royal Heights",
+                "transfer_station": "West Center",
+                "destination": "East Valley",
+                "start_line": "Purple Line",
+                "end_line": "Red Line",
+                "station_sequence": [
+                    "Royal Heights",
+                    "West Center",
+                    "Central Road",
+                    "Grand Nagar",
+                    "East Valley"
+                ],
+                "total_segments": 4
+            }
+        },
+        {
+            "question_id": "NET_163071910_Q06",
+            "dimension": "Dimension 4 - Interchange Reasoning",
+            "category": "invalid_transfer_trap",
+            "question_text": "Can a passenger transfer between the Brown Line and the Blue Line at 'Lake Road'?",
+            "answer_type": "boolean",
+            "ground_truth": false,
+            "supporting_evidence": {
+                "station_name": "Lake Road",
+                "station_type": "regular",
+                "actual_routes": [
+                    "Brown Line"
+                ],
+                "queried_other_route": "Blue Line"
+            }
+        }
+    ]
+}

@@ -1,0 +1,121 @@
+{
+    "network_id": "NET_1474533639",
+    "seed": 1474533639,
+    "complexity_band": "hard",
+    "image_path": "data\\generated_images\\NET_1474533639.png",
+    "verified_answer_count": 6,
+    "answers": [
+        {
+            "question_id": "NET_1474533639_Q01",
+            "dimension": "Dimension 3 - Multi-Hop Tracing",
+            "category": "multihop_intermediate_stop_count",
+            "answer_type": "integer",
+            "ground_truth": 4,
+            "supporting_evidence": {
+                "route_name": "Blue Line",
+                "start_station": "Lake Square",
+                "end_station": "Hill Point",
+                "intermediate_stations": [
+                    "South Market",
+                    "East Valley",
+                    "Grand Junction",
+                    "Silver Road"
+                ]
+            },
+            "verified": true
+        },
+        {
+            "question_id": "NET_1474533639_Q02",
+            "dimension": "Dimension 1 - Basic Visual Recognition",
+            "category": "visual_recognition_line_identification",
+            "answer_type": "string",
+            "ground_truth": "Brown Line",
+            "supporting_evidence": {
+                "station_id": "S027",
+                "station_name": "Garden Valley",
+                "route_id": "R08"
+            },
+            "verified": true
+        },
+        {
+            "question_id": "NET_1474533639_Q03",
+            "dimension": "Dimension 4 - Interchange Reasoning",
+            "category": "invalid_transfer_trap",
+            "answer_type": "boolean",
+            "ground_truth": false,
+            "supporting_evidence": {
+                "station_name": "Park Market",
+                "station_type": "regular",
+                "actual_routes": [
+                    "Blue Line"
+                ],
+                "queried_other_route": "Green Line"
+            },
+            "verified": true
+        },
+        {
+            "question_id": "NET_1474533639_Q04",
+            "dimension": "Dimension 11 - Alternative Route Reasoning",
+            "category": "alternative_routes_and_transfers",
+            "answer_type": "integer",
+            "ground_truth": 1,
+            "supporting_evidence": {
+                "origin": "North Market",
+                "destination": "Maple Market",
+                "optimal_station_path": [
+                    "North Market",
+                    "Grand Circle",
+                    "Royal Town",
+                    "Central Valley",
+                    "River Plaza",
+                    "South Town",
+                    "Crystal Market",
+                    "Oak Circle",
+                    "South Square",
+                    "Garden Center",
+                    "West Center",
+                    "Garden Estate",
+                    "Grand Town",
+                    "North Point",
+                    "Garden Valley",
+                    "Maple Market"
+                ],
+                "routes_used": [
+                    "Purple Line",
+                    "Brown Line"
+                ],
+                "total_stops": 15,
+                "multiple_simple_paths_exist": true
+            },
+            "verified": true
+        },
+        {
+            "question_id": "NET_1474533639_Q05",
+            "dimension": "Dimension 14 - Network Change and Failure Reasoning",
+            "category": "station_closure_reachability",
+            "answer_type": "boolean",
+            "ground_truth": true,
+            "supporting_evidence": {
+                "closed_station": "South Square",
+                "origin": "South Plaza",
+                "destination": "Metro Heights",
+                "is_graph_articulation_point": false,
+                "still_reachable": true
+            },
+            "verified": true
+        },
+        {
+            "question_id": "NET_1474533639_Q06",
+            "dimension": "Dimension 13 - Global Network Understanding",
+            "category": "global_loop_identification",
+            "answer_type": "integer",
+            "ground_truth": 1,
+            "supporting_evidence": {
+                "loop_routes": [
+                    "Blue Line"
+                ]
+            },
+            "verified": true
+        }
+    ]
+}

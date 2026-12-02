@@ -1,0 +1,126 @@
+{
+    "network_id": "NET_1484583782",
+    "network_seed": 1484583782,
+    "qa_seed": 710142318,
+    "complexity_band": "easy",
+    "image_filename": "NET_1484583782.png",
+    "question_count": 6,
+    "questions": [
+        {
+            "question_id": "NET_1484583782_Q01",
+            "dimension": "Dimension 1 - Basic Visual Recognition",
+            "category": "visual_recognition_station_count",
+            "question_text": "How many distinct stations are located along the Red Line?",
+            "answer_type": "integer",
+            "ground_truth": 4,
+            "supporting_evidence": {
+                "route_id": "R01",
+                "route_name": "Red Line",
+                "is_loop": true,
+                "ordered_stations": [
+                    "Maple Nagar",
+                    "Garden Valley",
+                    "Golden Market",
+                    "North Park"
+                ]
+            }
+        },
+        {
+            "question_id": "NET_1484583782_Q02",
+            "dimension": "Dimension 3 - Multi-Hop Tracing",
+            "category": "multihop_intermediate_stop_count",
+            "question_text": "Following the Green Line directly from 'Green Plaza' to 'Central Heights' along the shortest segment, how many intermediate stations lie strictly between them?",
+            "answer_type": "integer",
+            "ground_truth": 4,
+            "supporting_evidence": {
+                "route_name": "Green Line",
+                "start_station": "Green Plaza",
+                "end_station": "Central Heights",
+                "intermediate_stations": [
+                    "Royal Estate",
+                    "South Estate",
+                    "Park Park",
+                    "Green Harbor"
+                ]
+            }
+        },
+        {
+            "question_id": "NET_1484583782_Q03",
+            "dimension": "Dimension 13 - Global Network Understanding",
+            "category": "global_loop_identification",
+            "question_text": "How many metro lines on this map form closed circular loops?",
+            "answer_type": "integer",
+            "ground_truth": 1,
+            "supporting_evidence": {
+                "loop_routes": [
+                    "Red Line"
+                ]
+            }
+        },
+        {
+            "question_id": "NET_1484583782_Q04",
+            "dimension": "Dimension 14 - Network Change and Failure Reasoning",
+            "category": "station_closure_reachability",
+            "question_text": "Suppose 'Maple Nagar' station is temporarily closed and trains cannot pass through it. Can a passenger still travel between 'Garden Valley' and 'North Park' using an alternative path?",
+            "answer_type": "boolean",
+            "ground_truth": true,
+            "supporting_evidence": {
+                "closed_station": "Maple Nagar",
+                "origin": "Garden Valley",
+                "destination": "North Park",
+                "is_graph_articulation_point": true,
+                "still_reachable": true
+            }
+        },
+        {
+            "question_id": "NET_1484583782_Q05",
+            "dimension": "Dimension 15 - Combined Multi-Dimensional Reasoning",
+            "category": "combined_transfer_and_stop_count",
+            "question_text": "A passenger starts at 'South Center' on the Blue Line, transfers at 'North Park' onto the Red Line, and travels to 'Garden Valley' taking the shortest segment along each line. How many total train stops (segments) does this journey take?",
+            "answer_type": "integer",
+            "ground_truth": 4,
+            "supporting_evidence": {
+                "origin": "South Center",
+                "transfer_station": "North Park",
+                "destination": "Garden Valley",
+                "start_line": "Blue Line",
+                "end_line": "Red Line",
+                "station_sequence": [
+                    "South Center",
+                    "Golden Street",
+                    "North Park",
+                    "Golden Market",
+                    "Garden Valley"
+                ],
+                "total_segments": 4
+            }
+        },
+        {
+            "question_id": "NET_1484583782_Q06",
+            "dimension": "Dimension 11 - Alternative Route Reasoning",
+            "category": "alternative_routes_and_transfers",
+            "question_text": "Assuming all stations and lines are operating normally, what is the minimum number of line transfers required to travel from 'Golden Square' to 'Golden Market'?",
+            "answer_type": "integer",
+            "ground_truth": 1,
+            "supporting_evidence": {
+                "origin": "Golden Square",
+                "destination": "Golden Market",
+                "optimal_station_path": [
+                    "Golden Square",
+                    "Garden Center",
+                    "Oak Road",
+                    "Central Cross",
+                    "Maple Nagar",
+                    "Garden Valley",
+                    "Golden Market"
+                ],
+                "routes_used": [
+                    "Yellow Line",
+                    "Red Line"
+                ],
+                "total_stops": 6,
+                "multiple_simple_paths_exist": true
+            }
+        }
+    ]
+}

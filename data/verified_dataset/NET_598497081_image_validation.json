@@ -1,0 +1,26 @@
+{
+    "network_id": "NET_598497081",
+    "complexity_band": "medium",
+    "image_path": "C:\\Users\\Shiva\\Desktop\\metro junction chain\\data\\generated_images\\NET_598497081.png",
+    "is_valid": true,
+    "checks": {
+        "image_dimensions": [
+            1200,
+            900
+        ],
+        "station_count_verified": 43,
+        "route_count_verified": 5,
+        "interchange_count_verified": 10,
+        "visual_crossing_count_verified": 1,
+        "minimum_station_spacing_px": 17.4
+    },
+    "errors": [],
+    "warnings": [
+        "Stations Golden Square and Royal Heights are very close (17.4 px).",
+        "Stations Golden Square and West Harbor are very close (18.7 px).",
+        "Stations West Town and Grand Nagar are very close (20.8 px).",
+        "Stations Crystal Market and Cedar Bridge are very close (20.1 px).",
+        "Stations North Square and Silver Road are very close (19.6 px).",
+        "Stations West Market and Green Market are very close (21.2 px)."
+    ]
+}

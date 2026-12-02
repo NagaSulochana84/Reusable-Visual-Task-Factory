@@ -1,0 +1,148 @@
+{
+    "network_id": "NET_1897728307",
+    "network_seed": 1897728307,
+    "qa_seed": 108130326,
+    "complexity_band": "hard",
+    "image_filename": "NET_1897728307.png",
+    "question_count": 6,
+    "questions": [
+        {
+            "question_id": "NET_1897728307_Q01",
+            "dimension": "Dimension 4 - Interchange Reasoning",
+            "category": "invalid_transfer_trap",
+            "question_text": "Can a passenger transfer between the Red Line and the Green Line at 'Grand Valley'?",
+            "answer_type": "boolean",
+            "ground_truth": false,
+            "supporting_evidence": {
+                "station_name": "Grand Valley",
+                "station_type": "regular",
+                "actual_routes": [
+                    "Red Line"
+                ],
+                "queried_other_route": "Green Line"
+            }
+        },
+        {
+            "question_id": "NET_1897728307_Q02",
+            "dimension": "Dimension 11 - Alternative Route Reasoning",
+            "category": "alternative_routes_and_transfers",
+            "question_text": "Assuming all stations and lines are operating normally, what is the minimum number of line transfers required to travel from 'Cedar Park' to 'Green Heights'?",
+            "answer_type": "integer",
+            "ground_truth": 3,
+            "supporting_evidence": {
+                "origin": "Cedar Park",
+                "destination": "Green Heights",
+                "optimal_station_path": [
+                    "Cedar Park",
+                    "Maple Town",
+                    "North Valley",
+                    "East Point",
+                    "Oak Gardens",
+                    "Grand Nagar",
+                    "East Center",
+                    "Maple Junction",
+                    "Oak Colony",
+                    "Hill Valley",
+                    "South Market",
+                    "Golden Circle",
+                    "Crystal Road",
+                    "Maple Gardens",
+                    "River Street",
+                    "Garden Colony",
+                    "Cedar Circle",
+                    "Golden Nagar",
+                    "Golden Street",
+                    "Green Heights"
+                ],
+                "routes_used": [
+                    "Purple Line",
+                    "Red Line",
+                    "Yellow Line",
+                    "Pink Line"
+                ],
+                "total_stops": 19,
+                "multiple_simple_paths_exist": false
+            }
+        },
+        {
+            "question_id": "NET_1897728307_Q03",
+            "dimension": "Dimension 3 - Multi-Hop Tracing",
+            "category": "multihop_intermediate_stop_count",
+            "question_text": "Following the Pink Line directly from 'Metro Bridge' to 'North Bridge' along the shortest segment, how many intermediate stations lie strictly between them?",
+            "answer_type": "integer",
+            "ground_truth": 14,
+            "supporting_evidence": {
+                "route_name": "Pink Line",
+                "start_station": "Metro Bridge",
+                "end_station": "North Bridge",
+                "intermediate_stations": [
+                    "Garden Square",
+                    "Garden Bridge",
+                    "Metro Center",
+                    "Silver Bridge",
+                    "Green Heights",
+                    "Golden Street",
+                    "Golden Nagar",
+                    "Cedar Circle",
+                    "Garden Colony",
+                    "River Street",
+                    "Maple Gardens",
+                    "West Plaza",
+                    "Grand Town",
+                    "Oak Center"
+                ]
+            }
+        },
+        {
+            "question_id": "NET_1897728307_Q04",
+            "dimension": "Dimension 2 - Connectivity Understanding",
+            "category": "true_interchange_connection",
+            "question_text": "Do the Green Line and the Brown Line connect at a shared interchange station?",
+            "answer_type": "boolean",
+            "ground_truth": true,
+            "supporting_evidence": {
+                "route_a": "Green Line",
+                "route_b": "Brown Line",
+                "interchange_station": "Green Bridge"
+            }
+        },
+        {
+            "question_id": "NET_1897728307_Q05",
+            "dimension": "Dimension 15 - Combined Multi-Dimensional Reasoning",
+            "category": "combined_transfer_and_stop_count",
+            "question_text": "A passenger starts at 'Oak Market' on the Orange Line, transfers at 'Silver Bridge' onto the Pink Line, and travels to 'Garden Square' taking the shortest segment along each line. How many total train stops (segments) does this journey take?",
+            "answer_type": "integer",
+            "ground_truth": 4,
+            "supporting_evidence": {
+                "origin": "Oak Market",
+                "transfer_station": "Silver Bridge",
+                "destination": "Garden Square",
+                "start_line": "Orange Line",
+                "end_line": "Pink Line",
+                "station_sequence": [
+                    "Oak Market",
+                    "Silver Bridge",
+                    "Metro Center",
+                    "Garden Bridge",
+                    "Garden Square"
+                ],
+                "total_segments": 4
+            }
+        },
+        {
+            "question_id": "NET_1897728307_Q06",
+            "dimension": "Dimension 14 - Network Change and Failure Reasoning",
+            "category": "station_closure_reachability",
+            "question_text": "Suppose 'Maple Gardens' station is temporarily closed and trains cannot pass through it. Can a passenger still travel between 'Metro Gardens' and 'West Plaza' using an alternative path?",
+            "answer_type": "boolean",
+            "ground_truth": false,
+            "supporting_evidence": {
+                "closed_station": "Maple Gardens",
+                "origin": "Metro Gardens",
+                "destination": "West Plaza",
+                "is_graph_articulation_point": true,
+                "still_reachable": false
+            }
+        }
+    ]
+}

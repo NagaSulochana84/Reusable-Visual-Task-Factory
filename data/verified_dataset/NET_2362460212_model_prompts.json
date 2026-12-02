@@ -1,0 +1,44 @@
+{
+    "network_id": "NET_2362460212",
+    "complexity_band": "medium",
+    "image_path": "data\\generated_images\\NET_2362460212.png",
+    "question_count": 6,
+    "questions": [
+        {
+            "question_id": "NET_2362460212_Q01",
+            "dimension": "Dimension 15 - Combined Multi-Dimensional Reasoning",
+            "question_text": "A passenger starts at 'East Estate' on the Purple Line, transfers at 'Central Colony' onto the Blue Line, and travels to 'Crystal Junction' taking the shortest segment along each line. How many total train stops (segments) does this journey take?",
+            "expected_answer_type": "integer"
+        },
+        {
+            "question_id": "NET_2362460212_Q02",
+            "dimension": "Dimension 10 - Route Existence and Reachability",
+            "question_text": "Is it possible to travel from 'Oak Center' to 'Green Estate' using the metro network?",
+            "expected_answer_type": "boolean"
+        },
+        {
+            "question_id": "NET_2362460212_Q03",
+            "dimension": "Dimension 1 - Basic Visual Recognition",
+            "question_text": "How many distinct stations are located along the Blue Line?",
+            "expected_answer_type": "integer"
+        },
+        {
+            "question_id": "NET_2362460212_Q04",
+            "dimension": "Dimension 4 - Interchange Reasoning",
+            "question_text": "Can a passenger transfer between the Green Line and the Red Line at 'Park Point'?",
+            "expected_answer_type": "boolean"
+        },
+        {
+            "question_id": "NET_2362460212_Q05",
+            "dimension": "Dimension 2 - Connectivity Understanding",
+            "question_text": "Do the Red Line and the Green Line connect at a shared interchange station?",
+            "expected_answer_type": "boolean"
+        },
+        {
+            "question_id": "NET_2362460212_Q06",
+            "dimension": "Dimension 14 - Network Change and Failure Reasoning",
+            "question_text": "Suppose 'Oak Center' station is temporarily closed and trains cannot pass through it. Can a passenger still travel between 'Oak Heights' and 'River Junction' using an alternative path?",
+            "expected_answer_type": "boolean"
+        }
+    ]
+}

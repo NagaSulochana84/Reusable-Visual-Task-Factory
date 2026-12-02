@@ -1,0 +1,44 @@
+{
+    "network_id": "NET_3338125572",
+    "complexity_band": "medium",
+    "image_path": "data\\generated_images\\NET_3338125572.png",
+    "question_count": 6,
+    "questions": [
+        {
+            "question_id": "NET_3338125572_Q01",
+            "dimension": "Dimension 15 - Combined Multi-Dimensional Reasoning",
+            "question_text": "A passenger starts at 'Cedar Square' on the Green Line, transfers at 'River Nagar' onto the Yellow Line, and travels to 'Grand Circle' taking the shortest segment along each line. How many total train stops (segments) does this journey take?",
+            "expected_answer_type": "integer"
+        },
+        {
+            "question_id": "NET_3338125572_Q02",
+            "dimension": "Dimension 1 - Basic Visual Recognition",
+            "question_text": "Which metro line serves the station 'Royal Center'?",
+            "expected_answer_type": "string"
+        },
+        {
+            "question_id": "NET_3338125572_Q03",
+            "dimension": "Dimension 14 - Network Change and Failure Reasoning",
+            "question_text": "Suppose 'Park Junction' station is temporarily closed and trains cannot pass through it. Can a passenger still travel between 'Grand Circle' and 'Cedar Heights' using an alternative path?",
+            "expected_answer_type": "boolean"
+        },
+        {
+            "question_id": "NET_3338125572_Q04",
+            "dimension": "Dimension 2 - Connectivity Understanding",
+            "question_text": "Do the Red Line and the Blue Line connect at a shared interchange station?",
+            "expected_answer_type": "boolean"
+        },
+        {
+            "question_id": "NET_3338125572_Q05",
+            "dimension": "Dimension 3 - Multi-Hop Tracing",
+            "question_text": "Following the Red Line directly from 'Maple Junction' to 'Maple Colony' along the shortest segment, how many intermediate stations lie strictly between them?",
+            "expected_answer_type": "integer"
+        },
+        {
+            "question_id": "NET_3338125572_Q06",
+            "dimension": "Dimension 9 - Interchange Reasoning",
+            "question_text": "Which metro lines intersect and allow transfers at 'Golden Estate'?",
+            "expected_answer_type": "list"
+        }
+    ]
+}

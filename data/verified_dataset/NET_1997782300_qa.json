@@ -1,0 +1,141 @@
+{
+    "network_id": "NET_1997782300",
+    "network_seed": 1997782300,
+    "qa_seed": 222813455,
+    "complexity_band": "easy",
+    "image_filename": "NET_1997782300.png",
+    "question_count": 6,
+    "questions": [
+        {
+            "question_id": "NET_1997782300_Q01",
+            "dimension": "Dimension 3 - Multi-Hop Tracing",
+            "category": "multihop_intermediate_stop_count",
+            "question_text": "Following the Green Line directly from 'West Estate' to 'Central Plaza' along the shortest segment, how many intermediate stations lie strictly between them?",
+            "answer_type": "integer",
+            "ground_truth": 8,
+            "supporting_evidence": {
+                "route_name": "Green Line",
+                "start_station": "West Estate",
+                "end_station": "Central Plaza",
+                "intermediate_stations": [
+                    "Grand Bridge",
+                    "West Town",
+                    "Metro Plaza",
+                    "Royal Circle",
+                    "Maple Point",
+                    "Garden Heights",
+                    "Golden Gardens",
+                    "South Junction"
+                ]
+            }
+        },
+        {
+            "question_id": "NET_1997782300_Q02",
+            "dimension": "Dimension 14 - Network Change and Failure Reasoning",
+            "category": "station_closure_reachability",
+            "question_text": "Suppose 'Grand Bridge' station is temporarily closed and trains cannot pass through it. Can a passenger still travel between 'West Town' and 'Hill Town' using an alternative path?",
+            "answer_type": "boolean",
+            "ground_truth": true,
+            "supporting_evidence": {
+                "closed_station": "Grand Bridge",
+                "origin": "West Town",
+                "destination": "Hill Town",
+                "is_graph_articulation_point": true,
+                "still_reachable": true
+            }
+        },
+        {
+            "question_id": "NET_1997782300_Q03",
+            "dimension": "Dimension 15 - Combined Multi-Dimensional Reasoning",
+            "category": "combined_transfer_and_stop_count",
+            "question_text": "A passenger starts at 'Central Plaza' on the Green Line, transfers at 'Garden Heights' onto the Blue Line, and travels to 'West Valley' taking the shortest segment along each line. How many total train stops (segments) does this journey take?",
+            "answer_type": "integer",
+            "ground_truth": 4,
+            "supporting_evidence": {
+                "origin": "Central Plaza",
+                "transfer_station": "Garden Heights",
+                "destination": "West Valley",
+                "start_line": "Green Line",
+                "end_line": "Blue Line",
+                "station_sequence": [
+                    "Central Plaza",
+                    "South Junction",
+                    "Golden Gardens",
+                    "Garden Heights",
+                    "West Valley"
+                ],
+                "total_segments": 4
+            }
+        },
+        {
+            "question_id": "NET_1997782300_Q04",
+            "dimension": "Dimension 9 - Interchange Reasoning",
+            "category": "valid_interchange_lines",
+            "question_text": "Which metro lines intersect and allow transfers at 'Royal Circle'?",
+            "answer_type": "list",
+            "ground_truth": [
+                "Blue Line",
+                "Green Line",
+                "Red Line"
+            ],
+            "supporting_evidence": {
+                "station_id": "S005",
+                "station_name": "Royal Circle",
+                "routes": [
+                    "Blue Line",
+                    "Green Line",
+                    "Red Line"
+                ]
+            }
+        },
+        {
+            "question_id": "NET_1997782300_Q05",
+            "dimension": "Dimension 11 - Alternative Route Reasoning",
+            "category": "alternative_routes_and_transfers",
+            "question_text": "Assuming all stations and lines are operating normally, what is the minimum number of line transfers required to travel from 'Silver Road' to 'Grand Bridge'?",
+            "answer_type": "integer",
+            "ground_truth": 1,
+            "supporting_evidence": {
+                "origin": "Silver Road",
+                "destination": "Grand Bridge",
+                "optimal_station_path": [
+                    "Silver Road",
+                    "Royal Circle",
+                    "Hill Town",
+                    "Grand Bridge"
+                ],
+                "routes_used": [
+                    "Red Line",
+                    "Blue Line"
+                ],
+                "total_stops": 3,
+                "multiple_simple_paths_exist": true
+            }
+        },
+        {
+            "question_id": "NET_1997782300_Q06",
+            "dimension": "Dimension 1 - Basic Visual Recognition",
+            "category": "visual_recognition_station_count",
+            "question_text": "How many distinct stations are located along the Green Line?",
+            "answer_type": "integer",
+            "ground_truth": 10,
+            "supporting_evidence": {
+                "route_id": "R03",
+                "route_name": "Green Line",
+                "is_loop": false,
+                "ordered_stations": [
+                    "West Estate",
+                    "Grand Bridge",
+                    "West Town",
+                    "Metro Plaza",
+                    "Royal Circle",
+                    "Maple Point",
+                    "Garden Heights",
+                    "Golden Gardens",
+                    "South Junction",
+                    "Central Plaza"
+                ]
+            }
+        }
+    ]
+}

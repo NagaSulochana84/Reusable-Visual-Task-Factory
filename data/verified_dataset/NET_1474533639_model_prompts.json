@@ -1,0 +1,44 @@
+{
+    "network_id": "NET_1474533639",
+    "complexity_band": "hard",
+    "image_path": "data\\generated_images\\NET_1474533639.png",
+    "question_count": 6,
+    "questions": [
+        {
+            "question_id": "NET_1474533639_Q01",
+            "dimension": "Dimension 3 - Multi-Hop Tracing",
+            "question_text": "Following the Blue Line directly from 'Lake Square' to 'Hill Point' along the shortest segment, how many intermediate stations lie strictly between them?",
+            "expected_answer_type": "integer"
+        },
+        {
+            "question_id": "NET_1474533639_Q02",
+            "dimension": "Dimension 1 - Basic Visual Recognition",
+            "question_text": "Which metro line serves the station 'Garden Valley'?",
+            "expected_answer_type": "string"
+        },
+        {
+            "question_id": "NET_1474533639_Q03",
+            "dimension": "Dimension 4 - Interchange Reasoning",
+            "question_text": "Can a passenger transfer between the Blue Line and the Green Line at 'Park Market'?",
+            "expected_answer_type": "boolean"
+        },
+        {
+            "question_id": "NET_1474533639_Q04",
+            "dimension": "Dimension 11 - Alternative Route Reasoning",
+            "question_text": "Assuming all stations and lines are operating normally, what is the minimum number of line transfers required to travel from 'North Market' to 'Maple Market'?",
+            "expected_answer_type": "integer"
+        },
+        {
+            "question_id": "NET_1474533639_Q05",
+            "dimension": "Dimension 14 - Network Change and Failure Reasoning",
+            "question_text": "Suppose 'South Square' station is temporarily closed and trains cannot pass through it. Can a passenger still travel between 'South Plaza' and 'Metro Heights' using an alternative path?",
+            "expected_answer_type": "boolean"
+        },
+        {
+            "question_id": "NET_1474533639_Q06",
+            "dimension": "Dimension 13 - Global Network Understanding",
+            "question_text": "How many metro lines on this map form closed circular loops?",
+            "expected_answer_type": "integer"
+        }
+    ]
+}

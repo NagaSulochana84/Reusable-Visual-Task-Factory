@@ -1,0 +1,114 @@
+{
+    "network_id": "NET_3338125572",
+    "network_seed": 3338125572,
+    "qa_seed": 923506834,
+    "complexity_band": "medium",
+    "image_filename": "NET_3338125572.png",
+    "question_count": 6,
+    "questions": [
+        {
+            "question_id": "NET_3338125572_Q01",
+            "dimension": "Dimension 15 - Combined Multi-Dimensional Reasoning",
+            "category": "combined_transfer_and_stop_count",
+            "question_text": "A passenger starts at 'Cedar Square' on the Green Line, transfers at 'River Nagar' onto the Yellow Line, and travels to 'Grand Circle' taking the shortest segment along each line. How many total train stops (segments) does this journey take?",
+            "answer_type": "integer",
+            "ground_truth": 6,
+            "supporting_evidence": {
+                "origin": "Cedar Square",
+                "transfer_station": "River Nagar",
+                "destination": "Grand Circle",
+                "start_line": "Green Line",
+                "end_line": "Yellow Line",
+                "station_sequence": [
+                    "Cedar Square",
+                    "North Street",
+                    "River Nagar",
+                    "Oak Colony",
+                    "Oak Market",
+                    "Royal Road",
+                    "Grand Circle"
+                ],
+                "total_segments": 6
+            }
+        },
+        {
+            "question_id": "NET_3338125572_Q02",
+            "dimension": "Dimension 1 - Basic Visual Recognition",
+            "category": "visual_recognition_line_identification",
+            "question_text": "Which metro line serves the station 'Royal Center'?",
+            "answer_type": "string",
+            "ground_truth": "Red Line",
+            "supporting_evidence": {
+                "station_id": "S012",
+                "station_name": "Royal Center",
+                "route_id": "R01"
+            }
+        },
+        {
+            "question_id": "NET_3338125572_Q03",
+            "dimension": "Dimension 14 - Network Change and Failure Reasoning",
+            "category": "station_closure_reachability",
+            "question_text": "Suppose 'Park Junction' station is temporarily closed and trains cannot pass through it. Can a passenger still travel between 'Grand Circle' and 'Cedar Heights' using an alternative path?",
+            "answer_type": "boolean",
+            "ground_truth": true,
+            "supporting_evidence": {
+                "closed_station": "Park Junction",
+                "origin": "Grand Circle",
+                "destination": "Cedar Heights",
+                "is_graph_articulation_point": false,
+                "still_reachable": true
+            }
+        },
+        {
+            "question_id": "NET_3338125572_Q04",
+            "dimension": "Dimension 2 - Connectivity Understanding",
+            "category": "true_interchange_connection",
+            "question_text": "Do the Red Line and the Blue Line connect at a shared interchange station?",
+            "answer_type": "boolean",
+            "ground_truth": true,
+            "supporting_evidence": {
+                "route_a": "Red Line",
+                "route_b": "Blue Line",
+                "interchange_station": "Green Road"
+            }
+        },
+        {
+            "question_id": "NET_3338125572_Q05",
+            "dimension": "Dimension 3 - Multi-Hop Tracing",
+            "category": "multihop_intermediate_stop_count",
+            "question_text": "Following the Red Line directly from 'Maple Junction' to 'Maple Colony' along the shortest segment, how many intermediate stations lie strictly between them?",
+            "answer_type": "integer",
+            "ground_truth": 4,
+            "supporting_evidence": {
+                "route_name": "Red Line",
+                "start_station": "Maple Junction",
+                "end_station": "Maple Colony",
+                "intermediate_stations": [
+                    "Royal Center",
+                    "West Junction",
+                    "Central Heights",
+                    "Golden Estate"
+                ]
+            }
+        },
+        {
+            "question_id": "NET_3338125572_Q06",
+            "dimension": "Dimension 9 - Interchange Reasoning",
+            "category": "valid_interchange_lines",
+            "question_text": "Which metro lines intersect and allow transfers at 'Golden Estate'?",
+            "answer_type": "list",
+            "ground_truth": [
+                "Orange Line",
+                "Red Line"
+            ],
+            "supporting_evidence": {
+                "station_id": "S003",
+                "station_name": "Golden Estate",
+                "routes": [
+                    "Orange Line",
+                    "Red Line"
+                ]
+            }
+        }
+    ]
+}

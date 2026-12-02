@@ -1,0 +1,328 @@
+{
+    "network_id": "NET_1484583782",
+    "seed": 1484583782,
+    "layout_algorithm": "Component-Packed NetworkX spring_layout",
+    "layout_attempts_requested": 12,
+    "canvas": {
+        "width": 1200,
+        "height": 900,
+        "margin": 90
+    },
+    "station_positions": {
+        "S001": {
+            "x": 706.53,
+            "y": 393.02,
+            "component": "C01"
+        },
+        "S002": {
+            "x": 671.85,
+            "y": 684.91,
+            "component": "C01"
+        },
+        "S003": {
+            "x": 523.81,
+            "y": 639.19,
+            "component": "C01"
+        },
+        "S004": {
+            "x": 677.14,
+            "y": 498.16,
+            "component": "C01"
+        },
+        "S005": {
+            "x": 726.31,
+            "y": 810.0,
+            "component": "C01"
+        },
+        "S006": {
+            "x": 714.9,
+            "y": 217.56,
+            "component": "C01"
+        },
+        "S007": {
+            "x": 551.0,
+            "y": 579.14,
+            "component": "C01"
+        },
+        "S008": {
+            "x": 703.65,
+            "y": 755.13,
+            "component": "C01"
+        },
+        "S009": {
+            "x": 682.14,
+            "y": 593.44,
+            "component": "C01"
+        },
+        "S010": {
+            "x": 750.04,
+            "y": 358.01,
+            "component": "C01"
+        },
+        "S011": {
+            "x": 718.46,
+            "y": 146.19,
+            "component": "C01"
+        },
+        "S012": {
+            "x": 728.41,
+            "y": 476.74,
+            "component": "C01"
+        },
+        "S013": {
+            "x": 721.07,
+            "y": 90.0,
+            "component": "C01"
+        },
+        "S014": {
+            "x": 751.19,
+            "y": 426.07,
+            "component": "C01"
+        },
+        "S015": {
+            "x": 710.77,
+            "y": 300.41,
+            "component": "C01"
+        },
+        "S016": {
+            "x": 606.84,
+            "y": 708.62,
+            "component": "C01"
+        },
+        "S017": {
+            "x": 546.27,
+            "y": 694.43,
+            "component": "C01"
+        },
+        "S018": {
+            "x": 607.83,
+            "y": 531.9,
+            "component": "C01"
+        }
+    },
+    "route_paths": [
+        {
+            "route_id": "R01",
+            "route_name": "Red Line",
+            "station_order": [
+                "S001",
+                "S014",
+                "S012",
+                "S004"
+            ],
+            "is_loop": true,
+            "points": [
+                {
+                    "station_id": "S001",
+                    "x": 706.53,
+                    "y": 393.02
+                },
+                {
+                    "station_id": "S014",
+                    "x": 751.19,
+                    "y": 426.07
+                },
+                {
+                    "station_id": "S012",
+                    "x": 728.41,
+                    "y": 476.74
+                },
+                {
+                    "station_id": "S004",
+                    "x": 677.14,
+                    "y": 498.16
+                }
+            ]
+        },
+        {
+            "route_id": "R02",
+            "route_name": "Blue Line",
+            "station_order": [
+                "S003",
+                "S007",
+                "S018",
+                "S004",
+                "S009",
+                "S002"
+            ],
+            "is_loop": false,
+            "points": [
+                {
+                    "station_id": "S003",
+                    "x": 523.81,
+                    "y": 639.19
+                },
+                {
+                    "station_id": "S007",
+                    "x": 551.0,
+                    "y": 579.14
+                },
+                {
+                    "station_id": "S018",
+                    "x": 607.83,
+                    "y": 531.9
+                },
+                {
+                    "station_id": "S004",
+                    "x": 677.14,
+                    "y": 498.16
+                },
+                {
+                    "station_id": "S009",
+                    "x": 682.14,
+                    "y": 593.44
+                },
+                {
+                    "station_id": "S002",
+                    "x": 671.85,
+                    "y": 684.91
+                }
+            ]
+        },
+        {
+            "route_id": "R03",
+            "route_name": "Green Line",
+            "station_order": [
+                "S005",
+                "S008",
+                "S002",
+                "S016",
+                "S017",
+                "S003"
+            ],
+            "is_loop": false,
+            "points": [
+                {
+                    "station_id": "S005",
+                    "x": 726.31,
+                    "y": 810.0
+                },
+                {
+                    "station_id": "S008",
+                    "x": 703.65,
+                    "y": 755.13
+                },
+                {
+                    "station_id": "S002",
+                    "x": 671.85,
+                    "y": 684.91
+                },
+                {
+                    "station_id": "S016",
+                    "x": 606.84,
+                    "y": 708.62
+                },
+                {
+                    "station_id": "S017",
+                    "x": 546.27,
+                    "y": 694.43
+                },
+                {
+                    "station_id": "S003",
+                    "x": 523.81,
+                    "y": 639.19
+                }
+            ]
+        },
+        {
+            "route_id": "R04",
+            "route_name": "Yellow Line",
+            "station_order": [
+                "S010",
+                "S001",
+                "S015",
+                "S006",
+                "S011",
+                "S013"
+            ],
+            "is_loop": false,
+            "points": [
+                {
+                    "station_id": "S010",
+                    "x": 750.04,
+                    "y": 358.01
+                },
+                {
+                    "station_id": "S001",
+                    "x": 706.53,
+                    "y": 393.02
+                },
+                {
+                    "station_id": "S015",
+                    "x": 710.77,
+                    "y": 300.41
+                },
+                {
+                    "station_id": "S006",
+                    "x": 714.9,
+                    "y": 217.56
+                },
+                {
+                    "station_id": "S011",
+                    "x": 718.46,
+                    "y": 146.19
+                },
+                {
+                    "station_id": "S013",
+                    "x": 721.07,
+                    "y": 90.0
+                }
+            ]
+        }
+    ],
+    "components": [
+        {
+            "id": "C01",
+            "stations": [
+                "S001",
+                "S002",
+                "S003",
+                "S004",
+                "S005",
+                "S006",
+                "S007",
+                "S008",
+                "S009",
+                "S010",
+                "S011",
+                "S012",
+                "S013",
+                "S014",
+                "S015",
+                "S016",
+                "S017",
+                "S018"
+            ],
+            "station_count": 18
+        }
+    ],
+    "visual_crossings": [],
+    "unrealised_crossing_candidates": [
+        {
+            "route_a": "R03",
+            "route_b": "R04",
+            "is_interchange": false,
+            "layout_required": true
+        },
+        {
+            "route_a": "R02",
+            "route_b": "R04",
+            "is_interchange": false,
+            "layout_required": true
+        },
+        {
+            "route_a": "R01",
+            "route_b": "R03",
+            "is_interchange": false,
+            "layout_required": true
+        }
+    ],
+    "statistics": {
+        "station_position_count": 18,
+        "route_path_count": 4,
+        "component_count": 1,
+        "actual_visual_crossing_count": 0,
+        "realised_crossing_pair_count": 0,
+        "unrealised_crossing_candidate_count": 3
+    }
+}

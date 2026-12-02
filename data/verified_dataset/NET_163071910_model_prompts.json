@@ -1,0 +1,44 @@
+{
+    "network_id": "NET_163071910",
+    "complexity_band": "hard",
+    "image_path": "data\\generated_images\\NET_163071910.png",
+    "question_count": 6,
+    "questions": [
+        {
+            "question_id": "NET_163071910_Q01",
+            "dimension": "Dimension 1 - Basic Visual Recognition",
+            "question_text": "How many distinct stations are located along the Red Line?",
+            "expected_answer_type": "integer"
+        },
+        {
+            "question_id": "NET_163071910_Q02",
+            "dimension": "Dimension 14 - Network Change and Failure Reasoning",
+            "question_text": "Suppose 'West Center' station is temporarily closed and trains cannot pass through it. Can a passenger still travel between 'Silver Bridge' and 'Royal Heights' using an alternative path?",
+            "expected_answer_type": "boolean"
+        },
+        {
+            "question_id": "NET_163071910_Q03",
+            "dimension": "Dimension 11 - Alternative Route Reasoning",
+            "question_text": "Assuming all stations and lines are operating normally, what is the minimum number of line transfers required to travel from 'Metro Plaza' to 'Park Bridge'?",
+            "expected_answer_type": "integer"
+        },
+        {
+            "question_id": "NET_163071910_Q04",
+            "dimension": "Dimension 2 - Connectivity Understanding",
+            "question_text": "Do the Green Line and the Pink Line connect at a shared interchange station?",
+            "expected_answer_type": "boolean"
+        },
+        {
+            "question_id": "NET_163071910_Q05",
+            "dimension": "Dimension 15 - Combined Multi-Dimensional Reasoning",
+            "question_text": "A passenger starts at 'Royal Heights' on the Purple Line, transfers at 'West Center' onto the Red Line, and travels to 'East Valley' taking the shortest segment along each line. How many total train stops (segments) does this journey take?",
+            "expected_answer_type": "integer"
+        },
+        {
+            "question_id": "NET_163071910_Q06",
+            "dimension": "Dimension 4 - Interchange Reasoning",
+            "question_text": "Can a passenger transfer between the Brown Line and the Blue Line at 'Lake Road'?",
+            "expected_answer_type": "boolean"
+        }
+    ]
+}

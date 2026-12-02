@@ -1,0 +1,119 @@
+{
+    "network_id": "NET_3318104309",
+    "network_seed": 3318104309,
+    "qa_seed": 473750986,
+    "complexity_band": "easy",
+    "image_filename": "NET_3318104309.png",
+    "question_count": 6,
+    "questions": [
+        {
+            "question_id": "NET_3318104309_Q01",
+            "dimension": "Dimension 4 - Interchange Reasoning",
+            "category": "invalid_transfer_trap",
+            "question_text": "Can a passenger transfer between the Red Line and the Blue Line at 'Central Center'?",
+            "answer_type": "boolean",
+            "ground_truth": false,
+            "supporting_evidence": {
+                "station_name": "Central Center",
+                "station_type": "regular",
+                "actual_routes": [
+                    "Red Line"
+                ],
+                "queried_other_route": "Blue Line"
+            }
+        },
+        {
+            "question_id": "NET_3318104309_Q02",
+            "dimension": "Dimension 3 - Multi-Hop Tracing",
+            "category": "multihop_intermediate_stop_count",
+            "question_text": "Following the Blue Line directly from 'West Park' to 'Royal Junction' along the shortest segment, how many intermediate stations lie strictly between them?",
+            "answer_type": "integer",
+            "ground_truth": 2,
+            "supporting_evidence": {
+                "route_name": "Blue Line",
+                "start_station": "West Park",
+                "end_station": "Royal Junction",
+                "intermediate_stations": [
+                    "Cedar Valley",
+                    "Metro Junction"
+                ]
+            }
+        },
+        {
+            "question_id": "NET_3318104309_Q03",
+            "dimension": "Dimension 2 - Connectivity Understanding",
+            "category": "true_interchange_connection",
+            "question_text": "Do the Blue Line and the Green Line connect at a shared interchange station?",
+            "answer_type": "boolean",
+            "ground_truth": true,
+            "supporting_evidence": {
+                "route_a": "Blue Line",
+                "route_b": "Green Line",
+                "interchange_station": "Golden Street"
+            }
+        },
+        {
+            "question_id": "NET_3318104309_Q04",
+            "dimension": "Dimension 15 - Combined Multi-Dimensional Reasoning",
+            "category": "combined_transfer_and_stop_count",
+            "question_text": "A passenger starts at 'Green Estate' on the Green Line, transfers at 'Hill Gardens' onto the Red Line, and travels to 'Cedar Nagar' taking the shortest segment along each line. How many total train stops (segments) does this journey take?",
+            "answer_type": "integer",
+            "ground_truth": 3,
+            "supporting_evidence": {
+                "origin": "Green Estate",
+                "transfer_station": "Hill Gardens",
+                "destination": "Cedar Nagar",
+                "start_line": "Green Line",
+                "end_line": "Red Line",
+                "station_sequence": [
+                    "Green Estate",
+                    "Hill Gardens",
+                    "Hill Square",
+                    "Cedar Nagar"
+                ],
+                "total_segments": 3
+            }
+        },
+        {
+            "question_id": "NET_3318104309_Q05",
+            "dimension": "Dimension 1 - Basic Visual Recognition",
+            "category": "visual_recognition_line_identification",
+            "question_text": "Which metro line serves the station 'West Park'?",
+            "answer_type": "string",
+            "ground_truth": "Blue Line",
+            "supporting_evidence": {
+                "station_id": "S027",
+                "station_name": "West Park",
+                "route_id": "R02"
+            }
+        },
+        {
+            "question_id": "NET_3318104309_Q06",
+            "dimension": "Dimension 11 - Alternative Route Reasoning",
+            "category": "alternative_routes_and_transfers",
+            "question_text": "Assuming all stations and lines are operating normally, what is the minimum number of line transfers required to travel from 'Royal Junction' to 'Cedar Nagar'?",
+            "answer_type": "integer",
+            "ground_truth": 1,
+            "supporting_evidence": {
+                "origin": "Royal Junction",
+                "destination": "Cedar Nagar",
+                "optimal_station_path": [
+                    "Royal Junction",
+                    "Metro Junction",
+                    "Crystal Town",
+                    "Central Center",
+                    "Royal Heights",
+                    "Hill Gardens",
+                    "Hill Square",
+                    "Cedar Nagar"
+                ],
+                "routes_used": [
+                    "Blue Line",
+                    "Red Line"
+                ],
+                "total_stops": 7,
+                "multiple_simple_paths_exist": true
+            }
+        }
+    ]
+}

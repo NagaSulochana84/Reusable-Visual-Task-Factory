@@ -1,0 +1,1051 @@
+{
+    "generated_at_utc": "2026-12-01T15:37:26.846677+00:00",
+    "models_evaluated": 5,
+    "leaderboard": [
+        {
+            "provider": "gemini",
+            "model_name": "gemini-3.5-flash-lite",
+            "scope": "batch_5_maps",
+            "source_file": "gemini_gemini-3.5-flash-lite__batch_5_maps__predictions.json",
+            "evaluated_tasks": 30,
+            "exact_matches": 19,
+            "overall_accuracy_pct": 63.33,
+            "partial_credit_pct": 65.56,
+            "avg_latency_sec": 1.163,
+            "accuracy_by_complexity": {
+                "easy": {
+                    "correct": 10,
+                    "total": 12,
+                    "accuracy_pct": 83.33
+                },
+                "medium": {
+                    "correct": 3,
+                    "total": 6,
+                    "accuracy_pct": 50.0
+                },
+                "hard": {
+                    "correct": 6,
+                    "total": 12,
+                    "accuracy_pct": 50.0
+                }
+            },
+            "accuracy_by_dimension": {
+                "Dimension 1 - Basic Visual Recognition": {
+                    "correct": 1,
+                    "total": 4,
+                    "accuracy_pct": 25.0
+                },
+                "Dimension 10 - Route Existence and Reachability": {
+                    "correct": 1,
+                    "total": 1,
+                    "accuracy_pct": 100.0
+                },
+                "Dimension 11 - Alternative Route Reasoning": {
+                    "correct": 2,
+                    "total": 2,
+                    "accuracy_pct": 100.0
+                },
+                "Dimension 13 - Global Network Understanding": {
+                    "correct": 3,
+                    "total": 3,
+                    "accuracy_pct": 100.0
+                },
+                "Dimension 14 - Network Change and Failure Reasoning": {
+                    "correct": 4,
+                    "total": 5,
+                    "accuracy_pct": 80.0
+                },
+                "Dimension 15 - Combined Multi-Dimensional Reasoning": {
+                    "correct": 2,
+                    "total": 5,
+                    "accuracy_pct": 40.0
+                },
+                "Dimension 2 - Connectivity Understanding": {
+                    "correct": 5,
+                    "total": 5,
+                    "accuracy_pct": 100.0
+                },
+                "Dimension 3 - Multi-Hop Tracing": {
+                    "correct": 0,
+                    "total": 2,
+                    "accuracy_pct": 0.0
+                },
+                "Dimension 9 - Interchange Reasoning": {
+                    "correct": 1,
+                    "total": 3,
+                    "accuracy_pct": 33.33
+                }
+            },
+            "failure_mode_breakdown": {
+                "Visual Recognition / Label Misread": 3,
+                "Multi-Hop Stop Counting Drift (off by -1 stop(s))": 3,
+                "Interchange Symbol / Line Membership Error": 2,
+                "Multi-Hop Stop Counting Drift (off by -2 stop(s))": 1,
+                "Multi-Hop Stop Counting Drift (off by +2 stop(s))": 1,
+                "Failure/Topology Misread (incorrect reachability after station closure)": 1
+            },
+            "sample_errors": [
+                {
+                    "question_id": "NET_3023779982_Q01",
+                    "network_id": "NET_3023779982",
+                    "complexity_band": "medium",
+                    "dimension": "Dimension 9 - Interchange Reasoning",
+                    "category": "valid_interchange_lines",
+                    "failure_mode": "Interchange Symbol / Line Membership Error",
+                    "predicted_answer": [
+                        "Red Line (Loop)",
+                        "Yellow Line"
+                    ],
+                    "ground_truth": [
+                        "Red Line",
+                        "Yellow Line"
+                    ],
+                    "model_reasoning": "Garden Center is an interchange station marked with a double ring where the Red Line and the Yellow Line intersect."
+                },
+                {
+                    "question_id": "NET_3023779982_Q02",
+                    "network_id": "NET_3023779982",
+                    "complexity_band": "medium",
+                    "dimension": "Dimension 15 - Combined Multi-Dimensional Reasoning",
+                    "category": "combined_transfer_and_stop_count",
+                    "failure_mode": "Multi-Hop Stop Counting Drift (off by -2 stop(s))",
+                    "predicted_answer": 5,
+                    "ground_truth": 7,
+                    "model_reasoning": "From Green Market on the Orange Line to Metro Bridge takes 1 stop. From Metro Bridge on the Blue Line to Golden Street: Metro Bridge -> Central Harbor -> Oak Gardens -> North Valley -> Golden Street, which is 4 stops. Total segments = 1 + 4 = 5."
+                },
+                {
+                    "question_id": "NET_3023779982_Q05",
+                    "network_id": "NET_3023779982",
+                    "complexity_band": "medium",
+                    "dimension": "Dimension 1 - Basic Visual Recognition",
+                    "category": "visual_recognition_station_count",
+                    "failure_mode": "Visual Recognition / Label Misread",
+                    "predicted_answer": 12,
+                    "ground_truth": 13,
+                    "model_reasoning": "Counting the stations along the Red Line (Loop): West Road, Cedar Valley, River Town, Crystal Cross, Crystal Road, Green Heights, Cedar Estate, Cedar Plaza, Oak Point, Garden Center, Lake Market, Royal Park, and back to West Road. Total = 12 stations."
+                },
+                {
+                    "question_id": "NET_3481078749_Q03",
+                    "network_id": "NET_3481078749",
+                    "complexity_band": "hard",
+                    "dimension": "Dimension 15 - Combined Multi-Dimensional Reasoning",
+                    "category": "combined_transfer_and_stop_count",
+                    "failure_mode": "Multi-Hop Stop Counting Drift (off by +2 stop(s))",
+                    "predicted_answer": 6,
+                    "ground_truth": 4,
+                    "model_reasoning": "From Metro Estate to Silver Harbor on the Brown Line takes 4 segments (Metro Estate -> Park Estate -> Central Estate -> Green Heights -> Silver Harbor? Let's count precisely: Metro Estate, Park Estate, Central Estate, Silver Heights, Silver Harbor -> actually let's count the stops along Brown Line: Metro Estate -> Park Estate -> Central Estate -> Green Heights -> Silver Heights -> Silver Harbor = 5 stops? Wait, let's trace: Silver Harbor is an interchange station. From Metro Estate to Silver Harbor: Metro Estate to Park Estate (1), Park Estate to Central Estate (2), Central Estate to Green Heights (3), Green Heights to Silver Heights (4), Silver Heights to Silver Harbor (5). Then from Silver Harbor to Green Plaza on the Purple Line: Silver Harbor -> Green Plaza is 1 stop. Total = 6 stops."
+                },
+                {
+                    "question_id": "NET_3481078749_Q04",
+                    "network_id": "NET_3481078749",
+                    "complexity_band": "hard",
+                    "dimension": "Dimension 1 - Basic Visual Recognition",
+                    "category": "visual_recognition_station_count",
+                    "failure_mode": "Visual Recognition / Label Misread",
+                    "predicted_answer": 14,
+                    "ground_truth": 11,
+                    "model_reasoning": "Counting the stations explicitly along the Brown Line from Lake Park down to Grand Road and its branches: Lake Park, Golden Center, Silver Gardens, Royal Nagar, Silver Market, Green Heights, Central Estate, Park Estate, Metro Estate, Silver Heights, Silver Harbor, Green Center, Park Junction, Grand Road. Total count is 14 stations."
+                },
+                {
+                    "question_id": "NET_3962606283_Q03",
+                    "network_id": "NET_3962606283",
+                    "complexity_band": "easy",
+                    "dimension": "Dimension 1 - Basic Visual Recognition",
+                    "category": "visual_recognition_station_count",
+                    "failure_mode": "Visual Recognition / Label Misread",
+                    "predicted_answer": 9,
+                    "ground_truth": 10,
+                    "model_reasoning": "Counting the Yellow Line stations from top/left to bottom/right: East Heights, Metro Harbor, Cedar Center, Garden Point, Hill Plaza, Park Junction, Metro Town, Central Point, Green Junction. Total is 9 stations."
+                },
+                {
+                    "question_id": "NET_3962606283_Q05",
+                    "network_id": "NET_3962606283",
+                    "complexity_band": "easy",
+                    "dimension": "Dimension 3 - Multi-Hop Tracing",
+                    "category": "multihop_intermediate_stop_count",
+                    "failure_mode": "Multi-Hop Stop Counting Drift (off by -1 stop(s))",
+                    "predicted_answer": 8,
+                    "ground_truth": 9,
+                    "model_reasoning": "Following the Red Line from 'Silver Square' to 'Central Cross': intermediate stations are Hill Street, Green Square, Green Circle, Lake Town, Cedar Market, Lake Center (South Town), Royal Plaza, Green Junction. Counting them: 1. Hill Street, 2. Green Square, 3. Green Circle, 4. Lake Town, 5. Cedar Market, 6. Lake Center, 7. Royal Plaza, 8. Green Junction. Total 8 intermediate stations."
+                },
+                {
+                    "question_id": "NET_655647358_Q01",
+                    "network_id": "NET_655647358",
+                    "complexity_band": "hard",
+                    "dimension": "Dimension 14 - Network Change and Failure Reasoning",
+                    "category": "station_closure_reachability",
+                    "failure_mode": "Failure/Topology Misread (incorrect reachability after station closure)",
+                    "predicted_answer": true,
+                    "ground_truth": false,
+                    "model_reasoning": "Hill Gardens and Silver Valley are both on the Blue Line. Following the Blue Line north/east, Silver Valley is directly connected to Cedar Nagar, and Hill Gardens connects directly to West Estate and then Cedar Nagar, so bypassing West Estate through Cedar Nagar allows travel between Hill Gardens and Silver Valley."
+                },
+                {
+                    "question_id": "NET_655647358_Q03",
+                    "network_id": "NET_655647358",
+                    "complexity_band": "hard",
+                    "dimension": "Dimension 15 - Combined Multi-Dimensional Reasoning",
+                    "category": "combined_transfer_and_stop_count",
+                    "failure_mode": "Multi-Hop Stop Counting Drift (off by -1 stop(s))",
+                    "predicted_answer": 13,
+                    "ground_truth": 14,
+                    "model_reasoning": "Oak Valley is on the Pink Line (and Cyan Line). From Oak Valley, following the Pink Line to North Square, Grand Plaza, Maple Road, etc., up to North Street: Oak Valley -> Central Center -> Oak Bridge -> Silver Circle -> Grand Estate -> Maple Road -> South Point -> Park Harbor -> West Town -> North Street. Then from North Street to Metro Town via Purple Line: North Street -> West Town -> Crystal Harbor -> Metro Town. Counting the exact number of segments yields 13 stops."
+                },
+                {
+                    "question_id": "NET_655647358_Q04",
+                    "network_id": "NET_655647358",
+                    "complexity_band": "hard",
+                    "dimension": "Dimension 9 - Interchange Reasoning",
+                    "category": "valid_interchange_lines",
+                    "failure_mode": "Interchange Symbol / Line Membership Error",
+                    "predicted_answer": [
+                        "Orange Line",
+                        "Yellow Line"
+                    ],
+                    "ground_truth": [
+                        "Orange Line",
+                        "Purple Line"
+                    ],
+                    "model_reasoning": "East Park is marked by a double-ring interchange station. The lines passing through and intersecting at East Park are the Orange Line and the Yellow Line."
+                }
+            ]
+        },
+        {
+            "provider": "gemini",
+            "model_name": "gemini-3.5-flash-lite",
+            "scope": "full_benchmark",
+            "source_file": "gemini_gemini-3.5-flash-lite__full_benchmark__predictions.json",
+            "evaluated_tasks": 66,
+            "exact_matches": 37,
+            "overall_accuracy_pct": 56.06,
+            "partial_credit_pct": 57.83,
+            "avg_latency_sec": 1.165,
+            "accuracy_by_complexity": {
+                "easy": {
+                    "correct": 11,
+                    "total": 12,
+                    "accuracy_pct": 91.67
+                },
+                "medium": {
+                    "correct": 17,
+                    "total": 30,
+                    "accuracy_pct": 56.67
+                },
+                "hard": {
+                    "correct": 9,
+                    "total": 24,
+                    "accuracy_pct": 37.5
+                }
+            },
+            "accuracy_by_dimension": {
+                "Dimension 1 - Basic Visual Recognition": {
+                    "correct": 6,
+                    "total": 10,
+                    "accuracy_pct": 60.0
+                },
+                "Dimension 10 - Route Existence and Reachability": {
+                    "correct": 3,
+                    "total": 4,
+                    "accuracy_pct": 75.0
+                },
+                "Dimension 11 - Alternative Route Reasoning": {
+                    "correct": 3,
+                    "total": 7,
+                    "accuracy_pct": 42.86
+                },
+                "Dimension 13 - Global Network Understanding": {
+                    "correct": 6,
+                    "total": 8,
+                    "accuracy_pct": 75.0
+                },
+                "Dimension 14 - Network Change and Failure Reasoning": {
+                    "correct": 3,
+                    "total": 7,
+                    "accuracy_pct": 42.86
+                },
+                "Dimension 15 - Combined Multi-Dimensional Reasoning": {
+                    "correct": 4,
+                    "total": 9,
+                    "accuracy_pct": 44.44
+                },
+                "Dimension 2 - Connectivity Understanding": {
+                    "correct": 7,
+                    "total": 8,
+                    "accuracy_pct": 87.5
+                },
+                "Dimension 3 - Multi-Hop Tracing": {
+                    "correct": 2,
+                    "total": 7,
+                    "accuracy_pct": 28.57
+                },
+                "Dimension 4 - Interchange Reasoning": {
+                    "correct": 3,
+                    "total": 3,
+                    "accuracy_pct": 100.0
+                },
+                "Dimension 9 - Interchange Reasoning": {
+                    "correct": 0,
+                    "total": 3,
+                    "accuracy_pct": 0.0
+                }
+            },
+            "failure_mode_breakdown": {
+                "Suboptimal Transfer Routing Error": 4,
+                "Failure/Topology Misread (incorrect reachability after station closure)": 4,
+                "Interchange Symbol / Line Membership Error": 4,
+                "Visual Recognition / Label Misread": 4,
+                "Global Network Topology Misread": 3,
+                "Multi-Hop Stop Counting Drift (off by +1 stop(s))": 3,
+                "Multi-Hop Stop Counting Drift (off by -1 stop(s))": 3,
+                "Multi-Hop Stop Counting Drift (off by -2 stop(s))": 2,
+                "Multi-Hop Stop Counting Drift (off by -8 stop(s))": 1,
+                "Multi-Hop Stop Counting Drift (off by +3 stop(s))": 1
+            },
+            "sample_errors": [
+                {
+                    "question_id": "NET_1474533639_Q01",
+                    "network_id": "NET_1474533639",
+                    "complexity_band": "hard",
+                    "dimension": "Dimension 3 - Multi-Hop Tracing",
+                    "category": "multihop_intermediate_stop_count",
+                    "failure_mode": "Multi-Hop Stop Counting Drift (off by -2 stop(s))",
+                    "predicted_answer": 2,
+                    "ground_truth": 4,
+                    "model_reasoning": "Tracing the Blue Line (Loop) from 'Lake Square' towards 'Hill Point': Lake Square -> South Market -> Silver Road -> Hill Point. There is 1 intermediate station strictly between them (South Market). Wait, let's check carefully: Lake Square connects to South Market, then Silver Road, then Hill Point, then Maple Estate. So the stations from Lake Square to Hill Point are Lake Square -> South Market -> Silver Road -> Hill Point. Exactly 2 intermediate stations? Let's trace: Lake Square to South Market is one segment, South Market to Silver Road is the second, Silver Road to Hill Point is the third. Thus the intermediate stations strictly between them are South Market and Silver Road, which is 2."
+                },
+                {
+                    "question_id": "NET_1474533639_Q04",
+                    "network_id": "NET_1474533639",
+                    "complexity_band": "hard",
+                    "dimension": "Dimension 11 - Alternative Route Reasoning",
+                    "category": "alternative_routes_and_transfers",
+                    "failure_mode": "Suboptimal Transfer Routing Error",
+                    "predicted_answer": 3,
+                    "ground_truth": 1,
+                    "model_reasoning": "From North Market, take the Purple Line to Grand Circle (interchange to Orange Line or Green Line), then to Cedar Point/Grand Circle... Let's find a path to Maple Market. Maple Market is on the Brown Line and Yellow Line. North Market is on the Purple Line. From North Market -> Grand Circle (Purple), transfer to Orange Line -> Crystal Market, then transfer to Blue Line (Loop) or Purple Line to Crystal Market -> Maple Estate (Yellow), then Maple Market. Total transfers: North Market (Purple) -> Grand Circle (transfer to Orange) -> Crystal Market (transfer to Purple/Blue) -> Maple Estate (transfer to Yellow) -> Maple Market. Let's count accurately: North Market is on Purple Line. Purple Line goes to Grand Circle. At Grand Circle we can transfer to Orange Line. Orange Line goes to Crystal Market. At Crystal Market we can transfer to Blue Line. Blue Line goes to Maple Estate. At Maple Estate we can transfer to Yellow Line. Yellow Line goes to Maple Market. Total transfers: 3."
+                },
+                {
+                    "question_id": "NET_1474533639_Q05",
+                    "network_id": "NET_1474533639",
+                    "complexity_band": "hard",
+                    "dimension": "Dimension 14 - Network Change and Failure Reasoning",
+                    "category": "station_closure_reachability",
+                    "failure_mode": "Failure/Topology Misread (incorrect reachability after station closure)",
+                    "predicted_answer": false,
+                    "ground_truth": true,
+                    "model_reasoning": "South Plaza and Metro Heights are both connected directly by the Orange Line. If South Square is closed, the Orange Line runs directly past South Square from Central Circle down to South Square and onwards to South Plaza and Grand Circle. Wait, let's look at the Orange Line stations from North to South: Grand Town -> Garden Estate -> Silver Center -> Central Circle -> Metro Heights -> South Square -> South Plaza -> Oak Circle -> Lake Center -> Grand Circle -> Cedar Center -> Grand Nagar. South Square is situated between Metro Heights and South Plaza on the Orange Line. If South Square is closed, the segment of the Orange Line between Metro Heights and South Plaza is broken. Are there alternative routes? Let's check: South Plaza is also connected to the Brown Line (Garden Center South Plaza is an interchange or station). Let's trace Brown Line: North Point -> Grand Town -> Garden Estate -> ... South Square -> ... Grand Circle. So Brown Line also passes through South Square? Wait, Brown Line passes through South Square as well! Is there any other line connecting South Plaza and Metro Heights? Let's check the map: Orange Line is the only line connecting South Plaza and Metro Heights directly. Therefore, if South Square is closed, can we still travel between South Plaza and Metro Heights? No other lines connect them directly without going all the way around."
+                },
+                {
+                    "question_id": "NET_1607079414_Q01",
+                    "network_id": "NET_1607079414",
+                    "complexity_band": "medium",
+                    "dimension": "Dimension 13 - Global Network Understanding",
+                    "category": "global_isolated_stations",
+                    "failure_mode": "Global Network Topology Misread",
+                    "predicted_answer": [
+                        "Hill Valley",
+                        "Grand Junction"
+                    ],
+                    "ground_truth": [
+                        "Grand Junction",
+                        "South Center"
+                    ],
+                    "model_reasoning": "Looking at the map, the dashed isolated-station markers with names are 'Hill Valley' and 'Grand Junction'."
+                },
+                {
+                    "question_id": "NET_1607079414_Q05",
+                    "network_id": "NET_1607079414",
+                    "complexity_band": "medium",
+                    "dimension": "Dimension 15 - Combined Multi-Dimensional Reasoning",
+                    "category": "combined_transfer_and_stop_count",
+                    "failure_mode": "Multi-Hop Stop Counting Drift (off by +1 stop(s))",
+                    "predicted_answer": 13,
+                    "ground_truth": 12,
+                    "model_reasoning": "From Green Circle (Red Line) to Silver Market: Green Circle -> Metro Circle -> Park Harbor -> Crystal Park -> Golden Market -> Silver Harbor -> Silver Market (6 segments). From Silver Market to East Center (Yellow Line): Silver Market -> River Street -> Hill Cross -> Oak Point -> Metro Gardens -> Central -> North S -> East Center (7 segments). Total = 13 segments."
+                },
+                {
+                    "question_id": "NET_1607079414_Q06",
+                    "network_id": "NET_1607079414",
+                    "complexity_band": "medium",
+                    "dimension": "Dimension 10 - Route Existence and Reachability",
+                    "category": "unreachable_isolated_station",
+                    "failure_mode": "Global Network Topology Misread",
+                    "predicted_answer": true,
+                    "ground_truth": false,
+                    "model_reasoning": "North Bridge is on the Orange Line, and South Center is connected to Hill Valley (isolated) / East Street via no direct open station, wait let's check South Center: South Center is on a branch connected to East Street / Hill Road on the Orange Line. Thus there is a path from North Bridge along the Orange Line to Silver Market, Hill Road, South Center."
+                },
+                {
+                    "question_id": "NET_1907868060_Q01",
+                    "network_id": "NET_1907868060",
+                    "complexity_band": "hard",
+                    "dimension": "Dimension 2 - Connectivity Understanding",
+                    "category": "true_interchange_connection",
+                    "failure_mode": "Interchange Symbol / Line Membership Error",
+                    "predicted_answer": false,
+                    "ground_truth": true,
+                    "model_reasoning": "Tracing the Lime Line and Cyan Line, they do not intersect at any double-ring interchange station."
+                },
+                {
+                    "question_id": "NET_1907868060_Q02",
+                    "network_id": "NET_1907868060",
+                    "complexity_band": "hard",
+                    "dimension": "Dimension 9 - Interchange Reasoning",
+                    "category": "valid_interchange_lines",
+                    "failure_mode": "Interchange Symbol / Line Membership Error",
+                    "predicted_answer": [
+                        "Lime Line",
+                        "Teal Line"
+                    ],
+                    "ground_truth": [
+                        "Blue Line",
+                        "Teal Line"
+                    ],
+                    "model_reasoning": "Lake Road is marked with a double-ring interchange, serving the Teal Line and the Lime Line (or whichever colors intersect there, let's verify: Teal Line and Lime Line / Red Line?). Looking closely at Lake Road, it connects the Teal Line and the Lime Line."
+                },
+                {
+                    "question_id": "NET_1907868060_Q04",
+                    "network_id": "NET_1907868060",
+                    "complexity_band": "hard",
+                    "dimension": "Dimension 15 - Combined Multi-Dimensional Reasoning",
+                    "category": "combined_transfer_and_stop_count",
+                    "failure_mode": "Multi-Hop Stop Counting Drift (off by +1 stop(s))",
+                    "predicted_answer": 4,
+                    "ground_truth": 3,
+                    "model_reasoning": "Starting at East Park (Blue Line), going to Green Estate via Blue Line: East Park -> Maple Point -> Garden Park -> Green Estate (3 segments). Then from Green Estate to South Circle on the Purple Line: Green Estate -> South Circle (1 segment). Total segments = 3 + 1 = 4."
+                },
+                {
+                    "question_id": "NET_1907868060_Q06",
+                    "network_id": "NET_1907868060",
+                    "complexity_band": "hard",
+                    "dimension": "Dimension 3 - Multi-Hop Tracing",
+                    "category": "multihop_intermediate_stop_count",
+                    "failure_mode": "Multi-Hop Stop Counting Drift (off by +1 stop(s))",
+                    "predicted_answer": 3,
+                    "ground_truth": 2,
+                    "model_reasoning": "Following the Teal Line (Loop) from Park Center to Garden Junction, the intermediate station is Maple Street and Garden Circle / Park Circle Junction... wait, let's trace: Park Center -> Maple Street -> Garden Circle -> Park Circle Junction -> Garden Junction. The intermediate stations strictly between are Maple Street, Garden Circle, and Park Circle Junction (3 stations)."
+                }
+            ]
+        },
+        {
+            "provider": "gemini",
+            "model_name": "gemini-3.1-flash-lite",
+            "scope": "full_benchmark",
+            "source_file": "gemini_gemini-3.1-flash-lite__full_benchmark__predictions.json",
+            "evaluated_tasks": 36,
+            "exact_matches": 15,
+            "overall_accuracy_pct": 41.67,
+            "partial_credit_pct": 42.36,
+            "avg_latency_sec": 3.242,
+            "accuracy_by_complexity": {
+                "easy": {
+                    "correct": 1,
+                    "total": 6,
+                    "accuracy_pct": 16.67
+                },
+                "medium": {
+                    "correct": 9,
+                    "total": 18,
+                    "accuracy_pct": 50.0
+                },
+                "hard": {
+                    "correct": 5,
+                    "total": 12,
+                    "accuracy_pct": 41.67
+                }
+            },
+            "accuracy_by_dimension": {
+                "Dimension 1 - Basic Visual Recognition": {
+                    "correct": 2,
+                    "total": 5,
+                    "accuracy_pct": 40.0
+                },
+                "Dimension 10 - Route Existence and Reachability": {
+                    "correct": 1,
+                    "total": 1,
+                    "accuracy_pct": 100.0
+                },
+                "Dimension 11 - Alternative Route Reasoning": {
+                    "correct": 1,
+                    "total": 5,
+                    "accuracy_pct": 20.0
+                },
+                "Dimension 13 - Global Network Understanding": {
+                    "correct": 6,
+                    "total": 6,
+                    "accuracy_pct": 100.0
+                },
+                "Dimension 14 - Network Change and Failure Reasoning": {
+                    "correct": 0,
+                    "total": 4,
+                    "accuracy_pct": 0.0
+                },
+                "Dimension 15 - Combined Multi-Dimensional Reasoning": {
+                    "correct": 2,
+                    "total": 4,
+                    "accuracy_pct": 50.0
+                },
+                "Dimension 2 - Connectivity Understanding": {
+                    "correct": 2,
+                    "total": 4,
+                    "accuracy_pct": 50.0
+                },
+                "Dimension 3 - Multi-Hop Tracing": {
+                    "correct": 0,
+                    "total": 5,
+                    "accuracy_pct": 0.0
+                },
+                "Dimension 4 - Interchange Reasoning": {
+                    "correct": 1,
+                    "total": 1,
+                    "accuracy_pct": 100.0
+                },
+                "Dimension 9 - Interchange Reasoning": {
+                    "correct": 0,
+                    "total": 1,
+                    "accuracy_pct": 0.0
+                }
+            },
+            "failure_mode_breakdown": {
+                "Suboptimal Transfer Routing Error": 4,
+                "Failure/Topology Misread (incorrect reachability after station closure)": 4,
+                "Interchange Symbol / Line Membership Error": 3,
+                "Visual Recognition / Label Misread": 3,
+                "Multi-Hop Stop Counting Drift (off by +1 stop(s))": 2,
+                "Multi-Hop Stop Counting Drift (off by -2 stop(s))": 2,
+                "Multi-Hop Stop Counting Drift (off by -4 stop(s))": 1,
+                "Multi-Hop Stop Counting Drift (off by -1 stop(s))": 1,
+                "Multi-Hop Stop Counting Drift (off by +2 stop(s))": 1
+            },
+            "sample_errors": [
+                {
+                    "question_id": "NET_1474533639_Q01",
+                    "network_id": "NET_1474533639",
+                    "complexity_band": "hard",
+                    "dimension": "Dimension 3 - Multi-Hop Tracing",
+                    "category": "multihop_intermediate_stop_count",
+                    "failure_mode": "Multi-Hop Stop Counting Drift (off by -4 stop(s))",
+                    "predicted_answer": 0,
+                    "ground_truth": 4,
+                    "model_reasoning": "Tracing the Blue Line (Loop) from 'Lake Square' towards 'Hill Point': Lake Square -> South Market -> Silver Road -> Hill Point (no intermediate stations strictly between them)."
+                },
+                {
+                    "question_id": "NET_1474533639_Q04",
+                    "network_id": "NET_1474533639",
+                    "complexity_band": "hard",
+                    "dimension": "Dimension 11 - Alternative Route Reasoning",
+                    "category": "alternative_routes_and_transfers",
+                    "failure_mode": "Suboptimal Transfer Routing Error",
+                    "predicted_answer": 2,
+                    "ground_truth": 1,
+                    "model_reasoning": "North Market is on the Green Line. To reach Maple Market (served by Brown and Yellow), take Green Line to Grand Circle, transfer to Purple Line to Crystal Market, transfer to Blue Line or Orange/Yellow? Let's check: North Market -> Grand Circle (Green) -> Crystal Market (Purple) -> Maple Estate (Blue/Yellow). Transfers: Green -> Purple -> Blue/Yellow (2 transfers)."
+                },
+                {
+                    "question_id": "NET_1474533639_Q05",
+                    "network_id": "NET_1474533639",
+                    "complexity_band": "hard",
+                    "dimension": "Dimension 14 - Network Change and Failure Reasoning",
+                    "category": "station_closure_reachability",
+                    "failure_mode": "Failure/Topology Misread (incorrect reachability after station closure)",
+                    "predicted_answer": false,
+                    "ground_truth": true,
+                    "model_reasoning": "South Plaza and Metro Heights are both connected directly via the Orange Line (South Plaza -> South Square -> Metro Heights). If South Square is closed, the Orange Line segment between South Plaza and Metro Heights is blocked. Are there other lines connecting South Plaza and Metro Heights? South Plaza is on Brown and Orange. Metro Heights is on Orange. No other line serves Metro Heights."
+                },
+                {
+                    "question_id": "NET_2356971911_Q01",
+                    "network_id": "NET_2356971911",
+                    "complexity_band": "medium",
+                    "dimension": "Dimension 2 - Connectivity Understanding",
+                    "category": "true_interchange_connection",
+                    "failure_mode": "Interchange Symbol / Line Membership Error",
+                    "predicted_answer": false,
+                    "ground_truth": true,
+                    "model_reasoning": "Tracing the Yellow Line and the Green Line, they cross near South Gardens / Grand Nagar Junction, but there is no interchange marker connecting them directly."
+                },
+                {
+                    "question_id": "NET_2356971911_Q02",
+                    "network_id": "NET_2356971911",
+                    "complexity_band": "medium",
+                    "dimension": "Dimension 3 - Multi-Hop Tracing",
+                    "category": "multihop_intermediate_stop_count",
+                    "failure_mode": "Multi-Hop Stop Counting Drift (off by +1 stop(s))",
+                    "predicted_answer": 7,
+                    "ground_truth": 6,
+                    "model_reasoning": "Following the Yellow Line from Metro Heights: Green Harbor, Park Cross, Crystal Point, South Gardens, Park Plaza, Golden Junction, Golden Market, to Lake Heights. The intermediate stations strictly between them are Green Harbor, Park Cross, Crystal Point, South Gardens, Park Plaza, Golden Junction, and Golden Market, making 7 intermediate stations."
+                },
+                {
+                    "question_id": "NET_2466705310_Q03",
+                    "network_id": "NET_2466705310",
+                    "complexity_band": "medium",
+                    "dimension": "Dimension 14 - Network Change and Failure Reasoning",
+                    "category": "station_closure_reachability",
+                    "failure_mode": "Failure/Topology Misread (incorrect reachability after station closure)",
+                    "predicted_answer": true,
+                    "ground_truth": false,
+                    "model_reasoning": "Central Street and Oak Cross are both on the Purple line. The path between them does not require passing through East Estate."
+                },
+                {
+                    "question_id": "NET_2466705310_Q04",
+                    "network_id": "NET_2466705310",
+                    "complexity_band": "medium",
+                    "dimension": "Dimension 11 - Alternative Route Reasoning",
+                    "category": "alternative_routes_and_transfers",
+                    "failure_mode": "Suboptimal Transfer Routing Error",
+                    "predicted_answer": 3,
+                    "ground_truth": 4,
+                    "model_reasoning": "Maple Heights (Green) -> Green Town (transfer to Yellow) -> Lake Estate (transfer to Blue) -> Metro Bridge (transfer to Purple) -> Oak Cross. That is 3 transfers."
+                },
+                {
+                    "question_id": "NET_2466705310_Q05",
+                    "network_id": "NET_2466705310",
+                    "complexity_band": "medium",
+                    "dimension": "Dimension 3 - Multi-Hop Tracing",
+                    "category": "multihop_intermediate_stop_count",
+                    "failure_mode": "Multi-Hop Stop Counting Drift (off by -1 stop(s))",
+                    "predicted_answer": 1,
+                    "ground_truth": 2,
+                    "model_reasoning": "The Green line loop segment from Silver Nagar to Crystal Plaza goes through North Circle. There is 1 intermediate station."
+                },
+                {
+                    "question_id": "NET_2466705310_Q06",
+                    "network_id": "NET_2466705310",
+                    "complexity_band": "medium",
+                    "dimension": "Dimension 1 - Basic Visual Recognition",
+                    "category": "visual_recognition_station_count",
+                    "failure_mode": "Visual Recognition / Label Misread",
+                    "predicted_answer": 6,
+                    "ground_truth": 3,
+                    "model_reasoning": "The Pink line consists of Royal Town, Park Town, Golden Park, Green Circle, Crystal Street, and Maple Center, all connected to the Royal Nagar interchange."
+                },
+                {
+                    "question_id": "NET_3060627966_Q01",
+                    "network_id": "NET_3060627966",
+                    "complexity_band": "hard",
+                    "dimension": "Dimension 1 - Basic Visual Recognition",
+                    "category": "visual_recognition_station_count",
+                    "failure_mode": "Visual Recognition / Label Misread",
+                    "predicted_answer": 14,
+                    "ground_truth": 6,
+                    "model_reasoning": "Tracing the Magenta line: Cedar Estate, Hill Town, Crystal Point, River Point, Cedar Point, South Valley, Crystal Park, East Gardens, North Road, River Harbor, South Town, Oak Square, Grand Estate, East Point. Total count is 14."
+                }
+            ]
+        },
+        {
+            "provider": "blind_baseline",
+            "model_name": "blind-text-only",
+            "scope": "batch_5_maps",
+            "source_file": "blind_baseline_blind-text-only__batch_5_maps__predictions.json",
+            "evaluated_tasks": 30,
+            "exact_matches": 11,
+            "overall_accuracy_pct": 36.67,
+            "partial_credit_pct": 37.78,
+            "avg_latency_sec": 0.0,
+            "accuracy_by_complexity": {
+                "medium": {
+                    "correct": 7,
+                    "total": 18,
+                    "accuracy_pct": 38.89
+                },
+                "hard": {
+                    "correct": 4,
+                    "total": 12,
+                    "accuracy_pct": 33.33
+                }
+            },
+            "accuracy_by_dimension": {
+                "Dimension 1 - Basic Visual Recognition": {
+                    "correct": 0,
+                    "total": 4,
+                    "accuracy_pct": 0.0
+                },
+                "Dimension 10 - Route Existence and Reachability": {
+                    "correct": 1,
+                    "total": 1,
+                    "accuracy_pct": 100.0
+                },
+                "Dimension 11 - Alternative Route Reasoning": {
+                    "correct": 2,
+                    "total": 3,
+                    "accuracy_pct": 66.67
+                },
+                "Dimension 13 - Global Network Understanding": {
+                    "correct": 0,
+                    "total": 3,
+                    "accuracy_pct": 0.0
+                },
+                "Dimension 14 - Network Change and Failure Reasoning": {
+                    "correct": 5,
+                    "total": 5,
+                    "accuracy_pct": 100.0
+                },
+                "Dimension 15 - Combined Multi-Dimensional Reasoning": {
+                    "correct": 0,
+                    "total": 3,
+                    "accuracy_pct": 0.0
+                },
+                "Dimension 2 - Connectivity Understanding": {
+                    "correct": 1,
+                    "total": 4,
+                    "accuracy_pct": 25.0
+                },
+                "Dimension 3 - Multi-Hop Tracing": {
+                    "correct": 0,
+                    "total": 3,
+                    "accuracy_pct": 0.0
+                },
+                "Dimension 4 - Interchange Reasoning": {
+                    "correct": 2,
+                    "total": 2,
+                    "accuracy_pct": 100.0
+                },
+                "Dimension 9 - Interchange Reasoning": {
+                    "correct": 0,
+                    "total": 2,
+                    "accuracy_pct": 0.0
+                }
+            },
+            "failure_mode_breakdown": {
+                "Interchange Symbol / Line Membership Error": 5,
+                "Visual Recognition / Label Misread": 4,
+                "Global Network Topology Misread": 3,
+                "Multi-Hop Stop Counting Drift (off by -7 stop(s))": 2,
+                "Multi-Hop Stop Counting Drift (off by -12 stop(s))": 1,
+                "Multi-Hop Stop Counting Drift (off by -1 stop(s))": 1,
+                "Multi-Hop Stop Counting Drift (off by -8 stop(s))": 1,
+                "Suboptimal Transfer Routing Error": 1,
+                "Multi-Hop Stop Counting Drift (off by -11 stop(s))": 1
+            },
+            "sample_errors": [
+                {
+                    "question_id": "NET_1023161937_Q02",
+                    "network_id": "NET_1023161937",
+                    "complexity_band": "hard",
+                    "dimension": "Dimension 1 - Basic Visual Recognition",
+                    "category": "visual_recognition_station_count",
+                    "failure_mode": "Visual Recognition / Label Misread",
+                    "predicted_answer": 1,
+                    "ground_truth": 13,
+                    "model_reasoning": "Blind text-only baseline without access to the metro map image."
+                },
+                {
+                    "question_id": "NET_1023161937_Q03",
+                    "network_id": "NET_1023161937",
+                    "complexity_band": "hard",
+                    "dimension": "Dimension 15 - Combined Multi-Dimensional Reasoning",
+                    "category": "combined_transfer_and_stop_count",
+                    "failure_mode": "Multi-Hop Stop Counting Drift (off by -12 stop(s))",
+                    "predicted_answer": 1,
+                    "ground_truth": 13,
+                    "model_reasoning": "Blind text-only baseline without access to the metro map image."
+                },
+                {
+                    "question_id": "NET_1023161937_Q05",
+                    "network_id": "NET_1023161937",
+                    "complexity_band": "hard",
+                    "dimension": "Dimension 13 - Global Network Understanding",
+                    "category": "global_loop_identification",
+                    "failure_mode": "Global Network Topology Misread",
+                    "predicted_answer": 1,
+                    "ground_truth": 3,
+                    "model_reasoning": "Blind text-only baseline without access to the metro map image."
+                },
+                {
+                    "question_id": "NET_1234182348_Q02",
+                    "network_id": "NET_1234182348",
+                    "complexity_band": "medium",
+                    "dimension": "Dimension 3 - Multi-Hop Tracing",
+                    "category": "multihop_intermediate_stop_count",
+                    "failure_mode": "Multi-Hop Stop Counting Drift (off by -1 stop(s))",
+                    "predicted_answer": 1,
+                    "ground_truth": 2,
+                    "model_reasoning": "Blind text-only baseline without access to the metro map image."
+                },
+                {
+                    "question_id": "NET_1234182348_Q03",
+                    "network_id": "NET_1234182348",
+                    "complexity_band": "medium",
+                    "dimension": "Dimension 1 - Basic Visual Recognition",
+                    "category": "visual_recognition_station_count",
+                    "failure_mode": "Visual Recognition / Label Misread",
+                    "predicted_answer": 1,
+                    "ground_truth": 7,
+                    "model_reasoning": "Blind text-only baseline without access to the metro map image."
+                },
+                {
+                    "question_id": "NET_1234182348_Q04",
+                    "network_id": "NET_1234182348",
+                    "complexity_band": "medium",
+                    "dimension": "Dimension 9 - Interchange Reasoning",
+                    "category": "valid_interchange_lines",
+                    "failure_mode": "Interchange Symbol / Line Membership Error",
+                    "predicted_answer": [
+                        "Red Line",
+                        "Blue Line"
+                    ],
+                    "ground_truth": [
+                        "Pink Line",
+                        "Yellow Line"
+                    ],
+                    "model_reasoning": "Blind text-only baseline without access to the metro map image."
+                },
+                {
+                    "question_id": "NET_1234182348_Q05",
+                    "network_id": "NET_1234182348",
+                    "complexity_band": "medium",
+                    "dimension": "Dimension 2 - Connectivity Understanding",
+                    "category": "true_interchange_connection",
+                    "failure_mode": "Interchange Symbol / Line Membership Error",
+                    "predicted_answer": false,
+                    "ground_truth": true,
+                    "model_reasoning": "Blind text-only baseline without access to the metro map image."
+                },
+                {
+                    "question_id": "NET_303588294_Q01",
+                    "network_id": "NET_303588294",
+                    "complexity_band": "hard",
+                    "dimension": "Dimension 15 - Combined Multi-Dimensional Reasoning",
+                    "category": "combined_transfer_and_stop_count",
+                    "failure_mode": "Multi-Hop Stop Counting Drift (off by -7 stop(s))",
+                    "predicted_answer": 1,
+                    "ground_truth": 8,
+                    "model_reasoning": "Blind text-only baseline without access to the metro map image."
+                },
+                {
+                    "question_id": "NET_303588294_Q02",
+                    "network_id": "NET_303588294",
+                    "complexity_band": "hard",
+                    "dimension": "Dimension 3 - Multi-Hop Tracing",
+                    "category": "multihop_intermediate_stop_count",
+                    "failure_mode": "Multi-Hop Stop Counting Drift (off by -8 stop(s))",
+                    "predicted_answer": 1,
+                    "ground_truth": 9,
+                    "model_reasoning": "Blind text-only baseline without access to the metro map image."
+                },
+                {
+                    "question_id": "NET_303588294_Q04",
+                    "network_id": "NET_303588294",
+                    "complexity_band": "hard",
+                    "dimension": "Dimension 13 - Global Network Understanding",
+                    "category": "global_isolated_stations",
+                    "failure_mode": "Global Network Topology Misread",
+                    "predicted_answer": [
+                        "Red Line",
+                        "Blue Line"
+                    ],
+                    "ground_truth": [
+                        "Silver Junction"
+                    ],
+                    "model_reasoning": "Blind text-only baseline without access to the metro map image."
+                }
+            ]
+        },
+        {
+            "provider": "blind_baseline",
+            "model_name": "blind-text-only",
+            "scope": "full_benchmark",
+            "source_file": "blind_baseline_blind-text-only__full_benchmark__predictions.json",
+            "evaluated_tasks": 36,
+            "exact_matches": 10,
+            "overall_accuracy_pct": 27.78,
+            "partial_credit_pct": 27.78,
+            "avg_latency_sec": 0.0,
+            "accuracy_by_complexity": {
+                "easy": {
+                    "correct": 1,
+                    "total": 6,
+                    "accuracy_pct": 16.67
+                },
+                "medium": {
+                    "correct": 3,
+                    "total": 18,
+                    "accuracy_pct": 16.67
+                },
+                "hard": {
+                    "correct": 6,
+                    "total": 12,
+                    "accuracy_pct": 50.0
+                }
+            },
+            "accuracy_by_dimension": {
+                "Dimension 1 - Basic Visual Recognition": {
+                    "correct": 0,
+                    "total": 5,
+                    "accuracy_pct": 0.0
+                },
+                "Dimension 10 - Route Existence and Reachability": {
+                    "correct": 1,
+                    "total": 1,
+                    "accuracy_pct": 100.0
+                },
+                "Dimension 11 - Alternative Route Reasoning": {
+                    "correct": 4,
+                    "total": 5,
+                    "accuracy_pct": 80.0
+                },
+                "Dimension 13 - Global Network Understanding": {
+                    "correct": 2,
+                    "total": 6,
+                    "accuracy_pct": 33.33
+                },
+                "Dimension 14 - Network Change and Failure Reasoning": {
+                    "correct": 1,
+                    "total": 4,
+                    "accuracy_pct": 25.0
+                },
+                "Dimension 15 - Combined Multi-Dimensional Reasoning": {
+                    "correct": 0,
+                    "total": 4,
+                    "accuracy_pct": 0.0
+                },
+                "Dimension 2 - Connectivity Understanding": {
+                    "correct": 1,
+                    "total": 4,
+                    "accuracy_pct": 25.0
+                },
+                "Dimension 3 - Multi-Hop Tracing": {
+                    "correct": 0,
+                    "total": 5,
+                    "accuracy_pct": 0.0
+                },
+                "Dimension 4 - Interchange Reasoning": {
+                    "correct": 1,
+                    "total": 1,
+                    "accuracy_pct": 100.0
+                },
+                "Dimension 9 - Interchange Reasoning": {
+                    "correct": 0,
+                    "total": 1,
+                    "accuracy_pct": 0.0
+                }
+            },
+            "failure_mode_breakdown": {
+                "Visual Recognition / Label Misread": 5,
+                "Interchange Symbol / Line Membership Error": 4,
+                "Global Network Topology Misread": 4,
+                "Failure/Topology Misread (incorrect reachability after station closure)": 3,
+                "Multi-Hop Stop Counting Drift (off by -5 stop(s))": 3,
+                "Multi-Hop Stop Counting Drift (off by -3 stop(s))": 2,
+                "Multi-Hop Stop Counting Drift (off by -4 stop(s))": 2,
+                "Multi-Hop Stop Counting Drift (off by -2 stop(s))": 1,
+                "Suboptimal Transfer Routing Error": 1,
+                "Multi-Hop Stop Counting Drift (off by -1 stop(s))": 1
+            },
+            "sample_errors": [
+                {
+                    "question_id": "NET_1474533639_Q01",
+                    "network_id": "NET_1474533639",
+                    "complexity_band": "hard",
+                    "dimension": "Dimension 3 - Multi-Hop Tracing",
+                    "category": "multihop_intermediate_stop_count",
+                    "failure_mode": "Multi-Hop Stop Counting Drift (off by -3 stop(s))",
+                    "predicted_answer": 1,
+                    "ground_truth": 4,
+                    "model_reasoning": "Blind text-only baseline without access to the metro map image."
+                },
+                {
+                    "question_id": "NET_1474533639_Q02",
+                    "network_id": "NET_1474533639",
+                    "complexity_band": "hard",
+                    "dimension": "Dimension 1 - Basic Visual Recognition",
+                    "category": "visual_recognition_line_identification",
+                    "failure_mode": "Visual Recognition / Label Misread",
+                    "predicted_answer": "Red Line",
+                    "ground_truth": "Brown Line",
+                    "model_reasoning": "Blind text-only baseline without access to the metro map image."
+                },
+                {
+                    "question_id": "NET_1474533639_Q05",
+                    "network_id": "NET_1474533639",
+                    "complexity_band": "hard",
+                    "dimension": "Dimension 14 - Network Change and Failure Reasoning",
+                    "category": "station_closure_reachability",
+                    "failure_mode": "Failure/Topology Misread (incorrect reachability after station closure)",
+                    "predicted_answer": false,
+                    "ground_truth": true,
+                    "model_reasoning": "Blind text-only baseline without access to the metro map image."
+                },
+                {
+                    "question_id": "NET_2356971911_Q01",
+                    "network_id": "NET_2356971911",
+                    "complexity_band": "medium",
+                    "dimension": "Dimension 2 - Connectivity Understanding",
+                    "category": "true_interchange_connection",
+                    "failure_mode": "Interchange Symbol / Line Membership Error",
+                    "predicted_answer": false,
+                    "ground_truth": true,
+                    "model_reasoning": "Blind text-only baseline without access to the metro map image."
+                },
+                {
+                    "question_id": "NET_2356971911_Q02",
+                    "network_id": "NET_2356971911",
+                    "complexity_band": "medium",
+                    "dimension": "Dimension 3 - Multi-Hop Tracing",
+                    "category": "multihop_intermediate_stop_count",
+                    "failure_mode": "Multi-Hop Stop Counting Drift (off by -5 stop(s))",
+                    "predicted_answer": 1,
+                    "ground_truth": 6,
+                    "model_reasoning": "Blind text-only baseline without access to the metro map image."
+                },
+                {
+                    "question_id": "NET_2356971911_Q03",
+                    "network_id": "NET_2356971911",
+                    "complexity_band": "medium",
+                    "dimension": "Dimension 15 - Combined Multi-Dimensional Reasoning",
+                    "category": "combined_transfer_and_stop_count",
+                    "failure_mode": "Multi-Hop Stop Counting Drift (off by -4 stop(s))",
+                    "predicted_answer": 1,
+                    "ground_truth": 5,
+                    "model_reasoning": "Blind text-only baseline without access to the metro map image."
+                },
+                {
+                    "question_id": "NET_2356971911_Q04",
+                    "network_id": "NET_2356971911",
+                    "complexity_band": "medium",
+                    "dimension": "Dimension 1 - Basic Visual Recognition",
+                    "category": "visual_recognition_station_count",
+                    "failure_mode": "Visual Recognition / Label Misread",
+                    "predicted_answer": 1,
+                    "ground_truth": 8,
+                    "model_reasoning": "Blind text-only baseline without access to the metro map image."
+                },
+                {
+                    "question_id": "NET_2356971911_Q05",
+                    "network_id": "NET_2356971911",
+                    "complexity_band": "medium",
+                    "dimension": "Dimension 13 - Global Network Understanding",
+                    "category": "global_loop_identification",
+                    "failure_mode": "Global Network Topology Misread",
+                    "predicted_answer": 1,
+                    "ground_truth": 2,
+                    "model_reasoning": "Blind text-only baseline without access to the metro map image."
+                },
+                {
+                    "question_id": "NET_2466705310_Q01",
+                    "network_id": "NET_2466705310",
+                    "complexity_band": "medium",
+                    "dimension": "Dimension 13 - Global Network Understanding",
+                    "category": "global_isolated_stations",
+                    "failure_mode": "Global Network Topology Misread",
+                    "predicted_answer": [
+                        "Red Line",
+                        "Blue Line"
+                    ],
+                    "ground_truth": [
+                        "Metro Town",
+                        "West Junction"
+                    ],
+                    "model_reasoning": "Blind text-only baseline without access to the metro map image."
+                },
+                {
+                    "question_id": "NET_2466705310_Q02",
+                    "network_id": "NET_2466705310",
+                    "complexity_band": "medium",
+                    "dimension": "Dimension 15 - Combined Multi-Dimensional Reasoning",
+                    "category": "combined_transfer_and_stop_count",
+                    "failure_mode": "Multi-Hop Stop Counting Drift (off by -2 stop(s))",
+                    "predicted_answer": 1,
+                    "ground_truth": 3,
+                    "model_reasoning": "Blind text-only baseline without access to the metro map image."
+                }
+            ]
+        }
+    ]
+}

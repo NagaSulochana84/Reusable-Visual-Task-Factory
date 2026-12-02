@@ -1,0 +1,37 @@
+{
+    "network_id": "NET_2466705310",
+    "complexity_band": "medium",
+    "image_path": "C:\\Users\\Shiva\\Desktop\\metro junction chain\\data\\generated_images\\NET_2466705310.png",
+    "is_valid": true,
+    "checks": {
+        "image_dimensions": [
+            1200,
+            900
+        ],
+        "station_count_verified": 34,
+        "route_count_verified": 7,
+        "interchange_count_verified": 5,
+        "visual_crossing_count_verified": 0,
+        "minimum_station_spacing_px": 15.26
+    },
+    "errors": [],
+    "warnings": [
+        "Stations Royal Nagar and Park Town are very close (15.4 px).",
+        "Stations Royal Nagar and Royal Town are very close (21.5 px).",
+        "Stations Royal Nagar and Golden Park are very close (17.0 px).",
+        "Stations East Estate and Royal Heights are very close (19.4 px).",
+        "Stations Lake Estate and Lake Heights are very close (15.3 px).",
+        "Stations Metro Bridge and North Square are very close (20.0 px).",
+        "Stations West Park and Metro Road are very close (19.2 px).",
+        "Stations Green Circle and Crystal Street are very close (18.5 px).",
+        "Stations Silver Nagar and Maple Heights are very close (20.3 px).",
+        "Stations Park Park and Central Street are very close (20.6 px).",
+        "Stations Garden Junction and Metro Harbor are very close (20.1 px).",
+        "Stations Metro Harbor and Maple Heights are very close (16.7 px).",
+        "Stations North Circle and Crystal Plaza are very close (20.7 px).",
+        "Stations Crystal Market and North Square are very close (17.8 px).",
+        "Stations Crystal Market and Royal Heights are very close (16.7 px).",
+        "Stations Golden Heights and Crystal Park are very close (19.3 px).",
+        "Stations Royal Town and Maple Center are very close (18.1 px)."
+    ]
+}

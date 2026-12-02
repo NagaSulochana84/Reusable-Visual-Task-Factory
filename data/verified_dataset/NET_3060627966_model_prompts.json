@@ -1,0 +1,44 @@
+{
+    "network_id": "NET_3060627966",
+    "complexity_band": "hard",
+    "image_path": "data\\generated_images\\NET_3060627966.png",
+    "question_count": 6,
+    "questions": [
+        {
+            "question_id": "NET_3060627966_Q01",
+            "dimension": "Dimension 1 - Basic Visual Recognition",
+            "question_text": "How many distinct stations are located along the Magenta Line?",
+            "expected_answer_type": "integer"
+        },
+        {
+            "question_id": "NET_3060627966_Q02",
+            "dimension": "Dimension 3 - Multi-Hop Tracing",
+            "question_text": "Following the Magenta Line directly from 'Cedar Estate' to 'River Point' along the shortest segment, how many intermediate stations lie strictly between them?",
+            "expected_answer_type": "integer"
+        },
+        {
+            "question_id": "NET_3060627966_Q03",
+            "dimension": "Dimension 13 - Global Network Understanding",
+            "question_text": "How many metro lines on this map form closed circular loops?",
+            "expected_answer_type": "integer"
+        },
+        {
+            "question_id": "NET_3060627966_Q04",
+            "dimension": "Dimension 9 - Interchange Reasoning",
+            "question_text": "Which metro lines intersect and allow transfers at 'River Harbor'?",
+            "expected_answer_type": "list"
+        },
+        {
+            "question_id": "NET_3060627966_Q05",
+            "dimension": "Dimension 2 - Connectivity Understanding",
+            "question_text": "At the point on the map where the Purple Line and the Cyan Line visually cross each other, is there an interchange station connecting these two lines where a passenger can transfer?",
+            "expected_answer_type": "boolean"
+        },
+        {
+            "question_id": "NET_3060627966_Q06",
+            "dimension": "Dimension 11 - Alternative Route Reasoning",
+            "question_text": "Assuming all stations and lines are operating normally, what is the minimum number of line transfers required to travel from 'Oak Square' to 'East Point'?",
+            "expected_answer_type": "integer"
+        }
+    ]
+}
