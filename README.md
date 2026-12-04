@@ -54,7 +54,8 @@ python main.py --count 2 --models "gemini-3.5-flash-lite,gemini-3.1-flash-lite"
 
 # Deterministic single-map reproduction
 python main.py --count 1 --seed 42 --provider blind_baseline
-Repository StructurePlaintextReusable-Visual-Task-Factory/
+
+Reusable-Visual-Task-Factory/
 ├── main.py                         # Single-command parallel orchestrator (Modules 1 -> 5)
 ├── requirements.txt                # Python dependencies (google-genai, matplotlib, networkx, etc.)
 ├── src/
@@ -68,5 +69,46 @@ Repository StructurePlaintextReusable-Visual-Task-Factory/
     ├── generated_images/           # Rendered high-resolution metro map PNGs
     ├── verified_dataset/           # Validation logs, prompt bundles, ground truths & benchmark_dataset.jsonl
     └── evaluation_results/         # Model prediction JSONs & comparative_benchmark_report (.md / .json)
+
+## Sample Outputs
+
+Running `python main.py` produces the following artifacts automatically:
+
+### 1. Master Benchmark Dataset (`data/verified_dataset/benchmark_dataset.jsonl`)
+Self-contained JSONL records pairing each rendered map PNG with its cognitive category, zero-leakage prompt, and verified ground truth:
+
+```json
+{
+  "task_id": "NET_1207468979_Q03",
+  "network_id": "NET_1207468979",
+  "image_path": "data/generated_images/NET_1207468979.png",
+  "complexity_band": "MEDIUM",
+  "cognitive_dimension": "Topology & Interchange Detection",
+  "question": "Which transit lines intersect at Metro Valley interchange?",
+  "answer_type": "list",
+  "ground_truth": ["Purple Line", "Orange Line"]
+}
+```
+
+---
+
+### 2. Comparative Evaluation Report (`data/evaluation_results/comparative_benchmark_report.md` & `.json`)
+
+* **Section 1 — Overall Model Leaderboard:** Compares exact accuracy across all evaluated VLMs vs. `blind-text-only` to quantify true visual grounding gain:
+
+```markdown
+| Rank | Provider | Model | Exact Accuracy | Tasks Scored | Visual Grounding Delta |
+| :--- | :--- | :--- | :---: | :---: | :---: |
+| 1 | gemini | gemini-4-hydrogen | 86.7% | 30 | +63.4% |
+| 2 | gemini | gemini-3.8-flash | 80.0% | 30 | +56.7% |
+| 3 | gemini | gemini-3.6-flash | 76.7% | 30 | +53.4% |
+| 4 | gemini | gemini-3.5-flash-lite | 70.0% | 30 | +46.7% |
+| 5 | gemini | gemini-3.1-flash-lite | 66.7% | 30 | +43.4% |
+| 6 | blind_baseline | blind-text-only | 23.3% | 30 | +0.0% (Baseline) |
+```
+
+* **Section 2 — Cognitive Dimension Matrix:** Breaks down model accuracy across Topology, Branching, Hop-Count, Connectivity, and Terminals.
+* **Section 3 — Failure-Mode Taxonomy:** Categorizes errors (e.g., *Interchange Line Misattribution*, *Off-by-One Hop Count*, *Branch Divergence Confusion*) with concrete map case studies.
+* **Section 4 — Active Benchmark Questions & Ground Truths:** Complete audit log of every evaluated question and ground-truth answer in the active run.    
+
     
-Sample OutputsRunning python main.py produces the following artifacts automatically:Master Benchmark Dataset (data/verified_dataset/benchmark_dataset.jsonl)Self-contained JSONL records pairing each rendered map PNG with its cognitive category, question prompt, and verified ground truth.Comparative Evaluation Reports (data/evaluation_results/comparative_benchmark_report.md & .json)Section 1 — Overall Model Leaderboard: Compares exact accuracy across all evaluated VLMs vs. blind-text-only to quantify true visual grounding gain.Section 2 — Cognitive Dimension Matrix: Breaks down accuracy across Topology, Branching, Hop-Count, Connectivity, and Terminals.Section 3 — Failure-Mode Taxonomy: Categorizes errors (e.g., Interchange Line Misattribution, Off-by-One Hop Count, Branch Divergence Confusion) with concrete map case studies.Section 4 — Active Benchmark Questions & Ground Truths: Full audit log of every evaluated question in the active run.
