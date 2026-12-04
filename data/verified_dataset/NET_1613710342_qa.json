@@ -1,0 +1,112 @@
+{
+    "network_id": "NET_1613710342",
+    "network_seed": 1613710342,
+    "qa_seed": 181139500,
+    "complexity_band": "medium",
+    "image_filename": "NET_1613710342.png",
+    "question_count": 6,
+    "questions": [
+        {
+            "question_id": "NET_1613710342_Q01",
+            "dimension": "Dimension 7 - Interchange Reasoning",
+            "category": "valid_interchange_lines",
+            "question_text": "Which metro lines intersect and allow transfers at 'Lake Plaza'?",
+            "answer_type": "list",
+            "ground_truth": [
+                "Green Line",
+                "Red Line"
+            ],
+            "supporting_evidence": {
+                "station_id": "S005",
+                "station_name": "Lake Plaza",
+                "routes": [
+                    "Green Line",
+                    "Red Line"
+                ]
+            }
+        },
+        {
+            "question_id": "NET_1613710342_Q02",
+            "dimension": "Dimension 8 - Route Existence Detection",
+            "category": "route_existence_pair",
+            "question_text": "Does a valid connected path exist between 'Golden Bridge' and 'Crystal Nagar' on the metro network?",
+            "answer_type": "boolean",
+            "ground_truth": true,
+            "supporting_evidence": {
+                "origin": "Golden Bridge",
+                "destination": "Crystal Nagar",
+                "reachable": true
+            }
+        },
+        {
+            "question_id": "NET_1613710342_Q03",
+            "dimension": "Dimension 5 - Connectivity Understanding",
+            "category": "visual_crossing_trap",
+            "question_text": "At the point on the map where the Yellow Line and the Purple Line visually cross each other, is there an interchange station connecting these two lines where a passenger can transfer?",
+            "answer_type": "boolean",
+            "ground_truth": false,
+            "supporting_evidence": {
+                "route_a": "Yellow Line",
+                "route_b": "Purple Line",
+                "crossing_coordinates": [
+                    797.84,
+                    489.62
+                ],
+                "shared_stations": []
+            }
+        },
+        {
+            "question_id": "NET_1613710342_Q04",
+            "dimension": "Dimension 6 - Junction Recognition",
+            "category": "junction_lines_at_station",
+            "question_text": "Which metro lines meet at the junction station 'Golden Square'?",
+            "answer_type": "list",
+            "ground_truth": [
+                "Green Line",
+                "Yellow Line"
+            ],
+            "supporting_evidence": {
+                "station_id": "S001",
+                "station_name": "Golden Square",
+                "routes": [
+                    "Green Line",
+                    "Yellow Line"
+                ]
+            }
+        },
+        {
+            "question_id": "NET_1613710342_Q05",
+            "dimension": "Dimension 14 - Restricted-route Reasoning",
+            "category": "station_closure_reachability",
+            "question_text": "Suppose 'North Square' station is temporarily closed and trains cannot pass through it. Can a passenger still travel between 'Hill Park' and 'Garden Center' using an alternative path?",
+            "answer_type": "boolean",
+            "ground_truth": false,
+            "supporting_evidence": {
+                "closed_station": "North Square",
+                "origin": "Hill Park",
+                "destination": "Garden Center",
+                "is_graph_articulation_point": true,
+                "still_reachable": false
+            }
+        },
+        {
+            "question_id": "NET_1613710342_Q06",
+            "dimension": "Dimension 4 - Neighbour Identification",
+            "category": "neighbour_identification_list",
+            "question_text": "Which stations are immediate neighbouring stations directly connected to 'Hill Park'?",
+            "answer_type": "list",
+            "ground_truth": [
+                "Golden Square",
+                "North Square"
+            ],
+            "supporting_evidence": {
+                "station_id": "S049",
+                "station_name": "Hill Park",
+                "neighbours": [
+                    "Golden Square",
+                    "North Square"
+                ]
+            }
+        }
+    ]
+}

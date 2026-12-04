@@ -1,0 +1,135 @@
+{
+    "network_id": "NET_3806597328",
+    "seed": 3806597328,
+    "complexity_band": "hard",
+    "image_path": "data\\generated_images\\NET_3806597328.png",
+    "verified_answer_count": 6,
+    "answers": [
+        {
+            "question_id": "NET_3806597328_Q01",
+            "dimension": "Dimension 5 - Connectivity Understanding",
+            "category": "visual_crossing_trap",
+            "answer_type": "boolean",
+            "ground_truth": false,
+            "supporting_evidence": {
+                "route_a": "Red Line",
+                "route_b": "Orange Line",
+                "crossing_coordinates": [
+                    638.18,
+                    379.31
+                ],
+                "shared_stations": []
+            },
+            "verified": true
+        },
+        {
+            "question_id": "NET_3806597328_Q02",
+            "dimension": "Dimension 6 - Junction Recognition",
+            "category": "junction_lines_at_station",
+            "answer_type": "list",
+            "ground_truth": [
+                "Orange Line",
+                "Pink Line"
+            ],
+            "supporting_evidence": {
+                "station_id": "S011",
+                "station_name": "Central Nagar",
+                "routes": [
+                    "Orange Line",
+                    "Pink Line"
+                ]
+            },
+            "verified": true
+        },
+        {
+            "question_id": "NET_3806597328_Q03",
+            "dimension": "Dimension 8 - Route Existence Detection",
+            "category": "route_existence_pair",
+            "answer_type": "boolean",
+            "ground_truth": true,
+            "supporting_evidence": {
+                "origin": "Park Gardens",
+                "destination": "Park Colony",
+                "reachable": true
+            },
+            "verified": true
+        },
+        {
+            "question_id": "NET_3806597328_Q04",
+            "dimension": "Dimension 7 - Interchange Reasoning",
+            "category": "valid_interchange_lines",
+            "answer_type": "list",
+            "ground_truth": [
+                "Pink Line",
+                "Yellow Line"
+            ],
+            "supporting_evidence": {
+                "station_id": "S007",
+                "station_name": "East Valley",
+                "routes": [
+                    "Pink Line",
+                    "Yellow Line"
+                ]
+            },
+            "verified": true
+        },
+        {
+            "question_id": "NET_3806597328_Q05",
+            "dimension": "Dimension 12 - Minimum Interchange Reasoning",
+            "category": "alternative_routes_and_transfers",
+            "answer_type": "integer",
+            "ground_truth": 1,
+            "supporting_evidence": {
+                "origin": "Garden Plaza",
+                "destination": "East Market",
+                "optimal_station_path": [
+                    "Garden Plaza",
+                    "Silver Square",
+                    "Royal Gardens",
+                    "Cedar Square",
+                    "Central Nagar",
+                    "Central Center",
+                    "Central Square",
+                    "East Market"
+                ],
+                "routes_used": [
+                    "Purple Line",
+                    "Orange Line"
+                ],
+                "total_stops": 7
+            },
+            "verified": true
+        },
+        {
+            "question_id": "NET_3806597328_Q06",
+            "dimension": "Dimension 3 - Station Counting",
+            "category": "visual_recognition_station_count",
+            "answer_type": "integer",
+            "ground_truth": 16,
+            "supporting_evidence": {
+                "route_id": "R02",
+                "route_name": "Blue Line",
+                "is_loop": true,
+                "ordered_stations": [
+                    "Grand Gardens",
+                    "Royal Harbor",
+                    "Green Street",
+                    "South Nagar",
+                    "Golden Gardens",
+                    "Garden Point",
+                    "Grand Center",
+                    "North Valley",
+                    "Hill Estate",
+                    "Royal Town",
+                    "Garden Bridge",
+                    "South Cross",
+                    "Garden Street",
+                    "Green Road",
+                    "North Harbor",
+                    "Grand Circle"
+                ]
+            },
+            "verified": true
+        }
+    ]
+}

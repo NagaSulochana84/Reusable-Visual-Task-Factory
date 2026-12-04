@@ -1,0 +1,121 @@
+{
+    "network_id": "NET_1839909642",
+    "network_seed": 1839909642,
+    "qa_seed": 453379411,
+    "complexity_band": "easy",
+    "image_filename": "NET_1839909642.png",
+    "question_count": 6,
+    "questions": [
+        {
+            "question_id": "NET_1839909642_Q01",
+            "dimension": "Dimension 7 - Interchange Reasoning",
+            "category": "invalid_transfer_trap",
+            "question_text": "Can a passenger transfer between the Blue Line and the Green Line at 'Cedar Cross'?",
+            "answer_type": "boolean",
+            "ground_truth": false,
+            "supporting_evidence": {
+                "station_name": "Cedar Cross",
+                "station_type": "regular",
+                "actual_routes": [
+                    "Blue Line"
+                ],
+                "queried_other_route": "Green Line"
+            }
+        },
+        {
+            "question_id": "NET_1839909642_Q02",
+            "dimension": "Dimension 8 - Route Existence Detection",
+            "category": "route_existence_pair",
+            "question_text": "Does a valid connected path exist between 'River Cross' and 'East Square' on the metro network?",
+            "answer_type": "boolean",
+            "ground_truth": true,
+            "supporting_evidence": {
+                "origin": "River Cross",
+                "destination": "East Square",
+                "reachable": true
+            }
+        },
+        {
+            "question_id": "NET_1839909642_Q03",
+            "dimension": "Dimension 6 - Junction Recognition",
+            "category": "junction_lines_at_station",
+            "question_text": "Which metro lines meet at the junction station 'Maple Colony'?",
+            "answer_type": "list",
+            "ground_truth": [
+                "Blue Line",
+                "Green Line"
+            ],
+            "supporting_evidence": {
+                "station_id": "S001",
+                "station_name": "Maple Colony",
+                "routes": [
+                    "Blue Line",
+                    "Green Line"
+                ]
+            }
+        },
+        {
+            "question_id": "NET_1839909642_Q04",
+            "dimension": "Dimension 5 - Connectivity Understanding",
+            "category": "true_interchange_connection",
+            "question_text": "Do the Green Line and the Blue Line connect at a shared interchange station?",
+            "answer_type": "boolean",
+            "ground_truth": true,
+            "supporting_evidence": {
+                "route_a": "Green Line",
+                "route_b": "Blue Line",
+                "interchange_station": "Maple Colony"
+            }
+        },
+        {
+            "question_id": "NET_1839909642_Q05",
+            "dimension": "Dimension 15 - Combined Multi-condition Reasoning",
+            "category": "combined_transfer_and_stop_count",
+            "question_text": "A passenger starts at 'North Center' on the Green Line, transfers at 'Maple Colony' onto the Blue Line, and travels to 'Cedar Cross' taking the shortest segment along each line. How many total train stops (segments) does this journey take?",
+            "answer_type": "integer",
+            "ground_truth": 9,
+            "supporting_evidence": {
+                "origin": "North Center",
+                "transfer_station": "Maple Colony",
+                "destination": "Cedar Cross",
+                "start_line": "Green Line",
+                "end_line": "Blue Line",
+                "station_sequence": [
+                    "North Center",
+                    "Crystal Colony",
+                    "Cedar Street",
+                    "West Heights",
+                    "Garden Gardens",
+                    "South Valley",
+                    "Green Valley",
+                    "Maple Colony",
+                    "West Road",
+                    "Cedar Cross"
+                ],
+                "total_segments": 9
+            }
+        },
+        {
+            "question_id": "NET_1839909642_Q06",
+            "dimension": "Dimension 3 - Station Counting",
+            "category": "visual_recognition_station_count",
+            "question_text": "How many distinct stations are located along the Blue Line?",
+            "answer_type": "integer",
+            "ground_truth": 7,
+            "supporting_evidence": {
+                "route_id": "R02",
+                "route_name": "Blue Line",
+                "is_loop": false,
+                "ordered_stations": [
+                    "Golden Estate",
+                    "Green Junction",
+                    "West Park",
+                    "Maple Colony",
+                    "West Road",
+                    "Cedar Cross",
+                    "Hill Point"
+                ]
+            }
+        }
+    ]
+}

@@ -1,0 +1,105 @@
+{
+    "network_id": "NET_2878071136",
+    "seed": 2878071136,
+    "complexity_band": "easy",
+    "image_path": "data\\generated_images\\NET_2878071136.png",
+    "verified_answer_count": 6,
+    "answers": [
+        {
+            "question_id": "NET_2878071136_Q01",
+            "dimension": "Dimension 6 - Junction Recognition",
+            "category": "junction_lines_at_station",
+            "answer_type": "list",
+            "ground_truth": [
+                "Blue Line",
+                "Red Line"
+            ],
+            "supporting_evidence": {
+                "station_id": "S002",
+                "station_name": "Golden Heights",
+                "routes": [
+                    "Blue Line",
+                    "Red Line"
+                ]
+            },
+            "verified": true
+        },
+        {
+            "question_id": "NET_2878071136_Q02",
+            "dimension": "Dimension 7 - Interchange Reasoning",
+            "category": "invalid_transfer_trap",
+            "answer_type": "boolean",
+            "ground_truth": false,
+            "supporting_evidence": {
+                "station_name": "Silver Valley",
+                "station_type": "regular",
+                "actual_routes": [
+                    "Blue Line"
+                ],
+                "queried_other_route": "Red Line"
+            },
+            "verified": true
+        },
+        {
+            "question_id": "NET_2878071136_Q03",
+            "dimension": "Dimension 5 - Connectivity Understanding",
+            "category": "true_interchange_connection",
+            "answer_type": "boolean",
+            "ground_truth": true,
+            "supporting_evidence": {
+                "route_a": "Green Line",
+                "route_b": "Yellow Line",
+                "interchange_station": "East Point"
+            },
+            "verified": true
+        },
+        {
+            "question_id": "NET_2878071136_Q04",
+            "dimension": "Dimension 8 - Route Existence Detection",
+            "category": "route_existence_pair",
+            "answer_type": "boolean",
+            "ground_truth": true,
+            "supporting_evidence": {
+                "origin": "Green Town",
+                "destination": "River Bridge",
+                "reachable": true
+            },
+            "verified": true
+        },
+        {
+            "question_id": "NET_2878071136_Q05",
+            "dimension": "Dimension 15 - Combined Multi-condition Reasoning",
+            "category": "combined_transfer_and_stop_count",
+            "answer_type": "integer",
+            "ground_truth": 3,
+            "supporting_evidence": {
+                "origin": "Royal Junction",
+                "transfer_station": "East Point",
+                "destination": "Green Harbor",
+                "start_line": "Yellow Line",
+                "end_line": "Green Line",
+                "station_sequence": [
+                    "Royal Junction",
+                    "East Point",
+                    "Maple Junction",
+                    "Green Harbor"
+                ],
+                "total_segments": 3
+            },
+            "verified": true
+        },
+        {
+            "question_id": "NET_2878071136_Q06",
+            "dimension": "Dimension 2 - Line Identification",
+            "category": "line_identification_station_membership",
+            "answer_type": "boolean",
+            "ground_truth": true,
+            "supporting_evidence": {
+                "route_id": "R02",
+                "route_name": "Blue Line",
+                "station_name": "Golden Heights"
+            },
+            "verified": true
+        }
+    ]
+}

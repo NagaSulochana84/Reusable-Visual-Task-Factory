@@ -1,0 +1,44 @@
+{
+    "network_id": "NET_3198570745",
+    "complexity_band": "medium",
+    "image_path": "data\\generated_images\\NET_3198570745.png",
+    "question_count": 6,
+    "questions": [
+        {
+            "question_id": "NET_3198570745_Q01",
+            "dimension": "Dimension 7 - Interchange Reasoning",
+            "question_text": "Can a passenger transfer between the Yellow Line and the Pink Line at 'River Valley'?",
+            "expected_answer_type": "boolean"
+        },
+        {
+            "question_id": "NET_3198570745_Q02",
+            "dimension": "Dimension 8 - Route Existence Detection",
+            "question_text": "Does a valid connected path exist between 'South Heights' and 'Garden Heights' on the metro network?",
+            "expected_answer_type": "boolean"
+        },
+        {
+            "question_id": "NET_3198570745_Q03",
+            "dimension": "Dimension 5 - Connectivity Understanding",
+            "question_text": "Do the Red Line and the Orange Line connect at a shared interchange station?",
+            "expected_answer_type": "boolean"
+        },
+        {
+            "question_id": "NET_3198570745_Q04",
+            "dimension": "Dimension 6 - Junction Recognition",
+            "question_text": "Which metro lines meet at the junction station 'Central Junction'?",
+            "expected_answer_type": "list"
+        },
+        {
+            "question_id": "NET_3198570745_Q05",
+            "dimension": "Dimension 13 - Distance Calculation",
+            "question_text": "Using the rendered map coordinates, what is the total straight-line segment distance (in pixels, rounded to 1 decimal place) along the shortest station path from 'River Point' to 'Golden Circle'?",
+            "expected_answer_type": "float"
+        },
+        {
+            "question_id": "NET_3198570745_Q06",
+            "dimension": "Dimension 9 - Multi-hop Tracing",
+            "question_text": "Following the Yellow Line directly from 'Green Road' to 'East Center' along the shortest segment, how many intermediate stations lie strictly between them?",
+            "expected_answer_type": "integer"
+        }
+    ]
+}

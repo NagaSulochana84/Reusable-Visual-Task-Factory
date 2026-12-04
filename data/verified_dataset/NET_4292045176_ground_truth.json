@@ -1,0 +1,114 @@
+{
+    "network_id": "NET_4292045176",
+    "seed": 4292045176,
+    "complexity_band": "hard",
+    "image_path": "data\\generated_images\\NET_4292045176.png",
+    "verified_answer_count": 6,
+    "answers": [
+        {
+            "question_id": "NET_4292045176_Q01",
+            "dimension": "Dimension 6 - Junction Recognition",
+            "category": "junction_lines_at_station",
+            "answer_type": "list",
+            "ground_truth": [
+                "Magenta Line",
+                "Yellow Line"
+            ],
+            "supporting_evidence": {
+                "station_id": "S012",
+                "station_name": "West Town",
+                "routes": [
+                    "Magenta Line",
+                    "Yellow Line"
+                ]
+            },
+            "verified": true
+        },
+        {
+            "question_id": "NET_4292045176_Q02",
+            "dimension": "Dimension 8 - Route Existence Detection",
+            "category": "unreachable_isolated_station",
+            "answer_type": "boolean",
+            "ground_truth": false,
+            "supporting_evidence": {
+                "origin": "Park Plaza",
+                "destination": "Lake Park",
+                "reason": "Destination is an isolated station with no track connections."
+            },
+            "verified": true
+        },
+        {
+            "question_id": "NET_4292045176_Q03",
+            "dimension": "Dimension 5 - Connectivity Understanding",
+            "category": "true_interchange_connection",
+            "answer_type": "boolean",
+            "ground_truth": true,
+            "supporting_evidence": {
+                "route_a": "Red Line",
+                "route_b": "Brown Line",
+                "interchange_station": "Golden Harbor"
+            },
+            "verified": true
+        },
+        {
+            "question_id": "NET_4292045176_Q04",
+            "dimension": "Dimension 7 - Interchange Reasoning",
+            "category": "valid_interchange_lines",
+            "answer_type": "list",
+            "ground_truth": [
+                "Green Line",
+                "Purple Line"
+            ],
+            "supporting_evidence": {
+                "station_id": "S013",
+                "station_name": "Silver Cross",
+                "routes": [
+                    "Green Line",
+                    "Purple Line"
+                ]
+            },
+            "verified": true
+        },
+        {
+            "question_id": "NET_4292045176_Q05",
+            "dimension": "Dimension 11 - Alternative Route Reasoning",
+            "category": "alternative_route_exists",
+            "answer_type": "boolean",
+            "ground_truth": true,
+            "supporting_evidence": {
+                "origin": "Grand Junction",
+                "destination": "Garden Estate",
+                "sample_paths_found": 2,
+                "has_alternative": true
+            },
+            "verified": true
+        },
+        {
+            "question_id": "NET_4292045176_Q06",
+            "dimension": "Dimension 3 - Station Counting",
+            "category": "visual_recognition_station_count",
+            "answer_type": "integer",
+            "ground_truth": 12,
+            "supporting_evidence": {
+                "route_id": "R07",
+                "route_name": "Pink Line",
+                "is_loop": false,
+                "ordered_stations": [
+                    "Silver Colony",
+                    "River Park",
+                    "Maple Harbor",
+                    "West Harbor",
+                    "Oak Junction",
+                    "North Plaza",
+                    "Park Estate",
+                    "Garden Market",
+                    "Cedar Point",
+                    "Royal Square",
+                    "Park Gardens",
+                    "Green Junction"
+                ]
+            },
+            "verified": true
+        }
+    ]
+}

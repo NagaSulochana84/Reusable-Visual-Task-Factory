@@ -1,0 +1,119 @@
+{
+    "network_id": "NET_4006192512",
+    "network_seed": 4006192512,
+    "qa_seed": 516825107,
+    "complexity_band": "medium",
+    "image_filename": "NET_4006192512.png",
+    "question_count": 6,
+    "questions": [
+        {
+            "question_id": "NET_4006192512_Q01",
+            "dimension": "Dimension 8 - Route Existence Detection",
+            "category": "route_existence_pair",
+            "question_text": "Does a valid connected path exist between 'Silver Center' and 'Garden Junction' on the metro network?",
+            "answer_type": "boolean",
+            "ground_truth": true,
+            "supporting_evidence": {
+                "origin": "Silver Center",
+                "destination": "Garden Junction",
+                "reachable": true
+            }
+        },
+        {
+            "question_id": "NET_4006192512_Q02",
+            "dimension": "Dimension 6 - Junction Recognition",
+            "category": "junction_lines_at_station",
+            "question_text": "Which metro lines meet at the junction station 'North Circle'?",
+            "answer_type": "list",
+            "ground_truth": [
+                "Blue Line",
+                "Green Line"
+            ],
+            "supporting_evidence": {
+                "station_id": "S002",
+                "station_name": "North Circle",
+                "routes": [
+                    "Blue Line",
+                    "Green Line"
+                ]
+            }
+        },
+        {
+            "question_id": "NET_4006192512_Q03",
+            "dimension": "Dimension 7 - Interchange Reasoning",
+            "category": "invalid_transfer_trap",
+            "question_text": "Can a passenger transfer between the Yellow Line and the Pink Line at 'Green Park'?",
+            "answer_type": "boolean",
+            "ground_truth": false,
+            "supporting_evidence": {
+                "station_name": "Green Park",
+                "station_type": "regular",
+                "actual_routes": [
+                    "Yellow Line"
+                ],
+                "queried_other_route": "Pink Line"
+            }
+        },
+        {
+            "question_id": "NET_4006192512_Q04",
+            "dimension": "Dimension 5 - Connectivity Understanding",
+            "category": "true_interchange_connection",
+            "question_text": "Do the Purple Line and the Yellow Line connect at a shared interchange station?",
+            "answer_type": "boolean",
+            "ground_truth": true,
+            "supporting_evidence": {
+                "route_a": "Purple Line",
+                "route_b": "Yellow Line",
+                "interchange_station": "South Road"
+            }
+        },
+        {
+            "question_id": "NET_4006192512_Q05",
+            "dimension": "Dimension 12 - Minimum Interchange Reasoning",
+            "category": "alternative_routes_and_transfers",
+            "question_text": "Assuming all stations and lines are operating normally, what is the minimum number of line transfers required to travel from 'South Street' to 'Park Nagar'?",
+            "answer_type": "integer",
+            "ground_truth": 1,
+            "supporting_evidence": {
+                "origin": "South Street",
+                "destination": "Park Nagar",
+                "optimal_station_path": [
+                    "South Street",
+                    "Garden Junction",
+                    "Metro Heights",
+                    "River Point",
+                    "Park Nagar"
+                ],
+                "routes_used": [
+                    "Orange Line",
+                    "Pink Line"
+                ],
+                "total_stops": 4
+            }
+        },
+        {
+            "question_id": "NET_4006192512_Q06",
+            "dimension": "Dimension 3 - Station Counting",
+            "category": "visual_recognition_station_count",
+            "question_text": "How many distinct stations are located along the Green Line?",
+            "answer_type": "integer",
+            "ground_truth": 9,
+            "supporting_evidence": {
+                "route_id": "R03",
+                "route_name": "Green Line",
+                "is_loop": false,
+                "ordered_stations": [
+                    "Metro Center",
+                    "Royal Colony",
+                    "Lake Plaza",
+                    "Metro Town",
+                    "North Circle",
+                    "Oak Cross",
+                    "Royal Center",
+                    "Garden Park",
+                    "River Estate"
+                ]
+            }
+        }
+    ]
+}

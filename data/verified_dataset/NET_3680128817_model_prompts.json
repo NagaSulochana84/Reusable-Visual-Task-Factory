@@ -1,0 +1,44 @@
+{
+    "network_id": "NET_3680128817",
+    "complexity_band": "easy",
+    "image_path": "data\\generated_images\\NET_3680128817.png",
+    "question_count": 6,
+    "questions": [
+        {
+            "question_id": "NET_3680128817_Q01",
+            "dimension": "Dimension 6 - Junction Recognition",
+            "question_text": "Which metro lines meet at the junction station 'Park Park'?",
+            "expected_answer_type": "list"
+        },
+        {
+            "question_id": "NET_3680128817_Q02",
+            "dimension": "Dimension 8 - Route Existence Detection",
+            "question_text": "Does a valid connected path exist between 'Park Plaza' and 'Royal Center' on the metro network?",
+            "expected_answer_type": "boolean"
+        },
+        {
+            "question_id": "NET_3680128817_Q03",
+            "dimension": "Dimension 5 - Connectivity Understanding",
+            "question_text": "Do the Blue Line and the Green Line connect at a shared interchange station?",
+            "expected_answer_type": "boolean"
+        },
+        {
+            "question_id": "NET_3680128817_Q04",
+            "dimension": "Dimension 7 - Interchange Reasoning",
+            "question_text": "Which metro lines intersect and allow transfers at 'Park Park'?",
+            "expected_answer_type": "list"
+        },
+        {
+            "question_id": "NET_3680128817_Q05",
+            "dimension": "Dimension 3 - Station Counting",
+            "question_text": "How many distinct stations are located along the Blue Line?",
+            "expected_answer_type": "integer"
+        },
+        {
+            "question_id": "NET_3680128817_Q06",
+            "dimension": "Dimension 15 - Combined Multi-condition Reasoning",
+            "question_text": "A passenger starts at 'Grand Junction' on the Blue Line, transfers at 'Park Park' onto the Red Line, and travels to 'Golden Park' taking the shortest segment along each line. How many total train stops (segments) does this journey take?",
+            "expected_answer_type": "integer"
+        }
+    ]
+}

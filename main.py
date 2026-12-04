@@ -5,9 +5,10 @@ Main Parallel Pipeline Entry Point (Modules 1 -> 2 -> 3 -> 4 -> 5)
 File: main.py
 
 Purpose:
-- Runs Modules 1 & 2 in parallel across CPU cores (default: 5 maps + Q&A sets at once)
+- Runs Modules 1 & 2 in parallel across CPU cores (default: 5 maps + 6 Q&A each)
 - Runs Module 3 sequentially in the main process to safely update benchmark_dataset.jsonl
-- Runs Modules 4 & 5 to test the AI model and generate evaluation & validation reports
+- Runs Module 4 per-map batched multimodal evaluation on the generated batch
+- Runs Module 5 scoring, cognitive-dimension breakdown, error taxonomy, and comparative reporting
 """
 
 import os
@@ -27,16 +28,49 @@ from src.validation.image_validator import validate_rendered_image, VERIFIED_DIR
 from src.question_generator.qa_generator import generate_qa_for_network, save_qa_bundle
 from src.validation.qa_validator import validate_and_split_dataset, update_master_benchmark_jsonl
 
-try:
-    from src.evaluation.model_evaluator import run_model_evaluation, RESULTS_DIR
-    from src.evaluation.scorer import (
-        load_ground_truth_index,
-        score_prediction_file,
-        generate_comparative_reports,
-    )
-    HAS_EVAL_MODULES = True
-except ImportError:
-    HAS_EVAL_MODULES = False
+# Direct imports so any missing dependency or file raises an explicit error immediately
+from src.evaluation.model_evaluator import run_model_evaluation, RESULTS_DIR
+from src.evaluation.scorer import (
+    load_ground_truth_index,
+    score_prediction_file,
+    generate_comparative_reports,
+)
+
+
+def _load_dotenv_if_present():
+    """Load key=value pairs from .env (handling Windows UTF-8 BOM and GOOGLE_API_KEY alias)."""
+    root_dir = Path(__file__).resolve().parent
+    candidates = [
+        root_dir / ".env",
+        root_dir / ".env.txt",
+        Path.cwd() / ".env",
+    ]
+    loaded_from = None
+    for env_path in candidates:
+        if env_path.is_file():
+            for raw_line in env_path.read_text(encoding="utf-8-sig").splitlines():
+                line = raw_line.strip()
+                if not line or line.startswith("#") or "=" not in line:
+                    continue
+                if line.startswith("export "):
+                    line = line[len("export "):].strip()
+                key, val = line.split("=", 1)
+                key = key.strip()
+                val = val.strip().strip('"').strip("'")
+                if key and val and key not in os.environ:
+                    os.environ[key] = val
+            loaded_from = env_path
+            break
+
+    # Support GOOGLE_API_KEY as an automatic fallback alias for GEMINI_API_KEY
+    if not os.environ.get("GEMINI_API_KEY") and os.environ.get("GOOGLE_API_KEY"):
+        os.environ["GEMINI_API_KEY"] = os.environ["GOOGLE_API_KEY"]
+
+    if os.environ.get("GEMINI_API_KEY"):
+        src_msg = f"from {loaded_from.name}" if loaded_from else "from system environment"
+        print(f"  [Auth] GEMINI_API_KEY detected ({src_msg}).")
+    else:
+        print(f"  [Auth Warning] GEMINI_API_KEY not found in {[str(p) for p in candidates]}.")
 
 
 def _cleanup_failed_artifacts(net_id):
@@ -98,16 +132,65 @@ def _worker_generate_map_and_qa(seed=None, target_questions=6, max_retries=5):
 
     raise RuntimeError(f"Worker failed to generate a valid network after {attempts} attempt(s): {last_error}")
 
+def _resolve_evaluation_targets(args):
+    """
+    Determine all (provider, model_name, fallback_model) runs Module 4 should execute.
+    Always includes blind-text-only baseline in auto mode so visual grounding delta is measured.
+    """
+    if args.provider == "blind_baseline":
+        return [("blind_baseline", "blind-text-only", None)]
+
+    default_gemini_models = (
+        "gemini-4-hydrogen,gemini-3.8-flash,gemini-3.6-flash,gemini-3.5-flash-lite,gemini-3.1-flash-lite"
+    )
+
+    if args.provider == "gemini":
+        raw = args.models or os.environ.get("GEMINI_MODELS", default_gemini_models)
+        models = [m.strip() for m in raw.split(",") if m.strip()]
+        return [("gemini", m, "gemini-3.1-flash-lite") for m in models]
+
+    if args.provider == "openai":
+        raw = args.models or os.environ.get("OPENAI_MODELS", "gpt-4o")
+        models = [m.strip() for m in raw.split(",") if m.strip()]
+        return [("openai", m, None) for m in models]
+
+    # args.provider == "auto" -> evaluate configured VLMs + blind baseline
+    targets = []
+    if os.environ.get("GEMINI_API_KEY"):
+        raw_gemini = args.models or os.environ.get("GEMINI_MODELS", default_gemini_models)
+        for m in [x.strip() for x in raw_gemini.split(",") if x.strip()]:
+            targets.append(("gemini", m, "gemini-3.1-flash-lite"))
+
+    if os.environ.get("OPENAI_API_KEY"):
+        raw_openai = os.environ.get("OPENAI_MODELS", "gpt-4o")
+        for m in [x.strip() for x in raw_openai.split(",") if x.strip()]:
+            targets.append(("openai", m, None))
+
+    if not targets:
+        print("  [Note] No GEMINI_API_KEY or OPENAI_API_KEY detected; running blind_baseline only.")
+
+    targets.append(("blind_baseline", "blind-text-only", None))
+    return targets
+
 
 def main():
+    _load_dotenv_if_present()
+
     parser = argparse.ArgumentParser(
-        description="Run the INNODATA Track 2 Visual Task Factory in parallel."
+        description="Run the complete INNODATA Track 2 Visual Task Factory end-to-end (Modules 1 -> 5)."
     )
     parser.add_argument(
-        "--count",
-        type=int,
-        default=5,
-        help="Number of complete verified networks + Q&A sets to generate in parallel (default: 5)."
+    "--count", "-n",
+    type=int,
+    default=5,
+    help="Number of metro maps to generate and evaluate (default: 5)",
+    )
+
+    parser.add_argument(
+    "--models",
+    type=str,
+    default=None,
+    help="Comma-separated Gemini models to run (overrides GEMINI_MODELS in .env)",
     )
     parser.add_argument(
         "--workers",
@@ -125,12 +208,12 @@ def main():
         "--provider",
         choices=["auto", "gemini", "openai", "blind_baseline"],
         default="auto",
-        help="Evaluation provider for Module 4 (default: auto-detect API key or use blind_baseline)."
+        help="Evaluation provider for Module 4 (default: auto-detect configured API keys + blind baseline)."
     )
     parser.add_argument(
-        "--model",
-        default=None,
-        help="Optional model name (e.g., gemini-2.5-flash or gpt-4o)."
+        "--eval-all-existing",
+        action="store_true",
+        help="Evaluate all existing maps in verified_dataset/ instead of only the newly generated batch."
     )
     args = parser.parse_args()
 
@@ -143,7 +226,7 @@ def main():
     print(f"\nRUNNING PARALLEL PIPELINE FOR {args.count} NETWORK(S) ({max_workers} WORKERS)")
     print("=" * 68)
 
-    # --- STEP 1 (PARALLEL): Generate & Validate 5 Maps + Q&A Sets Simultaneously ---
+    # --- STEP 1 (PARALLEL): Generate & Validate Maps + Q&A Sets Simultaneously ---
     worker_outputs = []
     with ProcessPoolExecutor(max_workers=max_workers) as executor:
         futures = [executor.submit(_worker_generate_map_and_qa, seed=s) for s in seeds]
@@ -180,31 +263,23 @@ def main():
 
     print(f"  -> Master Dataset Updated: {jsonl_path}")
 
-    # --- STEP 3 (MODULES 4 & 5): Model Testing, Evaluation & Validation Report ---
-    if not HAS_EVAL_MODULES:
-        print("\nModules 1-3 completed! (Copy src/evaluation/ into this folder to also auto-run Modules 4 & 5.)")
-        return
-    if args.provider == "auto":
-        if os.environ.get("GEMINI_API_KEY"):
-            provider, model_name = "gemini", args.model or "gemini-3.5-flash-lite"
-        elif os.environ.get("OPENAI_API_KEY"):
-            provider, model_name = "openai", args.model or "gpt-4o"
-        else:
-            provider, model_name = "blind_baseline", "blind-text-only"
-    elif args.provider == "blind_baseline":
-        provider, model_name = "blind_baseline", "blind-text-only"
-    else:
-        provider = args.provider
-        model_name = args.model or ("gemini-3.5-flash-lite" if provider == "gemini" else "gpt-4o")
+    # --- STEP 3 (MODULES 4 & 5): Per-Map Model Testing & Comparative Report ---
+    target_network_ids = None if args.eval_all_existing else [item["network"]["network_id"] for item in worker_outputs]
+    eval_targets = _resolve_evaluation_targets(args)
 
-    eval_scope_net_id = worker_outputs[0]["network"]["network_id"] if args.count == 1 else None
-    generated_ids = [item["network"]["network_id"] for item in worker_outputs]
-    run_model_evaluation(
-        provider=provider,
-        model_name=model_name,
-        network_ids=generated_ids,
-        fallback_model="gemini-3.1-flash-lite" if provider == "gemini" else None,
-    )
+    # Clear stale prediction files from earlier runs so the report reflects the current active split cleanly
+    RESULTS_DIR.mkdir(parents=True, exist_ok=True)
+    for stale_pred in RESULTS_DIR.glob("*__predictions.json"):
+        stale_pred.unlink(missing_ok=True)
+
+    for provider, model_name, fallback_model in eval_targets:
+        run_model_evaluation(
+            provider=provider,
+            model_name=model_name,
+            network_ids=target_network_ids,
+            fallback_model=fallback_model,
+            overwrite=True,
+        )
 
     gt_index = load_ground_truth_index()
     pred_files = sorted(RESULTS_DIR.glob("*__predictions.json"))

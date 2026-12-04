@@ -1,0 +1,114 @@
+{
+    "network_id": "NET_1122261940",
+    "network_seed": 1122261940,
+    "qa_seed": 249095262,
+    "complexity_band": "hard",
+    "image_filename": "NET_1122261940.png",
+    "question_count": 6,
+    "questions": [
+        {
+            "question_id": "NET_1122261940_Q01",
+            "dimension": "Dimension 8 - Route Existence Detection",
+            "category": "route_existence_pair",
+            "question_text": "Does a valid connected path exist between 'Garden Junction' and 'Royal Plaza' on the metro network?",
+            "answer_type": "boolean",
+            "ground_truth": true,
+            "supporting_evidence": {
+                "origin": "Garden Junction",
+                "destination": "Royal Plaza",
+                "reachable": true
+            }
+        },
+        {
+            "question_id": "NET_1122261940_Q02",
+            "dimension": "Dimension 6 - Junction Recognition",
+            "category": "junction_lines_at_station",
+            "question_text": "Which metro lines meet at the junction station 'Royal Street'?",
+            "answer_type": "list",
+            "ground_truth": [
+                "Green Line",
+                "Red Line"
+            ],
+            "supporting_evidence": {
+                "station_id": "S005",
+                "station_name": "Royal Street",
+                "routes": [
+                    "Green Line",
+                    "Red Line"
+                ]
+            }
+        },
+        {
+            "question_id": "NET_1122261940_Q03",
+            "dimension": "Dimension 7 - Interchange Reasoning",
+            "category": "invalid_transfer_trap",
+            "question_text": "Can a passenger transfer between the Green Line and the Pink Line at 'Metro Junction'?",
+            "answer_type": "boolean",
+            "ground_truth": false,
+            "supporting_evidence": {
+                "station_name": "Metro Junction",
+                "station_type": "regular",
+                "actual_routes": [
+                    "Green Line"
+                ],
+                "queried_other_route": "Pink Line"
+            }
+        },
+        {
+            "question_id": "NET_1122261940_Q04",
+            "dimension": "Dimension 5 - Connectivity Understanding",
+            "category": "visual_crossing_trap",
+            "question_text": "At the point on the map where the Red Line and the Orange Line visually cross each other, is there an interchange station connecting these two lines where a passenger can transfer?",
+            "answer_type": "boolean",
+            "ground_truth": false,
+            "supporting_evidence": {
+                "route_a": "Red Line",
+                "route_b": "Orange Line",
+                "crossing_coordinates": [
+                    550.6,
+                    160.26
+                ],
+                "shared_stations": []
+            }
+        },
+        {
+            "question_id": "NET_1122261940_Q05",
+            "dimension": "Dimension 9 - Multi-hop Tracing",
+            "category": "multihop_intermediate_stop_count",
+            "question_text": "Following the Brown Line directly from 'Hill Nagar' to 'North Junction' along the shortest segment, how many intermediate stations lie strictly between them?",
+            "answer_type": "integer",
+            "ground_truth": 5,
+            "supporting_evidence": {
+                "route_name": "Brown Line",
+                "start_station": "Hill Nagar",
+                "end_station": "North Junction",
+                "intermediate_stations": [
+                    "Maple Junction",
+                    "Crystal Bridge",
+                    "Maple Harbor",
+                    "Metro Gardens",
+                    "South Cross"
+                ]
+            }
+        },
+        {
+            "question_id": "NET_1122261940_Q06",
+            "dimension": "Dimension 4 - Neighbour Identification",
+            "category": "neighbour_identification_list",
+            "question_text": "Which stations are immediate neighbouring stations directly connected to 'Royal Circle'?",
+            "answer_type": "list",
+            "ground_truth": [
+                "Cedar Harbor",
+                "Green Bridge"
+            ],
+            "supporting_evidence": {
+                "station_id": "S026",
+                "station_name": "Royal Circle",
+                "neighbours": [
+                    "Cedar Harbor",
+                    "Green Bridge"
+                ]
+            }
+        }
+    ]
+}

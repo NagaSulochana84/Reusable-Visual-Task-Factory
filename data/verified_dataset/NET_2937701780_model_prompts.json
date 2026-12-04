@@ -1,0 +1,44 @@
+{
+    "network_id": "NET_2937701780",
+    "complexity_band": "medium",
+    "image_path": "data\\generated_images\\NET_2937701780.png",
+    "question_count": 6,
+    "questions": [
+        {
+            "question_id": "NET_2937701780_Q01",
+            "dimension": "Dimension 8 - Route Existence Detection",
+            "question_text": "Does a valid connected path exist between 'South Point' and 'Green Market' on the metro network?",
+            "expected_answer_type": "boolean"
+        },
+        {
+            "question_id": "NET_2937701780_Q02",
+            "dimension": "Dimension 6 - Junction Recognition",
+            "question_text": "Which metro lines meet at the junction station 'Silver Town'?",
+            "expected_answer_type": "list"
+        },
+        {
+            "question_id": "NET_2937701780_Q03",
+            "dimension": "Dimension 7 - Interchange Reasoning",
+            "question_text": "Which metro lines intersect and allow transfers at 'Maple Park'?",
+            "expected_answer_type": "list"
+        },
+        {
+            "question_id": "NET_2937701780_Q04",
+            "dimension": "Dimension 5 - Connectivity Understanding",
+            "question_text": "Do the Green Line and the Yellow Line connect at a shared interchange station?",
+            "expected_answer_type": "boolean"
+        },
+        {
+            "question_id": "NET_2937701780_Q05",
+            "dimension": "Dimension 11 - Alternative Route Reasoning",
+            "question_text": "Are there at least two distinct simple alternative routes without repeated stations between 'Park Heights' and 'Central Estate'?",
+            "expected_answer_type": "boolean"
+        },
+        {
+            "question_id": "NET_2937701780_Q06",
+            "dimension": "Dimension 14 - Restricted-route Reasoning",
+            "question_text": "Suppose 'Silver Town' station is temporarily closed and trains cannot pass through it. Can a passenger still travel between 'North Road' and 'North Square' using an alternative path?",
+            "expected_answer_type": "boolean"
+        }
+    ]
+}

@@ -1,0 +1,44 @@
+{
+    "network_id": "NET_4026163232",
+    "complexity_band": "medium",
+    "image_path": "data\\generated_images\\NET_4026163232.png",
+    "question_count": 6,
+    "questions": [
+        {
+            "question_id": "NET_4026163232_Q01",
+            "dimension": "Dimension 6 - Junction Recognition",
+            "question_text": "Which metro lines meet at the junction station 'Oak Estate'?",
+            "expected_answer_type": "list"
+        },
+        {
+            "question_id": "NET_4026163232_Q02",
+            "dimension": "Dimension 8 - Route Existence Detection",
+            "question_text": "Does a valid connected path exist between 'River Cross' and 'East Point' on the metro network?",
+            "expected_answer_type": "boolean"
+        },
+        {
+            "question_id": "NET_4026163232_Q03",
+            "dimension": "Dimension 5 - Connectivity Understanding",
+            "question_text": "At the point on the map where the Blue Line and the Orange Line visually cross each other, is there an interchange station connecting these two lines where a passenger can transfer?",
+            "expected_answer_type": "boolean"
+        },
+        {
+            "question_id": "NET_4026163232_Q04",
+            "dimension": "Dimension 7 - Interchange Reasoning",
+            "question_text": "Can a passenger transfer between the Red Line and the Orange Line at 'Silver Heights'?",
+            "expected_answer_type": "boolean"
+        },
+        {
+            "question_id": "NET_4026163232_Q05",
+            "dimension": "Dimension 2 - Line Identification",
+            "question_text": "Does 'East Cross' lie along the Blue Line?",
+            "expected_answer_type": "boolean"
+        },
+        {
+            "question_id": "NET_4026163232_Q06",
+            "dimension": "Dimension 15 - Combined Multi-condition Reasoning",
+            "question_text": "A passenger starts at 'Silver Road' on the Blue Line, transfers at 'Oak Estate' onto the Purple Line, and travels to 'Golden Gardens' taking the shortest segment along each line. How many total train stops (segments) does this journey take?",
+            "expected_answer_type": "integer"
+        }
+    ]
+}

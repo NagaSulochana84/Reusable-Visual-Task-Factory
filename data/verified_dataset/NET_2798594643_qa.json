@@ -1,0 +1,124 @@
+{
+    "network_id": "NET_2798594643",
+    "network_seed": 2798594643,
+    "qa_seed": 613860933,
+    "complexity_band": "hard",
+    "image_filename": "NET_2798594643.png",
+    "question_count": 6,
+    "questions": [
+        {
+            "question_id": "NET_2798594643_Q01",
+            "dimension": "Dimension 5 - Connectivity Understanding",
+            "category": "true_interchange_connection",
+            "question_text": "Do the Orange Line and the Purple Line connect at a shared interchange station?",
+            "answer_type": "boolean",
+            "ground_truth": true,
+            "supporting_evidence": {
+                "route_a": "Orange Line",
+                "route_b": "Purple Line",
+                "interchange_station": "Green Street"
+            }
+        },
+        {
+            "question_id": "NET_2798594643_Q02",
+            "dimension": "Dimension 7 - Interchange Reasoning",
+            "category": "invalid_transfer_trap",
+            "question_text": "Can a passenger transfer between the Pink Line and the Purple Line at 'West Town'?",
+            "answer_type": "boolean",
+            "ground_truth": false,
+            "supporting_evidence": {
+                "station_name": "West Town",
+                "station_type": "regular",
+                "actual_routes": [
+                    "Pink Line"
+                ],
+                "queried_other_route": "Purple Line"
+            }
+        },
+        {
+            "question_id": "NET_2798594643_Q03",
+            "dimension": "Dimension 8 - Route Existence Detection",
+            "category": "route_existence_pair",
+            "question_text": "Does a valid connected path exist between 'North Market' and 'Silver Colony' on the metro network?",
+            "answer_type": "boolean",
+            "ground_truth": true,
+            "supporting_evidence": {
+                "origin": "North Market",
+                "destination": "Silver Colony",
+                "reachable": true
+            }
+        },
+        {
+            "question_id": "NET_2798594643_Q04",
+            "dimension": "Dimension 6 - Junction Recognition",
+            "category": "junction_lines_at_station",
+            "question_text": "Which metro lines meet at the junction station 'Hill Street'?",
+            "answer_type": "list",
+            "ground_truth": [
+                "Blue Line",
+                "Green Line",
+                "Yellow Line"
+            ],
+            "supporting_evidence": {
+                "station_id": "S005",
+                "station_name": "Hill Street",
+                "routes": [
+                    "Blue Line",
+                    "Green Line",
+                    "Yellow Line"
+                ]
+            }
+        },
+        {
+            "question_id": "NET_2798594643_Q05",
+            "dimension": "Dimension 10 - Shortest Route Reasoning",
+            "category": "shortest_route_min_stops",
+            "question_text": "What is the minimum number of stops (track segments) on a shortest valid path from 'Maple Valley' to 'River Heights'?",
+            "answer_type": "integer",
+            "ground_truth": 8,
+            "supporting_evidence": {
+                "origin": "Maple Valley",
+                "destination": "River Heights",
+                "shortest_station_path": [
+                    "Maple Valley",
+                    "Cedar Harbor",
+                    "Silver Junction",
+                    "Park Cross",
+                    "Oak Gardens",
+                    "South Cross",
+                    "Park Town",
+                    "Maple Circle",
+                    "River Heights"
+                ],
+                "min_stops": 8
+            }
+        },
+        {
+            "question_id": "NET_2798594643_Q06",
+            "dimension": "Dimension 3 - Station Counting",
+            "category": "visual_recognition_station_count",
+            "question_text": "How many distinct stations are located along the Brown Line?",
+            "answer_type": "integer",
+            "ground_truth": 12,
+            "supporting_evidence": {
+                "route_id": "R08",
+                "route_name": "Brown Line",
+                "is_loop": false,
+                "ordered_stations": [
+                    "Park Park",
+                    "Park Nagar",
+                    "Oak Town",
+                    "Garden Circle",
+                    "Royal Town",
+                    "Park Cross",
+                    "Oak Gardens",
+                    "South Cross",
+                    "Park Town",
+                    "Maple Circle",
+                    "River Heights",
+                    "River Park"
+                ]
+            }
+        }
+    ]
+}

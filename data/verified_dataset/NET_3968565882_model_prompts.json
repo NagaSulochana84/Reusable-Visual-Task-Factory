@@ -1,0 +1,44 @@
+{
+    "network_id": "NET_3968565882",
+    "complexity_band": "hard",
+    "image_path": "data\\generated_images\\NET_3968565882.png",
+    "question_count": 6,
+    "questions": [
+        {
+            "question_id": "NET_3968565882_Q01",
+            "dimension": "Dimension 6 - Junction Recognition",
+            "question_text": "Which metro lines meet at the junction station 'South Estate'?",
+            "expected_answer_type": "list"
+        },
+        {
+            "question_id": "NET_3968565882_Q02",
+            "dimension": "Dimension 7 - Interchange Reasoning",
+            "question_text": "Which metro lines intersect and allow transfers at 'Cedar Street'?",
+            "expected_answer_type": "list"
+        },
+        {
+            "question_id": "NET_3968565882_Q03",
+            "dimension": "Dimension 5 - Connectivity Understanding",
+            "question_text": "Do the Green Line and the Blue Line connect at a shared interchange station?",
+            "expected_answer_type": "boolean"
+        },
+        {
+            "question_id": "NET_3968565882_Q04",
+            "dimension": "Dimension 8 - Route Existence Detection",
+            "question_text": "Does a valid connected path exist between 'South Estate' and 'Park Road' on the metro network?",
+            "expected_answer_type": "boolean"
+        },
+        {
+            "question_id": "NET_3968565882_Q05",
+            "dimension": "Dimension 11 - Alternative Route Reasoning",
+            "question_text": "Are there at least two distinct simple alternative routes without repeated stations between 'Lake Harbor' and 'Central Junction'?",
+            "expected_answer_type": "boolean"
+        },
+        {
+            "question_id": "NET_3968565882_Q06",
+            "dimension": "Dimension 15 - Combined Multi-condition Reasoning",
+            "question_text": "A passenger starts at 'South Square' on the Red Line, transfers at 'Oak Colony' onto the Orange Line, and travels to 'South Plaza' taking the shortest segment along each line. How many total train stops (segments) does this journey take?",
+            "expected_answer_type": "integer"
+        }
+    ]
+}

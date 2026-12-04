@@ -1,0 +1,156 @@
+{
+    "provider": "blind_baseline",
+    "model_name": "blind-text-only",
+    "scope": "batch_2_maps",
+    "evaluated_at_utc": "2026-12-04T16:28:02.236411+00:00",
+    "task_count": 12,
+    "predictions": [
+        {
+            "question_id": "NET_4107503892_Q01",
+            "network_id": "NET_4107503892",
+            "complexity_band": "medium",
+            "dimension": "Dimension 5 - Connectivity Understanding",
+            "expected_answer_type": "boolean",
+            "predicted_answer": false,
+            "model_reasoning": "Blind text-only baseline without access to the metro map image.",
+            "raw_response": "{\"NET_4107503892_Q01\": {\"reasoning\": \"Blind text-only baseline without access to the metro map image.\", \"answer\": false}, \"NET_4107503892_Q02\": {\"reasoning\": \"Blind text-only baseline without access to the metro map image.\", \"answer\": [\"Red Line\", \"Blue Line\"]}, \"NET_4107503892_Q03\": {\"reasoning\": \"Blind text-only baseline without access to the metro map image.\", \"answer\": [\"Red Line\", \"Blue Line\"]}, \"NET_4107503892_Q04\": {\"reasoning\": \"Blind text-only baseline without access to the metro map image.\", \"answer\": false}, \"NET_4107503892_Q05\": {\"reasoning\": \"Blind text-only baseline without access to the metro map image.\", \"answer\": null}, \"NET_4107503892_Q06\": {\"reasoning\": \"Blind text-only baseline without access to the metro map image.\", \"answer\": [\"Red Line\", \"Blue Line\"]}}",
+            "latency_seconds": 0.0
+        },
+        {
+            "question_id": "NET_4107503892_Q02",
+            "network_id": "NET_4107503892",
+            "complexity_band": "medium",
+            "dimension": "Dimension 7 - Interchange Reasoning",
+            "expected_answer_type": "list",
+            "predicted_answer": [
+                "Red Line",
+                "Blue Line"
+            ],
+            "model_reasoning": "Blind text-only baseline without access to the metro map image.",
+            "raw_response": "{\"NET_4107503892_Q01\": {\"reasoning\": \"Blind text-only baseline without access to the metro map image.\", \"answer\": false}, \"NET_4107503892_Q02\": {\"reasoning\": \"Blind text-only baseline without access to the metro map image.\", \"answer\": [\"Red Line\", \"Blue Line\"]}, \"NET_4107503892_Q03\": {\"reasoning\": \"Blind text-only baseline without access to the metro map image.\", \"answer\": [\"Red Line\", \"Blue Line\"]}, \"NET_4107503892_Q04\": {\"reasoning\": \"Blind text-only baseline without access to the metro map image.\", \"answer\": false}, \"NET_4107503892_Q05\": {\"reasoning\": \"Blind text-only baseline without access to the metro map image.\", \"answer\": null}, \"NET_4107503892_Q06\": {\"reasoning\": \"Blind text-only baseline without access to the metro map image.\", \"answer\": [\"Red Line\", \"Blue Line\"]}}",
+            "latency_seconds": 0.0
+        },
+        {
+            "question_id": "NET_4107503892_Q03",
+            "network_id": "NET_4107503892",
+            "complexity_band": "medium",
+            "dimension": "Dimension 6 - Junction Recognition",
+            "expected_answer_type": "list",
+            "predicted_answer": [
+                "Red Line",
+                "Blue Line"
+            ],
+            "model_reasoning": "Blind text-only baseline without access to the metro map image.",
+            "raw_response": "{\"NET_4107503892_Q01\": {\"reasoning\": \"Blind text-only baseline without access to the metro map image.\", \"answer\": false}, \"NET_4107503892_Q02\": {\"reasoning\": \"Blind text-only baseline without access to the metro map image.\", \"answer\": [\"Red Line\", \"Blue Line\"]}, \"NET_4107503892_Q03\": {\"reasoning\": \"Blind text-only baseline without access to the metro map image.\", \"answer\": [\"Red Line\", \"Blue Line\"]}, \"NET_4107503892_Q04\": {\"reasoning\": \"Blind text-only baseline without access to the metro map image.\", \"answer\": false}, \"NET_4107503892_Q05\": {\"reasoning\": \"Blind text-only baseline without access to the metro map image.\", \"answer\": null}, \"NET_4107503892_Q06\": {\"reasoning\": \"Blind text-only baseline without access to the metro map image.\", \"answer\": [\"Red Line\", \"Blue Line\"]}}",
+            "latency_seconds": 0.0
+        },
+        {
+            "question_id": "NET_4107503892_Q04",
+            "network_id": "NET_4107503892",
+            "complexity_band": "medium",
+            "dimension": "Dimension 8 - Route Existence Detection",
+            "expected_answer_type": "boolean",
+            "predicted_answer": false,
+            "model_reasoning": "Blind text-only baseline without access to the metro map image.",
+            "raw_response": "{\"NET_4107503892_Q01\": {\"reasoning\": \"Blind text-only baseline without access to the metro map image.\", \"answer\": false}, \"NET_4107503892_Q02\": {\"reasoning\": \"Blind text-only baseline without access to the metro map image.\", \"answer\": [\"Red Line\", \"Blue Line\"]}, \"NET_4107503892_Q03\": {\"reasoning\": \"Blind text-only baseline without access to the metro map image.\", \"answer\": [\"Red Line\", \"Blue Line\"]}, \"NET_4107503892_Q04\": {\"reasoning\": \"Blind text-only baseline without access to the metro map image.\", \"answer\": false}, \"NET_4107503892_Q05\": {\"reasoning\": \"Blind text-only baseline without access to the metro map image.\", \"answer\": null}, \"NET_4107503892_Q06\": {\"reasoning\": \"Blind text-only baseline without access to the metro map image.\", \"answer\": [\"Red Line\", \"Blue Line\"]}}",
+            "latency_seconds": 0.0
+        },
+        {
+            "question_id": "NET_4107503892_Q05",
+            "network_id": "NET_4107503892",
+            "complexity_band": "medium",
+            "dimension": "Dimension 13 - Distance Calculation",
+            "expected_answer_type": "float",
+            "predicted_answer": null,
+            "model_reasoning": "Blind text-only baseline without access to the metro map image.",
+            "raw_response": "{\"NET_4107503892_Q01\": {\"reasoning\": \"Blind text-only baseline without access to the metro map image.\", \"answer\": false}, \"NET_4107503892_Q02\": {\"reasoning\": \"Blind text-only baseline without access to the metro map image.\", \"answer\": [\"Red Line\", \"Blue Line\"]}, \"NET_4107503892_Q03\": {\"reasoning\": \"Blind text-only baseline without access to the metro map image.\", \"answer\": [\"Red Line\", \"Blue Line\"]}, \"NET_4107503892_Q04\": {\"reasoning\": \"Blind text-only baseline without access to the metro map image.\", \"answer\": false}, \"NET_4107503892_Q05\": {\"reasoning\": \"Blind text-only baseline without access to the metro map image.\", \"answer\": null}, \"NET_4107503892_Q06\": {\"reasoning\": \"Blind text-only baseline without access to the metro map image.\", \"answer\": [\"Red Line\", \"Blue Line\"]}}",
+            "latency_seconds": 0.0
+        },
+        {
+            "question_id": "NET_4107503892_Q06",
+            "network_id": "NET_4107503892",
+            "complexity_band": "medium",
+            "dimension": "Dimension 4 - Neighbour Identification",
+            "expected_answer_type": "list",
+            "predicted_answer": [
+                "Red Line",
+                "Blue Line"
+            ],
+            "model_reasoning": "Blind text-only baseline without access to the metro map image.",
+            "raw_response": "{\"NET_4107503892_Q01\": {\"reasoning\": \"Blind text-only baseline without access to the metro map image.\", \"answer\": false}, \"NET_4107503892_Q02\": {\"reasoning\": \"Blind text-only baseline without access to the metro map image.\", \"answer\": [\"Red Line\", \"Blue Line\"]}, \"NET_4107503892_Q03\": {\"reasoning\": \"Blind text-only baseline without access to the metro map image.\", \"answer\": [\"Red Line\", \"Blue Line\"]}, \"NET_4107503892_Q04\": {\"reasoning\": \"Blind text-only baseline without access to the metro map image.\", \"answer\": false}, \"NET_4107503892_Q05\": {\"reasoning\": \"Blind text-only baseline without access to the metro map image.\", \"answer\": null}, \"NET_4107503892_Q06\": {\"reasoning\": \"Blind text-only baseline without access to the metro map image.\", \"answer\": [\"Red Line\", \"Blue Line\"]}}",
+            "latency_seconds": 0.0
+        },
+        {
+            "question_id": "NET_505714611_Q01",
+            "network_id": "NET_505714611",
+            "complexity_band": "medium",
+            "dimension": "Dimension 8 - Route Existence Detection",
+            "expected_answer_type": "boolean",
+            "predicted_answer": false,
+            "model_reasoning": "Blind text-only baseline without access to the metro map image.",
+            "raw_response": "{\"NET_505714611_Q01\": {\"reasoning\": \"Blind text-only baseline without access to the metro map image.\", \"answer\": false}, \"NET_505714611_Q02\": {\"reasoning\": \"Blind text-only baseline without access to the metro map image.\", \"answer\": false}, \"NET_505714611_Q03\": {\"reasoning\": \"Blind text-only baseline without access to the metro map image.\", \"answer\": [\"Red Line\", \"Blue Line\"]}, \"NET_505714611_Q04\": {\"reasoning\": \"Blind text-only baseline without access to the metro map image.\", \"answer\": [\"Red Line\", \"Blue Line\"]}, \"NET_505714611_Q05\": {\"reasoning\": \"Blind text-only baseline without access to the metro map image.\", \"answer\": 1}, \"NET_505714611_Q06\": {\"reasoning\": \"Blind text-only baseline without access to the metro map image.\", \"answer\": null}}",
+            "latency_seconds": 0.0
+        },
+        {
+            "question_id": "NET_505714611_Q02",
+            "network_id": "NET_505714611",
+            "complexity_band": "medium",
+            "dimension": "Dimension 5 - Connectivity Understanding",
+            "expected_answer_type": "boolean",
+            "predicted_answer": false,
+            "model_reasoning": "Blind text-only baseline without access to the metro map image.",
+            "raw_response": "{\"NET_505714611_Q01\": {\"reasoning\": \"Blind text-only baseline without access to the metro map image.\", \"answer\": false}, \"NET_505714611_Q02\": {\"reasoning\": \"Blind text-only baseline without access to the metro map image.\", \"answer\": false}, \"NET_505714611_Q03\": {\"reasoning\": \"Blind text-only baseline without access to the metro map image.\", \"answer\": [\"Red Line\", \"Blue Line\"]}, \"NET_505714611_Q04\": {\"reasoning\": \"Blind text-only baseline without access to the metro map image.\", \"answer\": [\"Red Line\", \"Blue Line\"]}, \"NET_505714611_Q05\": {\"reasoning\": \"Blind text-only baseline without access to the metro map image.\", \"answer\": 1}, \"NET_505714611_Q06\": {\"reasoning\": \"Blind text-only baseline without access to the metro map image.\", \"answer\": null}}",
+            "latency_seconds": 0.0
+        },
+        {
+            "question_id": "NET_505714611_Q03",
+            "network_id": "NET_505714611",
+            "complexity_band": "medium",
+            "dimension": "Dimension 7 - Interchange Reasoning",
+            "expected_answer_type": "list",
+            "predicted_answer": [
+                "Red Line",
+                "Blue Line"
+            ],
+            "model_reasoning": "Blind text-only baseline without access to the metro map image.",
+            "raw_response": "{\"NET_505714611_Q01\": {\"reasoning\": \"Blind text-only baseline without access to the metro map image.\", \"answer\": false}, \"NET_505714611_Q02\": {\"reasoning\": \"Blind text-only baseline without access to the metro map image.\", \"answer\": false}, \"NET_505714611_Q03\": {\"reasoning\": \"Blind text-only baseline without access to the metro map image.\", \"answer\": [\"Red Line\", \"Blue Line\"]}, \"NET_505714611_Q04\": {\"reasoning\": \"Blind text-only baseline without access to the metro map image.\", \"answer\": [\"Red Line\", \"Blue Line\"]}, \"NET_505714611_Q05\": {\"reasoning\": \"Blind text-only baseline without access to the metro map image.\", \"answer\": 1}, \"NET_505714611_Q06\": {\"reasoning\": \"Blind text-only baseline without access to the metro map image.\", \"answer\": null}}",
+            "latency_seconds": 0.0
+        },
+        {
+            "question_id": "NET_505714611_Q04",
+            "network_id": "NET_505714611",
+            "complexity_band": "medium",
+            "dimension": "Dimension 6 - Junction Recognition",
+            "expected_answer_type": "list",
+            "predicted_answer": [
+                "Red Line",
+                "Blue Line"
+            ],
+            "model_reasoning": "Blind text-only baseline without access to the metro map image.",
+            "raw_response": "{\"NET_505714611_Q01\": {\"reasoning\": \"Blind text-only baseline without access to the metro map image.\", \"answer\": false}, \"NET_505714611_Q02\": {\"reasoning\": \"Blind text-only baseline without access to the metro map image.\", \"answer\": false}, \"NET_505714611_Q03\": {\"reasoning\": \"Blind text-only baseline without access to the metro map image.\", \"answer\": [\"Red Line\", \"Blue Line\"]}, \"NET_505714611_Q04\": {\"reasoning\": \"Blind text-only baseline without access to the metro map image.\", \"answer\": [\"Red Line\", \"Blue Line\"]}, \"NET_505714611_Q05\": {\"reasoning\": \"Blind text-only baseline without access to the metro map image.\", \"answer\": 1}, \"NET_505714611_Q06\": {\"reasoning\": \"Blind text-only baseline without access to the metro map image.\", \"answer\": null}}",
+            "latency_seconds": 0.0
+        },
+        {
+            "question_id": "NET_505714611_Q05",
+            "network_id": "NET_505714611",
+            "complexity_band": "medium",
+            "dimension": "Dimension 9 - Multi-hop Tracing",
+            "expected_answer_type": "integer",
+            "predicted_answer": 1,
+            "model_reasoning": "Blind text-only baseline without access to the metro map image.",
+            "raw_response": "{\"NET_505714611_Q01\": {\"reasoning\": \"Blind text-only baseline without access to the metro map image.\", \"answer\": false}, \"NET_505714611_Q02\": {\"reasoning\": \"Blind text-only baseline without access to the metro map image.\", \"answer\": false}, \"NET_505714611_Q03\": {\"reasoning\": \"Blind text-only baseline without access to the metro map image.\", \"answer\": [\"Red Line\", \"Blue Line\"]}, \"NET_505714611_Q04\": {\"reasoning\": \"Blind text-only baseline without access to the metro map image.\", \"answer\": [\"Red Line\", \"Blue Line\"]}, \"NET_505714611_Q05\": {\"reasoning\": \"Blind text-only baseline without access to the metro map image.\", \"answer\": 1}, \"NET_505714611_Q06\": {\"reasoning\": \"Blind text-only baseline without access to the metro map image.\", \"answer\": null}}",
+            "latency_seconds": 0.0
+        },
+        {
+            "question_id": "NET_505714611_Q06",
+            "network_id": "NET_505714611",
+            "complexity_band": "medium",
+            "dimension": "Dimension 13 - Distance Calculation",
+            "expected_answer_type": "float",
+            "predicted_answer": null,
+            "model_reasoning": "Blind text-only baseline without access to the metro map image.",
+            "raw_response": "{\"NET_505714611_Q01\": {\"reasoning\": \"Blind text-only baseline without access to the metro map image.\", \"answer\": false}, \"NET_505714611_Q02\": {\"reasoning\": \"Blind text-only baseline without access to the metro map image.\", \"answer\": false}, \"NET_505714611_Q03\": {\"reasoning\": \"Blind text-only baseline without access to the metro map image.\", \"answer\": [\"Red Line\", \"Blue Line\"]}, \"NET_505714611_Q04\": {\"reasoning\": \"Blind text-only baseline without access to the metro map image.\", \"answer\": [\"Red Line\", \"Blue Line\"]}, \"NET_505714611_Q05\": {\"reasoning\": \"Blind text-only baseline without access to the metro map image.\", \"answer\": 1}, \"NET_505714611_Q06\": {\"reasoning\": \"Blind text-only baseline without access to the metro map image.\", \"answer\": null}}",
+            "latency_seconds": 0.0
+        }
+    ]
+}

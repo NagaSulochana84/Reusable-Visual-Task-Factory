@@ -1,0 +1,105 @@
+{
+    "network_id": "NET_2937701780",
+    "network_seed": 2937701780,
+    "qa_seed": 106208399,
+    "complexity_band": "medium",
+    "image_filename": "NET_2937701780.png",
+    "question_count": 6,
+    "questions": [
+        {
+            "question_id": "NET_2937701780_Q01",
+            "dimension": "Dimension 8 - Route Existence Detection",
+            "category": "route_existence_pair",
+            "question_text": "Does a valid connected path exist between 'South Point' and 'Green Market' on the metro network?",
+            "answer_type": "boolean",
+            "ground_truth": true,
+            "supporting_evidence": {
+                "origin": "South Point",
+                "destination": "Green Market",
+                "reachable": true
+            }
+        },
+        {
+            "question_id": "NET_2937701780_Q02",
+            "dimension": "Dimension 6 - Junction Recognition",
+            "category": "junction_lines_at_station",
+            "question_text": "Which metro lines meet at the junction station 'Silver Town'?",
+            "answer_type": "list",
+            "ground_truth": [
+                "Blue Line",
+                "Green Line"
+            ],
+            "supporting_evidence": {
+                "station_id": "S007",
+                "station_name": "Silver Town",
+                "routes": [
+                    "Blue Line",
+                    "Green Line"
+                ]
+            }
+        },
+        {
+            "question_id": "NET_2937701780_Q03",
+            "dimension": "Dimension 7 - Interchange Reasoning",
+            "category": "valid_interchange_lines",
+            "question_text": "Which metro lines intersect and allow transfers at 'Maple Park'?",
+            "answer_type": "list",
+            "ground_truth": [
+                "Blue Line",
+                "Red Line",
+                "Yellow Line"
+            ],
+            "supporting_evidence": {
+                "station_id": "S004",
+                "station_name": "Maple Park",
+                "routes": [
+                    "Blue Line",
+                    "Red Line",
+                    "Yellow Line"
+                ]
+            }
+        },
+        {
+            "question_id": "NET_2937701780_Q04",
+            "dimension": "Dimension 5 - Connectivity Understanding",
+            "category": "true_interchange_connection",
+            "question_text": "Do the Green Line and the Yellow Line connect at a shared interchange station?",
+            "answer_type": "boolean",
+            "ground_truth": true,
+            "supporting_evidence": {
+                "route_a": "Green Line",
+                "route_b": "Yellow Line",
+                "interchange_station": "Crystal Road"
+            }
+        },
+        {
+            "question_id": "NET_2937701780_Q05",
+            "dimension": "Dimension 11 - Alternative Route Reasoning",
+            "category": "alternative_route_exists",
+            "question_text": "Are there at least two distinct simple alternative routes without repeated stations between 'Park Heights' and 'Central Estate'?",
+            "answer_type": "boolean",
+            "ground_truth": true,
+            "supporting_evidence": {
+                "origin": "Park Heights",
+                "destination": "Central Estate",
+                "sample_paths_found": 2,
+                "has_alternative": true
+            }
+        },
+        {
+            "question_id": "NET_2937701780_Q06",
+            "dimension": "Dimension 14 - Restricted-route Reasoning",
+            "category": "station_closure_reachability",
+            "question_text": "Suppose 'Silver Town' station is temporarily closed and trains cannot pass through it. Can a passenger still travel between 'North Road' and 'North Square' using an alternative path?",
+            "answer_type": "boolean",
+            "ground_truth": false,
+            "supporting_evidence": {
+                "closed_station": "Silver Town",
+                "origin": "North Road",
+                "destination": "North Square",
+                "is_graph_articulation_point": true,
+                "still_reachable": false
+            }
+        }
+    ]
+}

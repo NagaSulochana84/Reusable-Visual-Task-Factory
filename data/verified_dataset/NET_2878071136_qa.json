@@ -1,0 +1,106 @@
+{
+    "network_id": "NET_2878071136",
+    "network_seed": 2878071136,
+    "qa_seed": 815503355,
+    "complexity_band": "easy",
+    "image_filename": "NET_2878071136.png",
+    "question_count": 6,
+    "questions": [
+        {
+            "question_id": "NET_2878071136_Q01",
+            "dimension": "Dimension 6 - Junction Recognition",
+            "category": "junction_lines_at_station",
+            "question_text": "Which metro lines meet at the junction station 'Golden Heights'?",
+            "answer_type": "list",
+            "ground_truth": [
+                "Blue Line",
+                "Red Line"
+            ],
+            "supporting_evidence": {
+                "station_id": "S002",
+                "station_name": "Golden Heights",
+                "routes": [
+                    "Blue Line",
+                    "Red Line"
+                ]
+            }
+        },
+        {
+            "question_id": "NET_2878071136_Q02",
+            "dimension": "Dimension 7 - Interchange Reasoning",
+            "category": "invalid_transfer_trap",
+            "question_text": "Can a passenger transfer between the Blue Line and the Red Line at 'Silver Valley'?",
+            "answer_type": "boolean",
+            "ground_truth": false,
+            "supporting_evidence": {
+                "station_name": "Silver Valley",
+                "station_type": "regular",
+                "actual_routes": [
+                    "Blue Line"
+                ],
+                "queried_other_route": "Red Line"
+            }
+        },
+        {
+            "question_id": "NET_2878071136_Q03",
+            "dimension": "Dimension 5 - Connectivity Understanding",
+            "category": "true_interchange_connection",
+            "question_text": "Do the Green Line and the Yellow Line connect at a shared interchange station?",
+            "answer_type": "boolean",
+            "ground_truth": true,
+            "supporting_evidence": {
+                "route_a": "Green Line",
+                "route_b": "Yellow Line",
+                "interchange_station": "East Point"
+            }
+        },
+        {
+            "question_id": "NET_2878071136_Q04",
+            "dimension": "Dimension 8 - Route Existence Detection",
+            "category": "route_existence_pair",
+            "question_text": "Does a valid connected path exist between 'Green Town' and 'River Bridge' on the metro network?",
+            "answer_type": "boolean",
+            "ground_truth": true,
+            "supporting_evidence": {
+                "origin": "Green Town",
+                "destination": "River Bridge",
+                "reachable": true
+            }
+        },
+        {
+            "question_id": "NET_2878071136_Q05",
+            "dimension": "Dimension 15 - Combined Multi-condition Reasoning",
+            "category": "combined_transfer_and_stop_count",
+            "question_text": "A passenger starts at 'Royal Junction' on the Yellow Line, transfers at 'East Point' onto the Green Line, and travels to 'Green Harbor' taking the shortest segment along each line. How many total train stops (segments) does this journey take?",
+            "answer_type": "integer",
+            "ground_truth": 3,
+            "supporting_evidence": {
+                "origin": "Royal Junction",
+                "transfer_station": "East Point",
+                "destination": "Green Harbor",
+                "start_line": "Yellow Line",
+                "end_line": "Green Line",
+                "station_sequence": [
+                    "Royal Junction",
+                    "East Point",
+                    "Maple Junction",
+                    "Green Harbor"
+                ],
+                "total_segments": 3
+            }
+        },
+        {
+            "question_id": "NET_2878071136_Q06",
+            "dimension": "Dimension 2 - Line Identification",
+            "category": "line_identification_station_membership",
+            "question_text": "Does 'Golden Heights' lie along the Blue Line?",
+            "answer_type": "boolean",
+            "ground_truth": true,
+            "supporting_evidence": {
+                "route_id": "R02",
+                "route_name": "Blue Line",
+                "station_name": "Golden Heights"
+            }
+        }
+    ]
+}

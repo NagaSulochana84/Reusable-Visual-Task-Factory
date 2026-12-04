@@ -1,0 +1,124 @@
+{
+    "network_id": "NET_3863493131",
+    "network_seed": 3863493131,
+    "qa_seed": 450609669,
+    "complexity_band": "medium",
+    "image_filename": "NET_3863493131.png",
+    "question_count": 6,
+    "questions": [
+        {
+            "question_id": "NET_3863493131_Q01",
+            "dimension": "Dimension 9 - Multi-hop Tracing",
+            "category": "multihop_intermediate_stop_count",
+            "question_text": "Following the Purple Line directly from 'South Gardens' to 'West Park' along the shortest segment, how many intermediate stations lie strictly between them?",
+            "answer_type": "integer",
+            "ground_truth": 4,
+            "supporting_evidence": {
+                "route_name": "Purple Line",
+                "start_station": "South Gardens",
+                "end_station": "West Park",
+                "intermediate_stations": [
+                    "East Road",
+                    "Hill Plaza",
+                    "Hill Heights",
+                    "Green Gardens"
+                ]
+            }
+        },
+        {
+            "question_id": "NET_3863493131_Q02",
+            "dimension": "Dimension 12 - Minimum Interchange Reasoning",
+            "category": "alternative_routes_and_transfers",
+            "question_text": "Assuming all stations and lines are operating normally, what is the minimum number of line transfers required to travel from 'River Gardens' to 'Oak Heights'?",
+            "answer_type": "integer",
+            "ground_truth": 1,
+            "supporting_evidence": {
+                "origin": "River Gardens",
+                "destination": "Oak Heights",
+                "optimal_station_path": [
+                    "River Gardens",
+                    "Green Circle",
+                    "West Harbor",
+                    "Hill Colony",
+                    "South Point",
+                    "East Town",
+                    "Lake Cross",
+                    "Maple Gardens",
+                    "Green Center",
+                    "Oak Colony",
+                    "Oak Heights"
+                ],
+                "routes_used": [
+                    "Orange Line",
+                    "Pink Line"
+                ],
+                "total_stops": 10
+            }
+        },
+        {
+            "question_id": "NET_3863493131_Q03",
+            "dimension": "Dimension 6 - Junction Recognition",
+            "category": "junction_lines_at_station",
+            "question_text": "Which metro lines meet at the junction station 'East Valley'?",
+            "answer_type": "list",
+            "ground_truth": [
+                "Blue Line",
+                "Red Line"
+            ],
+            "supporting_evidence": {
+                "station_id": "S002",
+                "station_name": "East Valley",
+                "routes": [
+                    "Blue Line",
+                    "Red Line"
+                ]
+            }
+        },
+        {
+            "question_id": "NET_3863493131_Q04",
+            "dimension": "Dimension 7 - Interchange Reasoning",
+            "category": "invalid_transfer_trap",
+            "question_text": "Can a passenger transfer between the Pink Line and the Purple Line at 'West Square'?",
+            "answer_type": "boolean",
+            "ground_truth": false,
+            "supporting_evidence": {
+                "station_name": "West Square",
+                "station_type": "regular",
+                "actual_routes": [
+                    "Pink Line"
+                ],
+                "queried_other_route": "Purple Line"
+            }
+        },
+        {
+            "question_id": "NET_3863493131_Q05",
+            "dimension": "Dimension 2 - Line Identification",
+            "category": "line_identification_station_membership",
+            "question_text": "Does 'Hill Heights' lie along the Purple Line?",
+            "answer_type": "boolean",
+            "ground_truth": true,
+            "supporting_evidence": {
+                "route_id": "R06",
+                "route_name": "Purple Line",
+                "station_name": "Hill Heights"
+            }
+        },
+        {
+            "question_id": "NET_3863493131_Q06",
+            "dimension": "Dimension 5 - Connectivity Understanding",
+            "category": "visual_crossing_trap",
+            "question_text": "At the point on the map where the Green Line and the Pink Line visually cross each other, is there an interchange station connecting these two lines where a passenger can transfer?",
+            "answer_type": "boolean",
+            "ground_truth": false,
+            "supporting_evidence": {
+                "route_a": "Green Line",
+                "route_b": "Pink Line",
+                "crossing_coordinates": [
+                    429.45,
+                    193.45
+                ],
+                "shared_stations": []
+            }
+        }
+    ]
+}

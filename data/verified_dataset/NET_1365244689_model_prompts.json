@@ -1,0 +1,44 @@
+{
+    "network_id": "NET_1365244689",
+    "complexity_band": "hard",
+    "image_path": "data\\generated_images\\NET_1365244689.png",
+    "question_count": 6,
+    "questions": [
+        {
+            "question_id": "NET_1365244689_Q01",
+            "dimension": "Dimension 7 - Interchange Reasoning",
+            "question_text": "Can a passenger transfer between the Orange Line and the Yellow Line at 'Silver Street'?",
+            "expected_answer_type": "boolean"
+        },
+        {
+            "question_id": "NET_1365244689_Q02",
+            "dimension": "Dimension 5 - Connectivity Understanding",
+            "question_text": "Do the Green Line and the Cyan Line connect at a shared interchange station?",
+            "expected_answer_type": "boolean"
+        },
+        {
+            "question_id": "NET_1365244689_Q03",
+            "dimension": "Dimension 8 - Route Existence Detection",
+            "question_text": "Is it possible to travel from 'Green Road' to 'Maple Circle' using the metro network?",
+            "expected_answer_type": "boolean"
+        },
+        {
+            "question_id": "NET_1365244689_Q04",
+            "dimension": "Dimension 6 - Junction Recognition",
+            "question_text": "Which metro lines meet at the junction station 'West Estate'?",
+            "expected_answer_type": "list"
+        },
+        {
+            "question_id": "NET_1365244689_Q05",
+            "dimension": "Dimension 3 - Station Counting",
+            "question_text": "How many distinct stations are located along the Pink Line?",
+            "expected_answer_type": "integer"
+        },
+        {
+            "question_id": "NET_1365244689_Q06",
+            "dimension": "Dimension 14 - Restricted-route Reasoning",
+            "question_text": "Which stations on the map are completely isolated and not connected to any metro line?",
+            "expected_answer_type": "list"
+        }
+    ]
+}

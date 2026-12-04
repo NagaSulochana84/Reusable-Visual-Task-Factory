@@ -1,0 +1,44 @@
+{
+    "network_id": "NET_103764319",
+    "complexity_band": "easy",
+    "image_path": "data\\generated_images\\NET_103764319.png",
+    "question_count": 6,
+    "questions": [
+        {
+            "question_id": "NET_103764319_Q01",
+            "dimension": "Dimension 8 - Route Existence Detection",
+            "question_text": "Does a valid connected path exist between 'Grand Bridge' and 'Garden Heights' on the metro network?",
+            "expected_answer_type": "boolean"
+        },
+        {
+            "question_id": "NET_103764319_Q02",
+            "dimension": "Dimension 6 - Junction Recognition",
+            "question_text": "Which metro lines meet at the junction station 'Silver Park'?",
+            "expected_answer_type": "list"
+        },
+        {
+            "question_id": "NET_103764319_Q03",
+            "dimension": "Dimension 5 - Connectivity Understanding",
+            "question_text": "Do the Blue Line and the Green Line connect at a shared interchange station?",
+            "expected_answer_type": "boolean"
+        },
+        {
+            "question_id": "NET_103764319_Q04",
+            "dimension": "Dimension 7 - Interchange Reasoning",
+            "question_text": "Which metro lines intersect and allow transfers at 'Silver Park'?",
+            "expected_answer_type": "list"
+        },
+        {
+            "question_id": "NET_103764319_Q05",
+            "dimension": "Dimension 3 - Station Counting",
+            "question_text": "How many distinct stations are located along the Red Line?",
+            "expected_answer_type": "integer"
+        },
+        {
+            "question_id": "NET_103764319_Q06",
+            "dimension": "Dimension 14 - Restricted-route Reasoning",
+            "question_text": "Suppose 'North Point' station is temporarily closed and trains cannot pass through it. Can a passenger still travel between 'Oak Market' and 'Golden Bridge' using an alternative path?",
+            "expected_answer_type": "boolean"
+        }
+    ]
+}

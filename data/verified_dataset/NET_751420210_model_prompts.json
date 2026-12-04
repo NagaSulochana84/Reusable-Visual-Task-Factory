@@ -1,0 +1,44 @@
+{
+    "network_id": "NET_751420210",
+    "complexity_band": "easy",
+    "image_path": "data\\generated_images\\NET_751420210.png",
+    "question_count": 6,
+    "questions": [
+        {
+            "question_id": "NET_751420210_Q01",
+            "dimension": "Dimension 7 - Interchange Reasoning",
+            "question_text": "Which metro lines intersect and allow transfers at 'Crystal Plaza'?",
+            "expected_answer_type": "list"
+        },
+        {
+            "question_id": "NET_751420210_Q02",
+            "dimension": "Dimension 8 - Route Existence Detection",
+            "question_text": "Does a valid connected path exist between 'North Nagar' and 'West Estate' on the metro network?",
+            "expected_answer_type": "boolean"
+        },
+        {
+            "question_id": "NET_751420210_Q03",
+            "dimension": "Dimension 5 - Connectivity Understanding",
+            "question_text": "Do the Orange Line and the Blue Line connect at a shared interchange station?",
+            "expected_answer_type": "boolean"
+        },
+        {
+            "question_id": "NET_751420210_Q04",
+            "dimension": "Dimension 6 - Junction Recognition",
+            "question_text": "Which metro lines meet at the junction station 'Garden Town'?",
+            "expected_answer_type": "list"
+        },
+        {
+            "question_id": "NET_751420210_Q05",
+            "dimension": "Dimension 15 - Combined Multi-condition Reasoning",
+            "question_text": "A passenger starts at 'Royal Point' on the Orange Line, transfers at 'Crystal Plaza' onto the Red Line, and travels to 'Park Colony' taking the shortest segment along each line. How many total train stops (segments) does this journey take?",
+            "expected_answer_type": "integer"
+        },
+        {
+            "question_id": "NET_751420210_Q06",
+            "dimension": "Dimension 4 - Neighbour Identification",
+            "question_text": "Which stations are immediate neighbouring stations directly connected to 'Oak Market'?",
+            "expected_answer_type": "list"
+        }
+    ]
+}

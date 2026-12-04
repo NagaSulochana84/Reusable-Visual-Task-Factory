@@ -1,0 +1,112 @@
+{
+    "network_id": "NET_3140262637",
+    "network_seed": 3140262637,
+    "qa_seed": 569761203,
+    "complexity_band": "hard",
+    "image_filename": "NET_3140262637.png",
+    "question_count": 6,
+    "questions": [
+        {
+            "question_id": "NET_3140262637_Q01",
+            "dimension": "Dimension 5 - Connectivity Understanding",
+            "category": "true_interchange_connection",
+            "question_text": "Do the Green Line and the Red Line connect at a shared interchange station?",
+            "answer_type": "boolean",
+            "ground_truth": true,
+            "supporting_evidence": {
+                "route_a": "Green Line",
+                "route_b": "Red Line",
+                "interchange_station": "Maple Point"
+            }
+        },
+        {
+            "question_id": "NET_3140262637_Q02",
+            "dimension": "Dimension 6 - Junction Recognition",
+            "category": "junction_lines_at_station",
+            "question_text": "Which metro lines meet at the junction station 'Maple Point'?",
+            "answer_type": "list",
+            "ground_truth": [
+                "Green Line",
+                "Red Line"
+            ],
+            "supporting_evidence": {
+                "station_id": "S005",
+                "station_name": "Maple Point",
+                "routes": [
+                    "Green Line",
+                    "Red Line"
+                ]
+            }
+        },
+        {
+            "question_id": "NET_3140262637_Q03",
+            "dimension": "Dimension 8 - Route Existence Detection",
+            "category": "route_existence_pair",
+            "question_text": "Does a valid connected path exist between 'River Harbor' and 'Maple Gardens' on the metro network?",
+            "answer_type": "boolean",
+            "ground_truth": true,
+            "supporting_evidence": {
+                "origin": "River Harbor",
+                "destination": "Maple Gardens",
+                "reachable": true
+            }
+        },
+        {
+            "question_id": "NET_3140262637_Q04",
+            "dimension": "Dimension 7 - Interchange Reasoning",
+            "category": "invalid_transfer_trap",
+            "question_text": "Can a passenger transfer between the Cyan Line and the Pink Line at 'South Colony'?",
+            "answer_type": "boolean",
+            "ground_truth": false,
+            "supporting_evidence": {
+                "station_name": "South Colony",
+                "station_type": "regular",
+                "actual_routes": [
+                    "Cyan Line"
+                ],
+                "queried_other_route": "Pink Line"
+            }
+        },
+        {
+            "question_id": "NET_3140262637_Q05",
+            "dimension": "Dimension 12 - Minimum Interchange Reasoning",
+            "category": "alternative_routes_and_transfers",
+            "question_text": "Assuming all stations and lines are operating normally, what is the minimum number of line transfers required to travel from 'Park Harbor' to 'Garden Road'?",
+            "answer_type": "integer",
+            "ground_truth": 2,
+            "supporting_evidence": {
+                "origin": "Park Harbor",
+                "destination": "Garden Road",
+                "optimal_station_path": [
+                    "Park Harbor",
+                    "Maple Center",
+                    "Royal Cross",
+                    "South Town",
+                    "Central Plaza",
+                    "Garden Plaza",
+                    "Royal Street",
+                    "Garden Road"
+                ],
+                "routes_used": [
+                    "Yellow Line",
+                    "Orange Line",
+                    "Purple Line"
+                ],
+                "total_stops": 7
+            }
+        },
+        {
+            "question_id": "NET_3140262637_Q06",
+            "dimension": "Dimension 2 - Line Identification",
+            "category": "line_identification_station_membership",
+            "question_text": "Does 'Hill Town' lie along the Green Line?",
+            "answer_type": "boolean",
+            "ground_truth": true,
+            "supporting_evidence": {
+                "route_id": "R03",
+                "route_name": "Green Line",
+                "station_name": "Hill Town"
+            }
+        }
+    ]
+}

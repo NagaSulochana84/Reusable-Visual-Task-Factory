@@ -1,0 +1,514 @@
+{
+    "network_id": "NET_4027216267",
+    "seed": 4027216267,
+    "complexity_band": "easy",
+    "stations": [
+        {
+            "id": "S001",
+            "name": "Central Valley",
+            "routes": [
+                "R01",
+                "R02"
+            ],
+            "type": "interchange"
+        },
+        {
+            "id": "S002",
+            "name": "East Harbor",
+            "routes": [
+                "R03",
+                "R04"
+            ],
+            "type": "interchange"
+        },
+        {
+            "id": "S003",
+            "name": "Oak Heights",
+            "routes": [
+                "R01",
+                "R04"
+            ],
+            "type": "interchange"
+        },
+        {
+            "id": "S004",
+            "name": "Garden Estate",
+            "routes": [
+                "R01",
+                "R03"
+            ],
+            "type": "interchange"
+        },
+        {
+            "id": "S005",
+            "name": "Silver Park",
+            "routes": [
+                "R04"
+            ],
+            "type": "regular"
+        },
+        {
+            "id": "S006",
+            "name": "South Junction",
+            "routes": [
+                "R01"
+            ],
+            "type": "regular"
+        },
+        {
+            "id": "S007",
+            "name": "Hill Point",
+            "routes": [
+                "R04"
+            ],
+            "type": "regular"
+        },
+        {
+            "id": "S008",
+            "name": "Golden Park",
+            "routes": [
+                "R01"
+            ],
+            "type": "regular"
+        },
+        {
+            "id": "S009",
+            "name": "Oak Bridge",
+            "routes": [
+                "R03"
+            ],
+            "type": "regular"
+        },
+        {
+            "id": "S010",
+            "name": "Cedar Bridge",
+            "routes": [
+                "R01"
+            ],
+            "type": "regular"
+        },
+        {
+            "id": "S011",
+            "name": "Golden Market",
+            "routes": [
+                "R01"
+            ],
+            "type": "regular"
+        },
+        {
+            "id": "S012",
+            "name": "South Town",
+            "routes": [
+                "R04"
+            ],
+            "type": "regular"
+        },
+        {
+            "id": "S013",
+            "name": "Green Heights",
+            "routes": [
+                "R04"
+            ],
+            "type": "regular"
+        },
+        {
+            "id": "S014",
+            "name": "Park Harbor",
+            "routes": [
+                "R04"
+            ],
+            "type": "regular"
+        },
+        {
+            "id": "S015",
+            "name": "Central Bridge",
+            "routes": [
+                "R01"
+            ],
+            "type": "regular"
+        },
+        {
+            "id": "S016",
+            "name": "Golden Harbor",
+            "routes": [
+                "R02"
+            ],
+            "type": "regular"
+        },
+        {
+            "id": "S017",
+            "name": "Park Nagar",
+            "routes": [
+                "R04"
+            ],
+            "type": "regular"
+        },
+        {
+            "id": "S018",
+            "name": "Crystal Street",
+            "routes": [
+                "R04"
+            ],
+            "type": "regular"
+        },
+        {
+            "id": "S019",
+            "name": "Silver Heights",
+            "routes": [
+                "R04"
+            ],
+            "type": "regular"
+        },
+        {
+            "id": "S020",
+            "name": "Grand Town",
+            "routes": [
+                "R04"
+            ],
+            "type": "regular"
+        },
+        {
+            "id": "S021",
+            "name": "Metro Valley",
+            "routes": [
+                "R01"
+            ],
+            "type": "regular"
+        },
+        {
+            "id": "S022",
+            "name": "Maple Market",
+            "routes": [
+                "R04"
+            ],
+            "type": "regular"
+        },
+        {
+            "id": "S023",
+            "name": "Central Circle",
+            "routes": [
+                "R02"
+            ],
+            "type": "regular"
+        },
+        {
+            "id": "S024",
+            "name": "East Bridge",
+            "routes": [
+                "R03"
+            ],
+            "type": "regular"
+        },
+        {
+            "id": "S025",
+            "name": "Park Town",
+            "routes": [
+                "R02"
+            ],
+            "type": "regular"
+        }
+    ],
+    "routes": [
+        {
+            "id": "R01",
+            "name": "Red Line",
+            "stations": [
+                "S021",
+                "S015",
+                "S008",
+                "S003",
+                "S006",
+                "S004",
+                "S010",
+                "S001",
+                "S011"
+            ],
+            "is_loop": false
+        },
+        {
+            "id": "R02",
+            "name": "Blue Line",
+            "stations": [
+                "S016",
+                "S025",
+                "S001",
+                "S023"
+            ],
+            "is_loop": true
+        },
+        {
+            "id": "R03",
+            "name": "Green Line",
+            "stations": [
+                "S024",
+                "S002",
+                "S009",
+                "S004"
+            ],
+            "is_loop": false
+        },
+        {
+            "id": "R04",
+            "name": "Yellow Line",
+            "stations": [
+                "S020",
+                "S005",
+                "S007",
+                "S012",
+                "S003",
+                "S014",
+                "S018",
+                "S022",
+                "S002",
+                "S013",
+                "S017",
+                "S019"
+            ],
+            "is_loop": false
+        }
+    ],
+    "connections": [
+        {
+            "station_a": "S015",
+            "station_b": "S021",
+            "routes": [
+                "R01"
+            ]
+        },
+        {
+            "station_a": "S008",
+            "station_b": "S015",
+            "routes": [
+                "R01"
+            ]
+        },
+        {
+            "station_a": "S003",
+            "station_b": "S008",
+            "routes": [
+                "R01"
+            ]
+        },
+        {
+            "station_a": "S003",
+            "station_b": "S006",
+            "routes": [
+                "R01"
+            ]
+        },
+        {
+            "station_a": "S004",
+            "station_b": "S006",
+            "routes": [
+                "R01"
+            ]
+        },
+        {
+            "station_a": "S004",
+            "station_b": "S010",
+            "routes": [
+                "R01"
+            ]
+        },
+        {
+            "station_a": "S001",
+            "station_b": "S010",
+            "routes": [
+                "R01"
+            ]
+        },
+        {
+            "station_a": "S001",
+            "station_b": "S011",
+            "routes": [
+                "R01"
+            ]
+        },
+        {
+            "station_a": "S016",
+            "station_b": "S025",
+            "routes": [
+                "R02"
+            ]
+        },
+        {
+            "station_a": "S001",
+            "station_b": "S025",
+            "routes": [
+                "R02"
+            ]
+        },
+        {
+            "station_a": "S001",
+            "station_b": "S023",
+            "routes": [
+                "R02"
+            ]
+        },
+        {
+            "station_a": "S016",
+            "station_b": "S023",
+            "routes": [
+                "R02"
+            ]
+        },
+        {
+            "station_a": "S002",
+            "station_b": "S024",
+            "routes": [
+                "R03"
+            ]
+        },
+        {
+            "station_a": "S002",
+            "station_b": "S009",
+            "routes": [
+                "R03"
+            ]
+        },
+        {
+            "station_a": "S004",
+            "station_b": "S009",
+            "routes": [
+                "R03"
+            ]
+        },
+        {
+            "station_a": "S005",
+            "station_b": "S020",
+            "routes": [
+                "R04"
+            ]
+        },
+        {
+            "station_a": "S005",
+            "station_b": "S007",
+            "routes": [
+                "R04"
+            ]
+        },
+        {
+            "station_a": "S007",
+            "station_b": "S012",
+            "routes": [
+                "R04"
+            ]
+        },
+        {
+            "station_a": "S003",
+            "station_b": "S012",
+            "routes": [
+                "R04"
+            ]
+        },
+        {
+            "station_a": "S003",
+            "station_b": "S014",
+            "routes": [
+                "R04"
+            ]
+        },
+        {
+            "station_a": "S014",
+            "station_b": "S018",
+            "routes": [
+                "R04"
+            ]
+        },
+        {
+            "station_a": "S018",
+            "station_b": "S022",
+            "routes": [
+                "R04"
+            ]
+        },
+        {
+            "station_a": "S002",
+            "station_b": "S022",
+            "routes": [
+                "R04"
+            ]
+        },
+        {
+            "station_a": "S002",
+            "station_b": "S013",
+            "routes": [
+                "R04"
+            ]
+        },
+        {
+            "station_a": "S013",
+            "station_b": "S017",
+            "routes": [
+                "R04"
+            ]
+        },
+        {
+            "station_a": "S017",
+            "station_b": "S019",
+            "routes": [
+                "R04"
+            ]
+        }
+    ],
+    "interchanges": [
+        {
+            "station_id": "S001",
+            "station_name": "Central Valley",
+            "routes": [
+                "R01",
+                "R02"
+            ]
+        },
+        {
+            "station_id": "S002",
+            "station_name": "East Harbor",
+            "routes": [
+                "R03",
+                "R04"
+            ]
+        },
+        {
+            "station_id": "S003",
+            "station_name": "Oak Heights",
+            "routes": [
+                "R01",
+                "R04"
+            ]
+        },
+        {
+            "station_id": "S004",
+            "station_name": "Garden Estate",
+            "routes": [
+                "R01",
+                "R03"
+            ]
+        }
+    ],
+    "isolated_stations": [],
+    "visual_crossings": [
+        {
+            "route_a": "R02",
+            "route_b": "R04",
+            "is_interchange": false,
+            "layout_required": true
+        },
+        {
+            "route_a": "R02",
+            "route_b": "R03",
+            "is_interchange": false,
+            "layout_required": true
+        }
+    ],
+    "statistics": {
+        "station_count": 25,
+        "route_count": 4,
+        "connection_count": 26,
+        "interchange_count": 4,
+        "isolated_station_count": 0,
+        "component_count": 1,
+        "branching_station_count": 4,
+        "loop_route_count": 1,
+        "visual_crossing_candidate_count": 2
+    }
+}

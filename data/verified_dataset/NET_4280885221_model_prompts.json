@@ -1,0 +1,44 @@
+{
+    "network_id": "NET_4280885221",
+    "complexity_band": "medium",
+    "image_path": "data\\generated_images\\NET_4280885221.png",
+    "question_count": 6,
+    "questions": [
+        {
+            "question_id": "NET_4280885221_Q01",
+            "dimension": "Dimension 5 - Connectivity Understanding",
+            "question_text": "At the point on the map where the Orange Line and the Purple Line visually cross each other, is there an interchange station connecting these two lines where a passenger can transfer?",
+            "expected_answer_type": "boolean"
+        },
+        {
+            "question_id": "NET_4280885221_Q02",
+            "dimension": "Dimension 7 - Interchange Reasoning",
+            "question_text": "Which metro lines intersect and allow transfers at 'Crystal Cross'?",
+            "expected_answer_type": "list"
+        },
+        {
+            "question_id": "NET_4280885221_Q03",
+            "dimension": "Dimension 8 - Route Existence Detection",
+            "question_text": "Does a valid connected path exist between 'Golden Gardens' and 'Park Valley' on the metro network?",
+            "expected_answer_type": "boolean"
+        },
+        {
+            "question_id": "NET_4280885221_Q04",
+            "dimension": "Dimension 6 - Junction Recognition",
+            "question_text": "Which metro lines meet at the junction station 'East Market'?",
+            "expected_answer_type": "list"
+        },
+        {
+            "question_id": "NET_4280885221_Q05",
+            "dimension": "Dimension 15 - Combined Multi-condition Reasoning",
+            "question_text": "A passenger starts at 'Green Plaza' on the Red Line, transfers at 'Cedar Center' onto the Blue Line, and travels to 'South Road' taking the shortest segment along each line. How many total train stops (segments) does this journey take?",
+            "expected_answer_type": "integer"
+        },
+        {
+            "question_id": "NET_4280885221_Q06",
+            "dimension": "Dimension 11 - Alternative Route Reasoning",
+            "question_text": "Are there at least two distinct simple alternative routes without repeated stations between 'Central Nagar' and 'Royal Market'?",
+            "expected_answer_type": "boolean"
+        }
+    ]
+}

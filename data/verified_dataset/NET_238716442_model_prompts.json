@@ -1,0 +1,44 @@
+{
+    "network_id": "NET_238716442",
+    "complexity_band": "hard",
+    "image_path": "data\\generated_images\\NET_238716442.png",
+    "question_count": 6,
+    "questions": [
+        {
+            "question_id": "NET_238716442_Q01",
+            "dimension": "Dimension 8 - Route Existence Detection",
+            "question_text": "Does a valid connected path exist between 'Park Point' and 'River Center' on the metro network?",
+            "expected_answer_type": "boolean"
+        },
+        {
+            "question_id": "NET_238716442_Q02",
+            "dimension": "Dimension 5 - Connectivity Understanding",
+            "question_text": "Do the Yellow Line and the Purple Line connect at a shared interchange station?",
+            "expected_answer_type": "boolean"
+        },
+        {
+            "question_id": "NET_238716442_Q03",
+            "dimension": "Dimension 12 - Minimum Interchange Reasoning",
+            "question_text": "Assuming all stations and lines are operating normally, what is the minimum number of line transfers required to travel from 'West Circle' to 'Central Junction'?",
+            "expected_answer_type": "integer"
+        },
+        {
+            "question_id": "NET_238716442_Q04",
+            "dimension": "Dimension 6 - Junction Recognition",
+            "question_text": "Which metro lines meet at the junction station 'Golden Circle'?",
+            "expected_answer_type": "list"
+        },
+        {
+            "question_id": "NET_238716442_Q05",
+            "dimension": "Dimension 3 - Station Counting",
+            "question_text": "How many distinct stations are located along the Red Line?",
+            "expected_answer_type": "integer"
+        },
+        {
+            "question_id": "NET_238716442_Q06",
+            "dimension": "Dimension 15 - Combined Multi-condition Reasoning",
+            "question_text": "A passenger starts at 'Park Park' on the Cyan Line, transfers at 'East Park' onto the Teal Line, and travels to 'East Junction' taking the shortest segment along each line. How many total train stops (segments) does this journey take?",
+            "expected_answer_type": "integer"
+        }
+    ]
+}

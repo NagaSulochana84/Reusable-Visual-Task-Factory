@@ -1,0 +1,117 @@
+{
+    "network_id": "NET_4280885221",
+    "network_seed": 4280885221,
+    "qa_seed": 380531776,
+    "complexity_band": "medium",
+    "image_filename": "NET_4280885221.png",
+    "question_count": 6,
+    "questions": [
+        {
+            "question_id": "NET_4280885221_Q01",
+            "dimension": "Dimension 5 - Connectivity Understanding",
+            "category": "visual_crossing_trap",
+            "question_text": "At the point on the map where the Orange Line and the Purple Line visually cross each other, is there an interchange station connecting these two lines where a passenger can transfer?",
+            "answer_type": "boolean",
+            "ground_truth": false,
+            "supporting_evidence": {
+                "route_a": "Orange Line",
+                "route_b": "Purple Line",
+                "crossing_coordinates": [
+                    528.22,
+                    433.24
+                ],
+                "shared_stations": []
+            }
+        },
+        {
+            "question_id": "NET_4280885221_Q02",
+            "dimension": "Dimension 7 - Interchange Reasoning",
+            "category": "valid_interchange_lines",
+            "question_text": "Which metro lines intersect and allow transfers at 'Crystal Cross'?",
+            "answer_type": "list",
+            "ground_truth": [
+                "Orange Line",
+                "Red Line",
+                "Yellow Line"
+            ],
+            "supporting_evidence": {
+                "station_id": "S007",
+                "station_name": "Crystal Cross",
+                "routes": [
+                    "Orange Line",
+                    "Red Line",
+                    "Yellow Line"
+                ]
+            }
+        },
+        {
+            "question_id": "NET_4280885221_Q03",
+            "dimension": "Dimension 8 - Route Existence Detection",
+            "category": "route_existence_pair",
+            "question_text": "Does a valid connected path exist between 'Golden Gardens' and 'Park Valley' on the metro network?",
+            "answer_type": "boolean",
+            "ground_truth": true,
+            "supporting_evidence": {
+                "origin": "Golden Gardens",
+                "destination": "Park Valley",
+                "reachable": true
+            }
+        },
+        {
+            "question_id": "NET_4280885221_Q04",
+            "dimension": "Dimension 6 - Junction Recognition",
+            "category": "junction_lines_at_station",
+            "question_text": "Which metro lines meet at the junction station 'East Market'?",
+            "answer_type": "list",
+            "ground_truth": [
+                "Blue Line",
+                "Green Line"
+            ],
+            "supporting_evidence": {
+                "station_id": "S004",
+                "station_name": "East Market",
+                "routes": [
+                    "Blue Line",
+                    "Green Line"
+                ]
+            }
+        },
+        {
+            "question_id": "NET_4280885221_Q05",
+            "dimension": "Dimension 15 - Combined Multi-condition Reasoning",
+            "category": "combined_transfer_and_stop_count",
+            "question_text": "A passenger starts at 'Green Plaza' on the Red Line, transfers at 'Cedar Center' onto the Blue Line, and travels to 'South Road' taking the shortest segment along each line. How many total train stops (segments) does this journey take?",
+            "answer_type": "integer",
+            "ground_truth": 4,
+            "supporting_evidence": {
+                "origin": "Green Plaza",
+                "transfer_station": "Cedar Center",
+                "destination": "South Road",
+                "start_line": "Red Line",
+                "end_line": "Blue Line",
+                "station_sequence": [
+                    "Green Plaza",
+                    "Cedar Center",
+                    "Royal Nagar",
+                    "Park Circle",
+                    "South Road"
+                ],
+                "total_segments": 4
+            }
+        },
+        {
+            "question_id": "NET_4280885221_Q06",
+            "dimension": "Dimension 11 - Alternative Route Reasoning",
+            "category": "alternative_route_exists",
+            "question_text": "Are there at least two distinct simple alternative routes without repeated stations between 'Central Nagar' and 'Royal Market'?",
+            "answer_type": "boolean",
+            "ground_truth": false,
+            "supporting_evidence": {
+                "origin": "Central Nagar",
+                "destination": "Royal Market",
+                "sample_paths_found": 1,
+                "has_alternative": false
+            }
+        }
+    ]
+}

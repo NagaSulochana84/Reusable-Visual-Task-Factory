@@ -15,6 +15,7 @@ Purpose:
 
 import argparse
 import json
+import math
 import re
 from pathlib import Path
 import networkx as nx
@@ -46,141 +47,201 @@ def _rebuild_graph(network):
 
 
 def _reverify_question_answer(question, network, layout, graph):
-    """
-    Independently recompute the answer from raw specifications and compare
-    against the recorded ground_truth. Returns (is_valid, error_message).
-    """
+    """Deterministically recompute ground truth from network & layout and compare."""
     cat = question["category"]
     gt = question["ground_truth"]
     ev = question.get("supporting_evidence", {})
 
+    station_by_id = {s["id"]: s for s in network["stations"]}
     station_by_name = {s["name"]: s for s in network["stations"]}
+    route_by_id = {r["id"]: r for r in network["routes"]}
     route_by_name = {r["name"]: r for r in network["routes"]}
 
-    if cat == "visual_recognition_station_count":
+    if cat == "visual_recognition_line_identification":
+        st = station_by_name.get(ev.get("station_name"))
+        if not st:
+            return False, "Station not found."
+        expected = route_by_id[st["routes"][0]]["name"]
+        if gt != expected:
+            return False, f"Expected {expected}, got {gt}."
+
+    elif cat == "global_loop_identification":
+        expected = sum(1 for r in network["routes"] if r.get("is_loop"))
+        if gt != expected:
+            return False, f"Expected {expected} loops, got {gt}."
+
+    elif cat == "line_identification_station_membership":
+        route = route_by_name.get(ev.get("route_name"))
+        st = station_by_name.get(ev.get("station_name"))
+        if not route or not st:
+            return False, "Route or station not found."
+        expected = st["id"] in route["stations"]
+        if gt is not expected:
+            return False, f"Expected {expected}, got {gt}."
+
+    elif cat == "visual_recognition_station_count":
         route = route_by_name.get(ev.get("route_name"))
         if not route:
-            return False, f"Unknown route '{ev.get('route_name')}'."
-        expected = len(set(route["stations"]))
+            return False, "Route not found."
+        expected = len({station_by_id[sid]["name"] for sid in route["stations"]})
         if gt != expected:
-            return False, f"Expected {expected} stations on {route['name']}, got {gt}."
+            return False, f"Expected {expected}, got {gt}."
 
-    elif cat == "visual_recognition_line_identification":
+    elif cat == "neighbour_identification_list":
         st = station_by_name.get(ev.get("station_name"))
-        if not st or len(st["routes"]) != 1:
-            return False, f"Station '{ev.get('station_name')}' is not a valid single-route station."
-        route_id = st["routes"][0]
-        expected_name = next(r["name"] for r in network["routes"] if r["id"] == route_id)
-        if gt != expected_name:
-            return False, f"Expected '{expected_name}', got '{gt}'."
+        if not st:
+            return False, "Station not found."
+        expected = sorted(station_by_id[nid]["name"] for nid in graph.neighbors(st["id"]))
+        if sorted(gt) != expected:
+            return False, f"Expected {expected}, got {gt}."
 
     elif cat == "visual_crossing_trap":
         ra = route_by_name.get(ev.get("route_a"))
         rb = route_by_name.get(ev.get("route_b"))
         if not ra or not rb:
-            return False, "Crossing routes not found in specification."
-        shares_station = not set(ra["stations"]).isdisjoint(rb["stations"])
-        if shares_station or gt is not False:
-            return False, "Visual crossing routes illegally share a station or ground_truth is not False."
+            return False, "Crossing routes not found."
+        shared = set(ra["stations"]) & set(rb["stations"])
+        if shared:
+            return False, f"Routes actually share stations {shared}; not a false crossing."
+        if gt is not False:
+            return False, f"Expected False, got {gt}."
 
     elif cat == "true_interchange_connection":
         ra = route_by_name.get(ev.get("route_a"))
         rb = route_by_name.get(ev.get("route_b"))
         if not ra or not rb:
-            return False, "Interchange routes not found."
-        shares_station = not set(ra["stations"]).isdisjoint(rb["stations"])
-        if shares_station != gt:
-            return False, f"Expected {shares_station} for route intersection, got {gt}."
+            return False, "Routes not found."
+        shared = set(ra["stations"]) & set(rb["stations"])
+        expected = len(shared) > 0
+        if gt is not expected:
+            return False, f"Expected {expected}, got {gt}."
+
+    elif cat == "junction_lines_at_station":
+        st = station_by_name.get(ev.get("station_name"))
+        if not st:
+            return False, "Junction station not found."
+        expected = sorted(route_by_id[rid]["name"] for rid in st["routes"])
+        if sorted(gt) != expected:
+            return False, f"Expected {expected}, got {gt}."
+
+    elif cat == "invalid_transfer_trap":
+        st = station_by_name.get(ev.get("station_name"))
+        q_route = route_by_name.get(ev.get("queried_other_route"))
+        if not st or not q_route:
+            return False, "Station or queried route not found."
+        expected = q_route["id"] in st["routes"]
+        if gt is not expected:
+            return False, f"Expected {expected}, got {gt}."
+
+    elif cat == "valid_interchange_lines":
+        st = station_by_name.get(ev.get("station_name"))
+        if not st:
+            return False, "Interchange station not found."
+        expected = sorted(route_by_id[rid]["name"] for rid in st["routes"])
+        if sorted(gt) != expected:
+            return False, f"Expected {expected}, got {gt}."
+
+    elif cat in {"unreachable_isolated_station", "route_existence_pair"}:
+        sa = station_by_name.get(ev.get("origin"))
+        sb = station_by_name.get(ev.get("destination"))
+        if not sa or not sb:
+            return False, "Origin or destination station not found."
+        expected = nx.has_path(graph, sa["id"], sb["id"])
+        if gt is not expected:
+            return False, f"Expected {expected}, got {gt}."
 
     elif cat == "multihop_intermediate_stop_count":
         route = route_by_name.get(ev.get("route_name"))
         sa = station_by_name.get(ev.get("start_station"))
         sb = station_by_name.get(ev.get("end_station"))
         if not route or not sa or not sb:
-            return False, "Route or endpoint stations missing."
-        st_list = route["stations"]
-        ia, ib = st_list.index(sa["id"]), st_list.index(sb["id"])
-        direct_dist = abs(ib - ia)
-        if route["is_loop"]:
-            direct_dist = min(direct_dist, len(st_list) - direct_dist)
-        expected_intermediate = direct_dist - 1
-        if gt != expected_intermediate:
-            return False, f"Expected {expected_intermediate} intermediate stops, got {gt}."
+            return False, "Route or endpoint stations not found."
+        stations = route["stations"]
+        ia, ib = stations.index(sa["id"]), stations.index(sb["id"])
+        expected = abs(ib - ia) - 1
+        if gt != expected:
+            return False, f"Expected {expected} intermediate stops, got {gt}."
 
-    elif cat == "valid_interchange_lines":
-        st = station_by_name.get(ev.get("station_name"))
-        if not st:
-            return False, "Interchange station not found."
-        route_id_to_name = {r["id"]: r["name"] for r in network["routes"]}
-        expected_lines = sorted(route_id_to_name[rid] for rid in st["routes"])
-        if sorted(gt) != expected_lines or len(expected_lines) < 2:
-            return False, f"Expected interchange lines {expected_lines}, got {gt}."
-
-    elif cat == "invalid_transfer_trap":
-        st = station_by_name.get(ev.get("station_name"))
-        if not st or len(st["routes"]) != 1 or gt is not False:
-            return False, "Invalid transfer trap failed verification."
-
-    elif cat == "unreachable_isolated_station":
+    elif cat == "shortest_route_min_stops":
         sa = station_by_name.get(ev.get("origin"))
         sb = station_by_name.get(ev.get("destination"))
         if not sa or not sb:
-            return False, "Origin or destination missing."
-        reachable = nx.has_path(graph, sa["id"], sb["id"])
-        if reachable or gt is not False:
-            return False, "Expected unreachable isolated station pair."
+            return False, "Origin or destination station not found."
+        expected = len(nx.shortest_path(graph, sa["id"], sb["id"])) - 1
+        if gt != expected:
+            return False, f"Expected {expected} stops, got {gt}."
+
+    elif cat == "alternative_route_exists":
+        sa = station_by_name.get(ev.get("origin"))
+        sb = station_by_name.get(ev.get("destination"))
+        if not sa or not sb:
+            return False, "Origin or destination station not found."
+        paths = []
+        for p in nx.all_simple_paths(graph, sa["id"], sb["id"], cutoff=8):
+            paths.append(p)
+            if len(paths) >= 2:
+                break
+        expected = len(paths) >= 2
+        if gt is not expected:
+            return False, f"Expected {expected}, got {gt}."
 
     elif cat == "alternative_routes_and_transfers":
         sa = station_by_name.get(ev.get("origin"))
         sb = station_by_name.get(ev.get("destination"))
-        if not sa or not sb or not nx.has_path(graph, sa["id"], sb["id"]):
-            return False, "No path exists between origin and destination."
+        if not sa or not sb:
+            return False, "Origin or destination station not found."
         from src.question_generator.qa_generator import compute_min_transfers_and_stops
-        min_transfers, _, _, _ = compute_min_transfers_and_stops(graph, sa["id"], sb["id"])
-        if gt != min_transfers:
-            return False, f"Expected {min_transfers} minimum transfers, got {gt}."
+        transfers, _, _, _ = compute_min_transfers_and_stops(graph, sa["id"], sb["id"])
+        if gt != transfers:
+            return False, f"Expected {transfers} min transfers, got {gt}."
+
+    elif cat == "shortest_path_pixel_distance":
+        import math
+        sa = station_by_name.get(ev.get("origin"))
+        sb = station_by_name.get(ev.get("destination"))
+        positions = layout.get("station_positions", {})
+        if not sa or not sb:
+            return False, "Origin or destination station not found."
+        path = nx.shortest_path(graph, sa["id"], sb["id"])
+        total_px = sum(
+            math.hypot(positions[v]["x"] - positions[u]["x"], positions[v]["y"] - positions[u]["y"])
+            for u, v in zip(path[:-1], path[1:])
+        )
+        expected = round(total_px, 1)
+        if abs(float(gt) - expected) > 0.25:
+            return False, f"Expected distance {expected}, got {gt}."
 
     elif cat == "station_closure_reachability":
         closed = station_by_name.get(ev.get("closed_station"))
         sa = station_by_name.get(ev.get("origin"))
         sb = station_by_name.get(ev.get("destination"))
         if not closed or not sa or not sb:
-            return False, "Closure stations missing."
-        g_copy = graph.copy()
-        g_copy.remove_node(closed["id"])
-        expected_reach = nx.has_path(g_copy, sa["id"], sb["id"])
-        if gt != expected_reach:
-            return False, f"Expected post-closure reachability {expected_reach}, got {gt}."
-
-    elif cat == "global_loop_identification":
-        expected_loops = sum(1 for r in network["routes"] if r["is_loop"])
-        if gt != expected_loops:
-            return False, f"Expected {expected_loops} loop routes, got {gt}."
+            return False, "Closed, origin, or destination station not found."
+        reduced = graph.copy()
+        reduced.remove_node(closed["id"])
+        expected = nx.has_path(reduced, sa["id"], sb["id"])
+        if gt is not expected:
+            return False, f"Expected {expected}, got {gt}."
 
     elif cat == "global_isolated_stations":
-        expected_iso = sorted(
-            s["name"] for s in network["stations"] if graph.degree(s["id"]) == 0
-        )
-        if sorted(gt) != expected_iso:
-            return False, f"Expected isolated stations {expected_iso}, got {gt}."
+        expected = sorted(station_by_id[sid]["name"] for sid in network.get("isolated_stations", []))
+        if sorted(gt) != expected:
+            return False, f"Expected isolated stations {expected}, got {gt}."
 
     elif cat == "combined_transfer_and_stop_count":
-        seq = ev.get("station_sequence", [])
-        if len(seq) < 3:
-            return False, "Combined reasoning sequence too short."
-        for name_a, name_b in zip(seq[:-1], seq[1:]):
-            sa = station_by_name.get(name_a)
-            sb = station_by_name.get(name_b)
-            if not sa or not sb or not graph.has_edge(sa["id"], sb["id"]):
-                return False, f"Invalid track segment '{name_a}' -> '{name_b}'."
-        expected_stops = len(seq) - 1
-        if gt != expected_stops:
-            return False, f"Expected {expected_stops} total stops, got {gt}."
+        sa = station_by_name.get(ev.get("origin"))
+        sb = station_by_name.get(ev.get("destination"))
+        if not sa or not sb:
+            return False, "Origin or destination station not found."
+        from src.question_generator.qa_generator import compute_min_transfers_and_stops
+        _, stops, _, _ = compute_min_transfers_and_stops(graph, sa["id"], sb["id"])
+        if gt != stops:
+            return False, f"Expected {stops} stops, got {gt}."
 
     else:
         return False, f"Unrecognized question category: {cat}"
 
-    return True, None
+    return True, "Verified"
 
 
 # ---------------------------------------------------------
@@ -230,7 +291,6 @@ def validate_and_split_dataset(network, layout, qa_bundle, image_path, img_repor
             errors.append(f"{qid}: Ground truth verification failed -> {err_msg}")
             continue
 
-        # 1. Clean model-facing prompt (NO ground_truth or supporting_evidence!)
         model_prompts.append({
             "question_id": qid,
             "dimension": q["dimension"],
@@ -238,7 +298,6 @@ def validate_and_split_dataset(network, layout, qa_bundle, image_path, img_repor
             "expected_answer_type": q["answer_type"]
         })
 
-        # 2. Separated ground-truth answer key
         ground_truths.append({
             "question_id": qid,
             "dimension": q["dimension"],
@@ -249,7 +308,6 @@ def validate_and_split_dataset(network, layout, qa_bundle, image_path, img_repor
             "verified": True
         })
 
-        # 3. Combined record for master JSONL
         combined_records.append({
             "question_id": qid,
             "network_id": network["network_id"],

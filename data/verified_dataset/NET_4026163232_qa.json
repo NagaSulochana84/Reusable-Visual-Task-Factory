@@ -1,0 +1,111 @@
+{
+    "network_id": "NET_4026163232",
+    "network_seed": 4026163232,
+    "qa_seed": 348023007,
+    "complexity_band": "medium",
+    "image_filename": "NET_4026163232.png",
+    "question_count": 6,
+    "questions": [
+        {
+            "question_id": "NET_4026163232_Q01",
+            "dimension": "Dimension 6 - Junction Recognition",
+            "category": "junction_lines_at_station",
+            "question_text": "Which metro lines meet at the junction station 'Oak Estate'?",
+            "answer_type": "list",
+            "ground_truth": [
+                "Blue Line",
+                "Purple Line"
+            ],
+            "supporting_evidence": {
+                "station_id": "S001",
+                "station_name": "Oak Estate",
+                "routes": [
+                    "Blue Line",
+                    "Purple Line"
+                ]
+            }
+        },
+        {
+            "question_id": "NET_4026163232_Q02",
+            "dimension": "Dimension 8 - Route Existence Detection",
+            "category": "route_existence_pair",
+            "question_text": "Does a valid connected path exist between 'River Cross' and 'East Point' on the metro network?",
+            "answer_type": "boolean",
+            "ground_truth": true,
+            "supporting_evidence": {
+                "origin": "River Cross",
+                "destination": "East Point",
+                "reachable": true
+            }
+        },
+        {
+            "question_id": "NET_4026163232_Q03",
+            "dimension": "Dimension 5 - Connectivity Understanding",
+            "category": "visual_crossing_trap",
+            "question_text": "At the point on the map where the Blue Line and the Orange Line visually cross each other, is there an interchange station connecting these two lines where a passenger can transfer?",
+            "answer_type": "boolean",
+            "ground_truth": false,
+            "supporting_evidence": {
+                "route_a": "Blue Line",
+                "route_b": "Orange Line",
+                "crossing_coordinates": [
+                    779.81,
+                    427.36
+                ],
+                "shared_stations": []
+            }
+        },
+        {
+            "question_id": "NET_4026163232_Q04",
+            "dimension": "Dimension 7 - Interchange Reasoning",
+            "category": "invalid_transfer_trap",
+            "question_text": "Can a passenger transfer between the Red Line and the Orange Line at 'Silver Heights'?",
+            "answer_type": "boolean",
+            "ground_truth": false,
+            "supporting_evidence": {
+                "station_name": "Silver Heights",
+                "station_type": "regular",
+                "actual_routes": [
+                    "Red Line"
+                ],
+                "queried_other_route": "Orange Line"
+            }
+        },
+        {
+            "question_id": "NET_4026163232_Q05",
+            "dimension": "Dimension 2 - Line Identification",
+            "category": "line_identification_station_membership",
+            "question_text": "Does 'East Cross' lie along the Blue Line?",
+            "answer_type": "boolean",
+            "ground_truth": true,
+            "supporting_evidence": {
+                "route_id": "R02",
+                "route_name": "Blue Line",
+                "station_name": "East Cross"
+            }
+        },
+        {
+            "question_id": "NET_4026163232_Q06",
+            "dimension": "Dimension 15 - Combined Multi-condition Reasoning",
+            "category": "combined_transfer_and_stop_count",
+            "question_text": "A passenger starts at 'Silver Road' on the Blue Line, transfers at 'Oak Estate' onto the Purple Line, and travels to 'Golden Gardens' taking the shortest segment along each line. How many total train stops (segments) does this journey take?",
+            "answer_type": "integer",
+            "ground_truth": 4,
+            "supporting_evidence": {
+                "origin": "Silver Road",
+                "transfer_station": "Oak Estate",
+                "destination": "Golden Gardens",
+                "start_line": "Blue Line",
+                "end_line": "Purple Line",
+                "station_sequence": [
+                    "Silver Road",
+                    "Green Estate",
+                    "Oak Estate",
+                    "Maple Circle",
+                    "Golden Gardens"
+                ],
+                "total_segments": 4
+            }
+        }
+    ]
+}

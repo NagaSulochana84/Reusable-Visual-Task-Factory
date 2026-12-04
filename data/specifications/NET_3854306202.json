@@ -1,0 +1,304 @@
+{
+    "network_id": "NET_3854306202",
+    "seed": 3854306202,
+    "complexity_band": "easy",
+    "stations": [
+        {
+            "id": "S001",
+            "name": "Crystal Estate",
+            "routes": [
+                "R01",
+                "R04"
+            ],
+            "type": "interchange"
+        },
+        {
+            "id": "S002",
+            "name": "South Colony",
+            "routes": [
+                "R03",
+                "R05"
+            ],
+            "type": "interchange"
+        },
+        {
+            "id": "S003",
+            "name": "Hill Park",
+            "routes": [
+                "R02",
+                "R03"
+            ],
+            "type": "interchange"
+        },
+        {
+            "id": "S004",
+            "name": "Cedar Cross",
+            "routes": [
+                "R01"
+            ],
+            "type": "regular"
+        },
+        {
+            "id": "S005",
+            "name": "Grand Road",
+            "routes": [
+                "R05"
+            ],
+            "type": "regular"
+        },
+        {
+            "id": "S006",
+            "name": "Lake Center",
+            "routes": [
+                "R04"
+            ],
+            "type": "regular"
+        },
+        {
+            "id": "S007",
+            "name": "Garden Market",
+            "routes": [
+                "R02"
+            ],
+            "type": "regular"
+        },
+        {
+            "id": "S008",
+            "name": "Golden Park",
+            "routes": [
+                "R02"
+            ],
+            "type": "regular"
+        },
+        {
+            "id": "S009",
+            "name": "Maple Gardens",
+            "routes": [
+                "R05"
+            ],
+            "type": "regular"
+        },
+        {
+            "id": "S010",
+            "name": "Lake Circle",
+            "routes": [
+                "R03"
+            ],
+            "type": "regular"
+        },
+        {
+            "id": "S011",
+            "name": "Golden Valley",
+            "routes": [
+                "R03"
+            ],
+            "type": "regular"
+        },
+        {
+            "id": "S012",
+            "name": "Crystal Bridge",
+            "routes": [
+                "R04"
+            ],
+            "type": "regular"
+        },
+        {
+            "id": "S013",
+            "name": "Central Valley",
+            "routes": [
+                "R05"
+            ],
+            "type": "regular"
+        }
+    ],
+    "routes": [
+        {
+            "id": "R01",
+            "name": "Red Line",
+            "stations": [
+                "S004",
+                "S001"
+            ],
+            "is_loop": false
+        },
+        {
+            "id": "R02",
+            "name": "Blue Line",
+            "stations": [
+                "S007",
+                "S003",
+                "S008"
+            ],
+            "is_loop": false
+        },
+        {
+            "id": "R03",
+            "name": "Green Line",
+            "stations": [
+                "S003",
+                "S011",
+                "S010",
+                "S002"
+            ],
+            "is_loop": false
+        },
+        {
+            "id": "R04",
+            "name": "Yellow Line",
+            "stations": [
+                "S001",
+                "S006",
+                "S012"
+            ],
+            "is_loop": false
+        },
+        {
+            "id": "R05",
+            "name": "Orange Line",
+            "stations": [
+                "S005",
+                "S002",
+                "S013",
+                "S009"
+            ],
+            "is_loop": false
+        }
+    ],
+    "connections": [
+        {
+            "station_a": "S001",
+            "station_b": "S004",
+            "routes": [
+                "R01"
+            ]
+        },
+        {
+            "station_a": "S003",
+            "station_b": "S007",
+            "routes": [
+                "R02"
+            ]
+        },
+        {
+            "station_a": "S003",
+            "station_b": "S008",
+            "routes": [
+                "R02"
+            ]
+        },
+        {
+            "station_a": "S003",
+            "station_b": "S011",
+            "routes": [
+                "R03"
+            ]
+        },
+        {
+            "station_a": "S010",
+            "station_b": "S011",
+            "routes": [
+                "R03"
+            ]
+        },
+        {
+            "station_a": "S002",
+            "station_b": "S010",
+            "routes": [
+                "R03"
+            ]
+        },
+        {
+            "station_a": "S001",
+            "station_b": "S006",
+            "routes": [
+                "R04"
+            ]
+        },
+        {
+            "station_a": "S006",
+            "station_b": "S012",
+            "routes": [
+                "R04"
+            ]
+        },
+        {
+            "station_a": "S002",
+            "station_b": "S005",
+            "routes": [
+                "R05"
+            ]
+        },
+        {
+            "station_a": "S002",
+            "station_b": "S013",
+            "routes": [
+                "R05"
+            ]
+        },
+        {
+            "station_a": "S009",
+            "station_b": "S013",
+            "routes": [
+                "R05"
+            ]
+        }
+    ],
+    "interchanges": [
+        {
+            "station_id": "S001",
+            "station_name": "Crystal Estate",
+            "routes": [
+                "R01",
+                "R04"
+            ]
+        },
+        {
+            "station_id": "S002",
+            "station_name": "South Colony",
+            "routes": [
+                "R03",
+                "R05"
+            ]
+        },
+        {
+            "station_id": "S003",
+            "station_name": "Hill Park",
+            "routes": [
+                "R02",
+                "R03"
+            ]
+        }
+    ],
+    "isolated_stations": [],
+    "visual_crossings": [
+        {
+            "route_a": "R02",
+            "route_b": "R05",
+            "is_interchange": false,
+            "layout_required": true
+        },
+        {
+            "route_a": "R01",
+            "route_b": "R05",
+            "is_interchange": false,
+            "layout_required": true
+        },
+        {
+            "route_a": "R04",
+            "route_b": "R05",
+            "is_interchange": false,
+            "layout_required": true
+        }
+    ],
+    "statistics": {
+        "station_count": 13,
+        "route_count": 5,
+        "connection_count": 11,
+        "interchange_count": 3,
+        "isolated_station_count": 0,
+        "component_count": 2,
+        "branching_station_count": 2,
+        "loop_route_count": 0,
+        "visual_crossing_candidate_count": 3
+    }
+}

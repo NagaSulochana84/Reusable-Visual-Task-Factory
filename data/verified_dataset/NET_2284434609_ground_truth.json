@@ -1,0 +1,115 @@
+{
+    "network_id": "NET_2284434609",
+    "seed": 2284434609,
+    "complexity_band": "hard",
+    "image_path": "data\\generated_images\\NET_2284434609.png",
+    "verified_answer_count": 6,
+    "answers": [
+        {
+            "question_id": "NET_2284434609_Q01",
+            "dimension": "Dimension 13 - Global Network Understanding",
+            "category": "global_isolated_stations",
+            "answer_type": "list",
+            "ground_truth": [
+                "Lake Street"
+            ],
+            "supporting_evidence": {
+                "isolated_station_ids": [
+                    "S089"
+                ],
+                "isolated_station_names": [
+                    "Lake Street"
+                ]
+            },
+            "verified": true
+        },
+        {
+            "question_id": "NET_2284434609_Q02",
+            "dimension": "Dimension 10 - Route Existence and Reachability",
+            "category": "unreachable_isolated_station",
+            "answer_type": "boolean",
+            "ground_truth": false,
+            "supporting_evidence": {
+                "origin": "River Bridge",
+                "destination": "Lake Street",
+                "reason": "Destination is an isolated station with no track connections."
+            },
+            "verified": true
+        },
+        {
+            "question_id": "NET_2284434609_Q03",
+            "dimension": "Dimension 14 - Network Change and Failure Reasoning",
+            "category": "station_closure_reachability",
+            "answer_type": "boolean",
+            "ground_truth": true,
+            "supporting_evidence": {
+                "closed_station": "South Plaza",
+                "origin": "Garden Square",
+                "destination": "Green Nagar",
+                "is_graph_articulation_point": true,
+                "still_reachable": true
+            },
+            "verified": true
+        },
+        {
+            "question_id": "NET_2284434609_Q04",
+            "dimension": "Dimension 1 - Basic Visual Recognition",
+            "category": "visual_recognition_station_count",
+            "answer_type": "integer",
+            "ground_truth": 9,
+            "supporting_evidence": {
+                "route_id": "R03",
+                "route_name": "Green Line",
+                "is_loop": true,
+                "ordered_stations": [
+                    "Hill Bridge",
+                    "South Point",
+                    "Cedar Nagar",
+                    "Crystal Colony",
+                    "Metro Nagar",
+                    "River Square",
+                    "West Square",
+                    "Lake Junction",
+                    "Maple Harbor"
+                ]
+            },
+            "verified": true
+        },
+        {
+            "question_id": "NET_2284434609_Q05",
+            "dimension": "Dimension 9 - Interchange Reasoning",
+            "category": "valid_interchange_lines",
+            "answer_type": "list",
+            "ground_truth": [
+                "Green Line",
+                "Purple Line"
+            ],
+            "supporting_evidence": {
+                "station_id": "S013",
+                "station_name": "Hill Bridge",
+                "routes": [
+                    "Green Line",
+                    "Purple Line"
+                ]
+            },
+            "verified": true
+        },
+        {
+            "question_id": "NET_2284434609_Q06",
+            "dimension": "Dimension 2 - Connectivity Understanding",
+            "category": "visual_crossing_trap",
+            "answer_type": "boolean",
+            "ground_truth": false,
+            "supporting_evidence": {
+                "route_a": "Purple Line",
+                "route_b": "Pink Line",
+                "crossing_coordinates": [
+                    495.93,
+                    566.45
+                ],
+                "shared_stations": []
+            },
+            "verified": true
+        }
+    ]
+}

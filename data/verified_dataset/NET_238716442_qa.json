@@ -1,0 +1,134 @@
+{
+    "network_id": "NET_238716442",
+    "network_seed": 238716442,
+    "qa_seed": 732026152,
+    "complexity_band": "hard",
+    "image_filename": "NET_238716442.png",
+    "question_count": 6,
+    "questions": [
+        {
+            "question_id": "NET_238716442_Q01",
+            "dimension": "Dimension 8 - Route Existence Detection",
+            "category": "route_existence_pair",
+            "question_text": "Does a valid connected path exist between 'Park Point' and 'River Center' on the metro network?",
+            "answer_type": "boolean",
+            "ground_truth": true,
+            "supporting_evidence": {
+                "origin": "Park Point",
+                "destination": "River Center",
+                "reachable": true
+            }
+        },
+        {
+            "question_id": "NET_238716442_Q02",
+            "dimension": "Dimension 5 - Connectivity Understanding",
+            "category": "true_interchange_connection",
+            "question_text": "Do the Yellow Line and the Purple Line connect at a shared interchange station?",
+            "answer_type": "boolean",
+            "ground_truth": true,
+            "supporting_evidence": {
+                "route_a": "Yellow Line",
+                "route_b": "Purple Line",
+                "interchange_station": "Green Cross"
+            }
+        },
+        {
+            "question_id": "NET_238716442_Q03",
+            "dimension": "Dimension 12 - Minimum Interchange Reasoning",
+            "category": "alternative_routes_and_transfers",
+            "question_text": "Assuming all stations and lines are operating normally, what is the minimum number of line transfers required to travel from 'West Circle' to 'Central Junction'?",
+            "answer_type": "integer",
+            "ground_truth": 1,
+            "supporting_evidence": {
+                "origin": "West Circle",
+                "destination": "Central Junction",
+                "optimal_station_path": [
+                    "West Circle",
+                    "Lake Heights",
+                    "Oak Plaza",
+                    "Maple Estate",
+                    "Golden Harbor",
+                    "Park Point",
+                    "Silver Nagar",
+                    "Park Junction",
+                    "Central Junction"
+                ],
+                "routes_used": [
+                    "Pink Line",
+                    "Purple Line"
+                ],
+                "total_stops": 8
+            }
+        },
+        {
+            "question_id": "NET_238716442_Q04",
+            "dimension": "Dimension 6 - Junction Recognition",
+            "category": "junction_lines_at_station",
+            "question_text": "Which metro lines meet at the junction station 'Golden Circle'?",
+            "answer_type": "list",
+            "ground_truth": [
+                "Blue Line",
+                "Magenta Line"
+            ],
+            "supporting_evidence": {
+                "station_id": "S004",
+                "station_name": "Golden Circle",
+                "routes": [
+                    "Blue Line",
+                    "Magenta Line"
+                ]
+            }
+        },
+        {
+            "question_id": "NET_238716442_Q05",
+            "dimension": "Dimension 3 - Station Counting",
+            "category": "visual_recognition_station_count",
+            "question_text": "How many distinct stations are located along the Red Line?",
+            "answer_type": "integer",
+            "ground_truth": 4,
+            "supporting_evidence": {
+                "route_id": "R01",
+                "route_name": "Red Line",
+                "is_loop": false,
+                "ordered_stations": [
+                    "Maple Gardens",
+                    "Metro Town",
+                    "Park Park",
+                    "Cedar Colony"
+                ]
+            }
+        },
+        {
+            "question_id": "NET_238716442_Q06",
+            "dimension": "Dimension 15 - Combined Multi-condition Reasoning",
+            "category": "combined_transfer_and_stop_count",
+            "question_text": "A passenger starts at 'Park Park' on the Cyan Line, transfers at 'East Park' onto the Teal Line, and travels to 'East Junction' taking the shortest segment along each line. How many total train stops (segments) does this journey take?",
+            "answer_type": "integer",
+            "ground_truth": 13,
+            "supporting_evidence": {
+                "origin": "Park Park",
+                "transfer_station": "East Park",
+                "destination": "East Junction",
+                "start_line": "Cyan Line",
+                "end_line": "Teal Line",
+                "station_sequence": [
+                    "Park Park",
+                    "Metro Harbor",
+                    "Maple Road",
+                    "River Center",
+                    "Garden Square",
+                    "East Center",
+                    "Oak Square",
+                    "North Heights",
+                    "Maple Bridge",
+                    "Garden Valley",
+                    "Metro Cross",
+                    "River Junction",
+                    "East Park",
+                    "East Junction"
+                ],
+                "total_segments": 13
+            }
+        }
+    ]
+}

@@ -1,0 +1,117 @@
+{
+    "network_id": "NET_2048285964",
+    "network_seed": 2048285964,
+    "qa_seed": 128047613,
+    "complexity_band": "hard",
+    "image_filename": "NET_2048285964.png",
+    "question_count": 6,
+    "questions": [
+        {
+            "question_id": "NET_2048285964_Q01",
+            "dimension": "Dimension 15 - Combined Multi-condition Reasoning",
+            "category": "combined_transfer_and_stop_count",
+            "question_text": "A passenger starts at 'Oak Market' on the Purple Line, transfers at 'Lake Valley' onto the Magenta Line, and travels to 'Cedar Colony' taking the shortest segment along each line. How many total train stops (segments) does this journey take?",
+            "answer_type": "integer",
+            "ground_truth": 5,
+            "supporting_evidence": {
+                "origin": "Oak Market",
+                "transfer_station": "Lake Valley",
+                "destination": "Cedar Colony",
+                "start_line": "Purple Line",
+                "end_line": "Magenta Line",
+                "station_sequence": [
+                    "Oak Market",
+                    "Hill Estate",
+                    "Lake Valley",
+                    "South Market",
+                    "Maple Point",
+                    "Cedar Colony"
+                ],
+                "total_segments": 5
+            }
+        },
+        {
+            "question_id": "NET_2048285964_Q02",
+            "dimension": "Dimension 10 - Shortest Route Reasoning",
+            "category": "shortest_route_min_stops",
+            "question_text": "What is the minimum number of stops (track segments) on a shortest valid path from 'Crystal Market' to 'Metro Park'?",
+            "answer_type": "integer",
+            "ground_truth": 2,
+            "supporting_evidence": {
+                "origin": "Crystal Market",
+                "destination": "Metro Park",
+                "shortest_station_path": [
+                    "Crystal Market",
+                    "Grand Colony",
+                    "Metro Park"
+                ],
+                "min_stops": 2
+            }
+        },
+        {
+            "question_id": "NET_2048285964_Q03",
+            "dimension": "Dimension 12 - Minimum Interchange Reasoning",
+            "category": "alternative_routes_and_transfers",
+            "question_text": "Assuming all stations and lines are operating normally, what is the minimum number of line transfers required to travel from 'Cedar Colony' to 'Grand Road'?",
+            "answer_type": "integer",
+            "ground_truth": 1,
+            "supporting_evidence": {
+                "origin": "Cedar Colony",
+                "destination": "Grand Road",
+                "optimal_station_path": [
+                    "Cedar Colony",
+                    "Maple Point",
+                    "South Market",
+                    "Lake Valley",
+                    "East Center",
+                    "Grand Road"
+                ],
+                "routes_used": [
+                    "Magenta Line",
+                    "Purple Line"
+                ],
+                "total_stops": 5
+            }
+        },
+        {
+            "question_id": "NET_2048285964_Q04",
+            "dimension": "Dimension 1 - Basic Visual Recognition",
+            "category": "visual_recognition_line_identification",
+            "question_text": "Which metro line serves the station 'Golden Colony'?",
+            "answer_type": "string",
+            "ground_truth": "Orange Line",
+            "supporting_evidence": {
+                "station_id": "S049",
+                "station_name": "Golden Colony",
+                "route_id": "R05"
+            }
+        },
+        {
+            "question_id": "NET_2048285964_Q05",
+            "dimension": "Dimension 11 - Alternative Route Reasoning",
+            "category": "alternative_route_exists",
+            "question_text": "Are there at least two distinct simple alternative routes without repeated stations between 'Oak Bridge' and 'Green Colony'?",
+            "answer_type": "boolean",
+            "ground_truth": false,
+            "supporting_evidence": {
+                "origin": "Oak Bridge",
+                "destination": "Green Colony",
+                "sample_paths_found": 1,
+                "has_alternative": false
+            }
+        },
+        {
+            "question_id": "NET_2048285964_Q06",
+            "dimension": "Dimension 2 - Line Identification",
+            "category": "line_identification_station_membership",
+            "question_text": "Does 'River Harbor' lie along the Purple Line?",
+            "answer_type": "boolean",
+            "ground_truth": true,
+            "supporting_evidence": {
+                "route_id": "R06",
+                "route_name": "Purple Line",
+                "station_name": "River Harbor"
+            }
+        }
+    ]
+}

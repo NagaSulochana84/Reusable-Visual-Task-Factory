@@ -1,0 +1,44 @@
+{
+    "network_id": "NET_684510216",
+    "complexity_band": "medium",
+    "image_path": "data\\generated_images\\NET_684510216.png",
+    "question_count": 6,
+    "questions": [
+        {
+            "question_id": "NET_684510216_Q01",
+            "dimension": "Dimension 15 - Combined Multi-condition Reasoning",
+            "question_text": "A passenger starts at 'Silver Estate' on the Orange Line, transfers at 'River Colony' onto the Yellow Line, and travels to 'Grand Cross' taking the shortest segment along each line. How many total train stops (segments) does this journey take?",
+            "expected_answer_type": "integer"
+        },
+        {
+            "question_id": "NET_684510216_Q02",
+            "dimension": "Dimension 4 - Neighbour Identification",
+            "question_text": "Which stations are immediate neighbouring stations directly connected to 'Maple Harbor'?",
+            "expected_answer_type": "list"
+        },
+        {
+            "question_id": "NET_684510216_Q03",
+            "dimension": "Dimension 5 - Connectivity Understanding",
+            "question_text": "Do the Yellow Line and the Orange Line connect at a shared interchange station?",
+            "expected_answer_type": "boolean"
+        },
+        {
+            "question_id": "NET_684510216_Q04",
+            "dimension": "Dimension 7 - Interchange Reasoning",
+            "question_text": "Can a passenger transfer between the Yellow Line and the Red Line at 'Golden Harbor'?",
+            "expected_answer_type": "boolean"
+        },
+        {
+            "question_id": "NET_684510216_Q05",
+            "dimension": "Dimension 8 - Route Existence Detection",
+            "question_text": "Is it possible to travel from 'Golden Harbor' to 'Maple Road' using the metro network?",
+            "expected_answer_type": "boolean"
+        },
+        {
+            "question_id": "NET_684510216_Q06",
+            "dimension": "Dimension 9 - Multi-hop Tracing",
+            "question_text": "Following the Red Line directly from 'Lake Plaza' to 'North Harbor' along the shortest segment, how many intermediate stations lie strictly between them?",
+            "expected_answer_type": "integer"
+        }
+    ]
+}

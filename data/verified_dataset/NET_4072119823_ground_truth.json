@@ -1,0 +1,109 @@
+{
+    "network_id": "NET_4072119823",
+    "seed": 4072119823,
+    "complexity_band": "medium",
+    "image_path": "data\\generated_images\\NET_4072119823.png",
+    "verified_answer_count": 6,
+    "answers": [
+        {
+            "question_id": "NET_4072119823_Q01",
+            "dimension": "Dimension 8 - Route Existence Detection",
+            "category": "route_existence_pair",
+            "answer_type": "boolean",
+            "ground_truth": false,
+            "supporting_evidence": {
+                "origin": "East Market",
+                "destination": "Hill Market",
+                "reachable": false
+            },
+            "verified": true
+        },
+        {
+            "question_id": "NET_4072119823_Q02",
+            "dimension": "Dimension 5 - Connectivity Understanding",
+            "category": "true_interchange_connection",
+            "answer_type": "boolean",
+            "ground_truth": true,
+            "supporting_evidence": {
+                "route_a": "Orange Line",
+                "route_b": "Green Line",
+                "interchange_station": "Lake Bridge"
+            },
+            "verified": true
+        },
+        {
+            "question_id": "NET_4072119823_Q03",
+            "dimension": "Dimension 7 - Interchange Reasoning",
+            "category": "valid_interchange_lines",
+            "answer_type": "list",
+            "ground_truth": [
+                "Red Line",
+                "Yellow Line"
+            ],
+            "supporting_evidence": {
+                "station_id": "S003",
+                "station_name": "Maple Road",
+                "routes": [
+                    "Red Line",
+                    "Yellow Line"
+                ]
+            },
+            "verified": true
+        },
+        {
+            "question_id": "NET_4072119823_Q04",
+            "dimension": "Dimension 6 - Junction Recognition",
+            "category": "junction_lines_at_station",
+            "answer_type": "list",
+            "ground_truth": [
+                "Blue Line",
+                "Orange Line"
+            ],
+            "supporting_evidence": {
+                "station_id": "S001",
+                "station_name": "West Center",
+                "routes": [
+                    "Blue Line",
+                    "Orange Line"
+                ]
+            },
+            "verified": true
+        },
+        {
+            "question_id": "NET_4072119823_Q05",
+            "dimension": "Dimension 14 - Restricted-route Reasoning",
+            "category": "station_closure_reachability",
+            "answer_type": "boolean",
+            "ground_truth": false,
+            "supporting_evidence": {
+                "closed_station": "West Center",
+                "origin": "Central Colony",
+                "destination": "Central Plaza",
+                "is_graph_articulation_point": true,
+                "still_reachable": false
+            },
+            "verified": true
+        },
+        {
+            "question_id": "NET_4072119823_Q06",
+            "dimension": "Dimension 10 - Shortest Route Reasoning",
+            "category": "shortest_route_min_stops",
+            "answer_type": "integer",
+            "ground_truth": 5,
+            "supporting_evidence": {
+                "origin": "River Harbor",
+                "destination": "Silver Square",
+                "shortest_station_path": [
+                    "River Harbor",
+                    "Golden Town",
+                    "East Street",
+                    "Maple Road",
+                    "Cedar Gardens",
+                    "Silver Square"
+                ],
+                "min_stops": 5
+            },
+            "verified": true
+        }
+    ]
+}

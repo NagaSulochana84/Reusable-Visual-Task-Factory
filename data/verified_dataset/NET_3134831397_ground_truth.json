@@ -1,0 +1,113 @@
+{
+    "network_id": "NET_3134831397",
+    "seed": 3134831397,
+    "complexity_band": "medium",
+    "image_path": "data\\generated_images\\NET_3134831397.png",
+    "verified_answer_count": 6,
+    "answers": [
+        {
+            "question_id": "NET_3134831397_Q01",
+            "dimension": "Dimension 6 - Junction Recognition",
+            "category": "junction_lines_at_station",
+            "answer_type": "list",
+            "ground_truth": [
+                "Blue Line",
+                "Yellow Line"
+            ],
+            "supporting_evidence": {
+                "station_id": "S004",
+                "station_name": "Oak Street",
+                "routes": [
+                    "Blue Line",
+                    "Yellow Line"
+                ]
+            },
+            "verified": true
+        },
+        {
+            "question_id": "NET_3134831397_Q02",
+            "dimension": "Dimension 5 - Connectivity Understanding",
+            "category": "true_interchange_connection",
+            "answer_type": "boolean",
+            "ground_truth": true,
+            "supporting_evidence": {
+                "route_a": "Yellow Line",
+                "route_b": "Blue Line",
+                "interchange_station": "Oak Street"
+            },
+            "verified": true
+        },
+        {
+            "question_id": "NET_3134831397_Q03",
+            "dimension": "Dimension 7 - Interchange Reasoning",
+            "category": "valid_interchange_lines",
+            "answer_type": "list",
+            "ground_truth": [
+                "Blue Line",
+                "Yellow Line"
+            ],
+            "supporting_evidence": {
+                "station_id": "S004",
+                "station_name": "Oak Street",
+                "routes": [
+                    "Blue Line",
+                    "Yellow Line"
+                ]
+            },
+            "verified": true
+        },
+        {
+            "question_id": "NET_3134831397_Q04",
+            "dimension": "Dimension 8 - Route Existence Detection",
+            "category": "route_existence_pair",
+            "answer_type": "boolean",
+            "ground_truth": true,
+            "supporting_evidence": {
+                "origin": "Lake Estate",
+                "destination": "Silver Cross",
+                "reachable": true
+            },
+            "verified": true
+        },
+        {
+            "question_id": "NET_3134831397_Q05",
+            "dimension": "Dimension 12 - Minimum Interchange Reasoning",
+            "category": "alternative_routes_and_transfers",
+            "answer_type": "integer",
+            "ground_truth": 1,
+            "supporting_evidence": {
+                "origin": "Cedar Estate",
+                "destination": "Golden Plaza",
+                "optimal_station_path": [
+                    "Cedar Estate",
+                    "Maple Plaza",
+                    "South Valley",
+                    "River Road",
+                    "North Park",
+                    "North Estate",
+                    "Park Square",
+                    "Golden Plaza"
+                ],
+                "routes_used": [
+                    "Blue Line",
+                    "Yellow Line"
+                ],
+                "total_stops": 7
+            },
+            "verified": true
+        },
+        {
+            "question_id": "NET_3134831397_Q06",
+            "dimension": "Dimension 2 - Line Identification",
+            "category": "line_identification_station_membership",
+            "answer_type": "boolean",
+            "ground_truth": true,
+            "supporting_evidence": {
+                "route_id": "R01",
+                "route_name": "Red Line",
+                "station_name": "Garden Colony"
+            },
+            "verified": true
+        }
+    ]
+}

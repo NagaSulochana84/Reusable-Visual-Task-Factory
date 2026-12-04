@@ -1,0 +1,112 @@
+{
+    "network_id": "NET_684510216",
+    "network_seed": 684510216,
+    "qa_seed": 436064383,
+    "complexity_band": "medium",
+    "image_filename": "NET_684510216.png",
+    "question_count": 6,
+    "questions": [
+        {
+            "question_id": "NET_684510216_Q01",
+            "dimension": "Dimension 15 - Combined Multi-condition Reasoning",
+            "category": "combined_transfer_and_stop_count",
+            "question_text": "A passenger starts at 'Silver Estate' on the Orange Line, transfers at 'River Colony' onto the Yellow Line, and travels to 'Grand Cross' taking the shortest segment along each line. How many total train stops (segments) does this journey take?",
+            "answer_type": "integer",
+            "ground_truth": 5,
+            "supporting_evidence": {
+                "origin": "Silver Estate",
+                "transfer_station": "River Colony",
+                "destination": "Grand Cross",
+                "start_line": "Orange Line",
+                "end_line": "Yellow Line",
+                "station_sequence": [
+                    "Silver Estate",
+                    "Maple Center",
+                    "Golden Junction",
+                    "Hill Estate",
+                    "River Colony",
+                    "Grand Cross"
+                ],
+                "total_segments": 5
+            }
+        },
+        {
+            "question_id": "NET_684510216_Q02",
+            "dimension": "Dimension 4 - Neighbour Identification",
+            "category": "neighbour_identification_list",
+            "question_text": "Which stations are immediate neighbouring stations directly connected to 'Maple Harbor'?",
+            "answer_type": "list",
+            "ground_truth": [
+                "Garden Circle",
+                "Garden Point"
+            ],
+            "supporting_evidence": {
+                "station_id": "S023",
+                "station_name": "Maple Harbor",
+                "neighbours": [
+                    "Garden Circle",
+                    "Garden Point"
+                ]
+            }
+        },
+        {
+            "question_id": "NET_684510216_Q03",
+            "dimension": "Dimension 5 - Connectivity Understanding",
+            "category": "true_interchange_connection",
+            "question_text": "Do the Yellow Line and the Orange Line connect at a shared interchange station?",
+            "answer_type": "boolean",
+            "ground_truth": true,
+            "supporting_evidence": {
+                "route_a": "Yellow Line",
+                "route_b": "Orange Line",
+                "interchange_station": "River Colony"
+            }
+        },
+        {
+            "question_id": "NET_684510216_Q04",
+            "dimension": "Dimension 7 - Interchange Reasoning",
+            "category": "invalid_transfer_trap",
+            "question_text": "Can a passenger transfer between the Yellow Line and the Red Line at 'Golden Harbor'?",
+            "answer_type": "boolean",
+            "ground_truth": false,
+            "supporting_evidence": {
+                "station_name": "Golden Harbor",
+                "station_type": "regular",
+                "actual_routes": [
+                    "Yellow Line"
+                ],
+                "queried_other_route": "Red Line"
+            }
+        },
+        {
+            "question_id": "NET_684510216_Q05",
+            "dimension": "Dimension 8 - Route Existence Detection",
+            "category": "unreachable_isolated_station",
+            "question_text": "Is it possible to travel from 'Golden Harbor' to 'Maple Road' using the metro network?",
+            "answer_type": "boolean",
+            "ground_truth": false,
+            "supporting_evidence": {
+                "origin": "Golden Harbor",
+                "destination": "Maple Road",
+                "reason": "Destination is an isolated station with no track connections."
+            }
+        },
+        {
+            "question_id": "NET_684510216_Q06",
+            "dimension": "Dimension 9 - Multi-hop Tracing",
+            "category": "multihop_intermediate_stop_count",
+            "question_text": "Following the Red Line directly from 'Lake Plaza' to 'North Harbor' along the shortest segment, how many intermediate stations lie strictly between them?",
+            "answer_type": "integer",
+            "ground_truth": 2,
+            "supporting_evidence": {
+                "route_name": "Red Line",
+                "start_station": "Lake Plaza",
+                "end_station": "North Harbor",
+                "intermediate_stations": [
+                    "West Town",
+                    "Green Gardens"
+                ]
+            }
+        }
+    ]
+}

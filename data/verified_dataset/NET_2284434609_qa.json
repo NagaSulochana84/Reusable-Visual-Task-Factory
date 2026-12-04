@@ -1,0 +1,116 @@
+{
+    "network_id": "NET_2284434609",
+    "network_seed": 2284434609,
+    "qa_seed": 736664304,
+    "complexity_band": "hard",
+    "image_filename": "NET_2284434609.png",
+    "question_count": 6,
+    "questions": [
+        {
+            "question_id": "NET_2284434609_Q01",
+            "dimension": "Dimension 13 - Global Network Understanding",
+            "category": "global_isolated_stations",
+            "question_text": "Which stations on the map are completely isolated and not connected to any metro line?",
+            "answer_type": "list",
+            "ground_truth": [
+                "Lake Street"
+            ],
+            "supporting_evidence": {
+                "isolated_station_ids": [
+                    "S089"
+                ],
+                "isolated_station_names": [
+                    "Lake Street"
+                ]
+            }
+        },
+        {
+            "question_id": "NET_2284434609_Q02",
+            "dimension": "Dimension 10 - Route Existence and Reachability",
+            "category": "unreachable_isolated_station",
+            "question_text": "Is it possible to travel from 'River Bridge' to 'Lake Street' using the metro network?",
+            "answer_type": "boolean",
+            "ground_truth": false,
+            "supporting_evidence": {
+                "origin": "River Bridge",
+                "destination": "Lake Street",
+                "reason": "Destination is an isolated station with no track connections."
+            }
+        },
+        {
+            "question_id": "NET_2284434609_Q03",
+            "dimension": "Dimension 14 - Network Change and Failure Reasoning",
+            "category": "station_closure_reachability",
+            "question_text": "Suppose 'South Plaza' station is temporarily closed and trains cannot pass through it. Can a passenger still travel between 'Garden Square' and 'Green Nagar' using an alternative path?",
+            "answer_type": "boolean",
+            "ground_truth": true,
+            "supporting_evidence": {
+                "closed_station": "South Plaza",
+                "origin": "Garden Square",
+                "destination": "Green Nagar",
+                "is_graph_articulation_point": true,
+                "still_reachable": true
+            }
+        },
+        {
+            "question_id": "NET_2284434609_Q04",
+            "dimension": "Dimension 1 - Basic Visual Recognition",
+            "category": "visual_recognition_station_count",
+            "question_text": "How many distinct stations are located along the Green Line?",
+            "answer_type": "integer",
+            "ground_truth": 9,
+            "supporting_evidence": {
+                "route_id": "R03",
+                "route_name": "Green Line",
+                "is_loop": true,
+                "ordered_stations": [
+                    "Hill Bridge",
+                    "South Point",
+                    "Cedar Nagar",
+                    "Crystal Colony",
+                    "Metro Nagar",
+                    "River Square",
+                    "West Square",
+                    "Lake Junction",
+                    "Maple Harbor"
+                ]
+            }
+        },
+        {
+            "question_id": "NET_2284434609_Q05",
+            "dimension": "Dimension 9 - Interchange Reasoning",
+            "category": "valid_interchange_lines",
+            "question_text": "Which metro lines intersect and allow transfers at 'Hill Bridge'?",
+            "answer_type": "list",
+            "ground_truth": [
+                "Green Line",
+                "Purple Line"
+            ],
+            "supporting_evidence": {
+                "station_id": "S013",
+                "station_name": "Hill Bridge",
+                "routes": [
+                    "Green Line",
+                    "Purple Line"
+                ]
+            }
+        },
+        {
+            "question_id": "NET_2284434609_Q06",
+            "dimension": "Dimension 2 - Connectivity Understanding",
+            "category": "visual_crossing_trap",
+            "question_text": "At the point on the map where the Purple Line and the Pink Line visually cross each other, is there an interchange station connecting these two lines where a passenger can transfer?",
+            "answer_type": "boolean",
+            "ground_truth": false,
+            "supporting_evidence": {
+                "route_a": "Purple Line",
+                "route_b": "Pink Line",
+                "crossing_coordinates": [
+                    495.93,
+                    566.45
+                ],
+                "shared_stations": []
+            }
+        }
+    ]
+}

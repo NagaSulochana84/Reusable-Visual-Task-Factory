@@ -1,0 +1,103 @@
+{
+    "network_id": "NET_3854306202",
+    "network_seed": 3854306202,
+    "qa_seed": 107023138,
+    "complexity_band": "easy",
+    "image_filename": "NET_3854306202.png",
+    "question_count": 6,
+    "questions": [
+        {
+            "question_id": "NET_3854306202_Q01",
+            "dimension": "Dimension 6 - Junction Recognition",
+            "category": "junction_lines_at_station",
+            "question_text": "Which metro lines meet at the junction station 'Crystal Estate'?",
+            "answer_type": "list",
+            "ground_truth": [
+                "Red Line",
+                "Yellow Line"
+            ],
+            "supporting_evidence": {
+                "station_id": "S001",
+                "station_name": "Crystal Estate",
+                "routes": [
+                    "Red Line",
+                    "Yellow Line"
+                ]
+            }
+        },
+        {
+            "question_id": "NET_3854306202_Q02",
+            "dimension": "Dimension 7 - Interchange Reasoning",
+            "category": "invalid_transfer_trap",
+            "question_text": "Can a passenger transfer between the Red Line and the Yellow Line at 'Cedar Cross'?",
+            "answer_type": "boolean",
+            "ground_truth": false,
+            "supporting_evidence": {
+                "station_name": "Cedar Cross",
+                "station_type": "regular",
+                "actual_routes": [
+                    "Red Line"
+                ],
+                "queried_other_route": "Yellow Line"
+            }
+        },
+        {
+            "question_id": "NET_3854306202_Q03",
+            "dimension": "Dimension 8 - Route Existence Detection",
+            "category": "route_existence_pair",
+            "question_text": "Does a valid connected path exist between 'Grand Road' and 'Garden Market' on the metro network?",
+            "answer_type": "boolean",
+            "ground_truth": true,
+            "supporting_evidence": {
+                "origin": "Grand Road",
+                "destination": "Garden Market",
+                "reachable": true
+            }
+        },
+        {
+            "question_id": "NET_3854306202_Q04",
+            "dimension": "Dimension 5 - Connectivity Understanding",
+            "category": "true_interchange_connection",
+            "question_text": "Do the Green Line and the Orange Line connect at a shared interchange station?",
+            "answer_type": "boolean",
+            "ground_truth": true,
+            "supporting_evidence": {
+                "route_a": "Green Line",
+                "route_b": "Orange Line",
+                "interchange_station": "South Colony"
+            }
+        },
+        {
+            "question_id": "NET_3854306202_Q05",
+            "dimension": "Dimension 1 - Basic Visual Recognition",
+            "category": "visual_recognition_line_identification",
+            "question_text": "Which metro line serves the station 'Golden Park'?",
+            "answer_type": "string",
+            "ground_truth": "Blue Line",
+            "supporting_evidence": {
+                "station_id": "S008",
+                "station_name": "Golden Park",
+                "route_id": "R02"
+            }
+        },
+        {
+            "question_id": "NET_3854306202_Q06",
+            "dimension": "Dimension 4 - Neighbour Identification",
+            "category": "neighbour_identification_list",
+            "question_text": "Which stations are immediate neighbouring stations directly connected to 'Lake Circle'?",
+            "answer_type": "list",
+            "ground_truth": [
+                "Golden Valley",
+                "South Colony"
+            ],
+            "supporting_evidence": {
+                "station_id": "S010",
+                "station_name": "Lake Circle",
+                "neighbours": [
+                    "Golden Valley",
+                    "South Colony"
+                ]
+            }
+        }
+    ]
+}

@@ -1,0 +1,120 @@
+{
+    "network_id": "NET_751420210",
+    "network_seed": 751420210,
+    "qa_seed": 732084820,
+    "complexity_band": "easy",
+    "image_filename": "NET_751420210.png",
+    "question_count": 6,
+    "questions": [
+        {
+            "question_id": "NET_751420210_Q01",
+            "dimension": "Dimension 7 - Interchange Reasoning",
+            "category": "valid_interchange_lines",
+            "question_text": "Which metro lines intersect and allow transfers at 'Crystal Plaza'?",
+            "answer_type": "list",
+            "ground_truth": [
+                "Blue Line",
+                "Orange Line",
+                "Red Line"
+            ],
+            "supporting_evidence": {
+                "station_id": "S001",
+                "station_name": "Crystal Plaza",
+                "routes": [
+                    "Blue Line",
+                    "Orange Line",
+                    "Red Line"
+                ]
+            }
+        },
+        {
+            "question_id": "NET_751420210_Q02",
+            "dimension": "Dimension 8 - Route Existence Detection",
+            "category": "route_existence_pair",
+            "question_text": "Does a valid connected path exist between 'North Nagar' and 'West Estate' on the metro network?",
+            "answer_type": "boolean",
+            "ground_truth": true,
+            "supporting_evidence": {
+                "origin": "North Nagar",
+                "destination": "West Estate",
+                "reachable": true
+            }
+        },
+        {
+            "question_id": "NET_751420210_Q03",
+            "dimension": "Dimension 5 - Connectivity Understanding",
+            "category": "true_interchange_connection",
+            "question_text": "Do the Orange Line and the Blue Line connect at a shared interchange station?",
+            "answer_type": "boolean",
+            "ground_truth": true,
+            "supporting_evidence": {
+                "route_a": "Orange Line",
+                "route_b": "Blue Line",
+                "interchange_station": "Garden Town"
+            }
+        },
+        {
+            "question_id": "NET_751420210_Q04",
+            "dimension": "Dimension 6 - Junction Recognition",
+            "category": "junction_lines_at_station",
+            "question_text": "Which metro lines meet at the junction station 'Garden Town'?",
+            "answer_type": "list",
+            "ground_truth": [
+                "Blue Line",
+                "Orange Line"
+            ],
+            "supporting_evidence": {
+                "station_id": "S005",
+                "station_name": "Garden Town",
+                "routes": [
+                    "Blue Line",
+                    "Orange Line"
+                ]
+            }
+        },
+        {
+            "question_id": "NET_751420210_Q05",
+            "dimension": "Dimension 15 - Combined Multi-condition Reasoning",
+            "category": "combined_transfer_and_stop_count",
+            "question_text": "A passenger starts at 'Royal Point' on the Orange Line, transfers at 'Crystal Plaza' onto the Red Line, and travels to 'Park Colony' taking the shortest segment along each line. How many total train stops (segments) does this journey take?",
+            "answer_type": "integer",
+            "ground_truth": 6,
+            "supporting_evidence": {
+                "origin": "Royal Point",
+                "transfer_station": "Crystal Plaza",
+                "destination": "Park Colony",
+                "start_line": "Orange Line",
+                "end_line": "Red Line",
+                "station_sequence": [
+                    "Royal Point",
+                    "Garden Town",
+                    "Green Cross",
+                    "West Estate",
+                    "Crystal Plaza",
+                    "Cedar Circle",
+                    "Park Colony"
+                ],
+                "total_segments": 6
+            }
+        },
+        {
+            "question_id": "NET_751420210_Q06",
+            "dimension": "Dimension 4 - Neighbour Identification",
+            "category": "neighbour_identification_list",
+            "question_text": "Which stations are immediate neighbouring stations directly connected to 'Oak Market'?",
+            "answer_type": "list",
+            "ground_truth": [
+                "Crystal Plaza",
+                "Garden Town"
+            ],
+            "supporting_evidence": {
+                "station_id": "S026",
+                "station_name": "Oak Market",
+                "neighbours": [
+                    "Crystal Plaza",
+                    "Garden Town"
+                ]
+            }
+        }
+    ]
+}

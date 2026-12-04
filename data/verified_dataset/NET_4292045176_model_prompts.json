@@ -1,0 +1,44 @@
+{
+    "network_id": "NET_4292045176",
+    "complexity_band": "hard",
+    "image_path": "data\\generated_images\\NET_4292045176.png",
+    "question_count": 6,
+    "questions": [
+        {
+            "question_id": "NET_4292045176_Q01",
+            "dimension": "Dimension 6 - Junction Recognition",
+            "question_text": "Which metro lines meet at the junction station 'West Town'?",
+            "expected_answer_type": "list"
+        },
+        {
+            "question_id": "NET_4292045176_Q02",
+            "dimension": "Dimension 8 - Route Existence Detection",
+            "question_text": "Is it possible to travel from 'Park Plaza' to 'Lake Park' using the metro network?",
+            "expected_answer_type": "boolean"
+        },
+        {
+            "question_id": "NET_4292045176_Q03",
+            "dimension": "Dimension 5 - Connectivity Understanding",
+            "question_text": "Do the Red Line and the Brown Line connect at a shared interchange station?",
+            "expected_answer_type": "boolean"
+        },
+        {
+            "question_id": "NET_4292045176_Q04",
+            "dimension": "Dimension 7 - Interchange Reasoning",
+            "question_text": "Which metro lines intersect and allow transfers at 'Silver Cross'?",
+            "expected_answer_type": "list"
+        },
+        {
+            "question_id": "NET_4292045176_Q05",
+            "dimension": "Dimension 11 - Alternative Route Reasoning",
+            "question_text": "Are there at least two distinct simple alternative routes without repeated stations between 'Grand Junction' and 'Garden Estate'?",
+            "expected_answer_type": "boolean"
+        },
+        {
+            "question_id": "NET_4292045176_Q06",
+            "dimension": "Dimension 3 - Station Counting",
+            "question_text": "How many distinct stations are located along the Pink Line?",
+            "expected_answer_type": "integer"
+        }
+    ]
+}

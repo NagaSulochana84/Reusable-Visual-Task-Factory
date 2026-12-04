@@ -1,0 +1,44 @@
+{
+    "network_id": "NET_3854306202",
+    "complexity_band": "easy",
+    "image_path": "data\\generated_images\\NET_3854306202.png",
+    "question_count": 6,
+    "questions": [
+        {
+            "question_id": "NET_3854306202_Q01",
+            "dimension": "Dimension 6 - Junction Recognition",
+            "question_text": "Which metro lines meet at the junction station 'Crystal Estate'?",
+            "expected_answer_type": "list"
+        },
+        {
+            "question_id": "NET_3854306202_Q02",
+            "dimension": "Dimension 7 - Interchange Reasoning",
+            "question_text": "Can a passenger transfer between the Red Line and the Yellow Line at 'Cedar Cross'?",
+            "expected_answer_type": "boolean"
+        },
+        {
+            "question_id": "NET_3854306202_Q03",
+            "dimension": "Dimension 8 - Route Existence Detection",
+            "question_text": "Does a valid connected path exist between 'Grand Road' and 'Garden Market' on the metro network?",
+            "expected_answer_type": "boolean"
+        },
+        {
+            "question_id": "NET_3854306202_Q04",
+            "dimension": "Dimension 5 - Connectivity Understanding",
+            "question_text": "Do the Green Line and the Orange Line connect at a shared interchange station?",
+            "expected_answer_type": "boolean"
+        },
+        {
+            "question_id": "NET_3854306202_Q05",
+            "dimension": "Dimension 1 - Basic Visual Recognition",
+            "question_text": "Which metro line serves the station 'Golden Park'?",
+            "expected_answer_type": "string"
+        },
+        {
+            "question_id": "NET_3854306202_Q06",
+            "dimension": "Dimension 4 - Neighbour Identification",
+            "question_text": "Which stations are immediate neighbouring stations directly connected to 'Lake Circle'?",
+            "expected_answer_type": "list"
+        }
+    ]
+}

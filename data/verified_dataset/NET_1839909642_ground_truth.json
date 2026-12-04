@@ -1,0 +1,120 @@
+{
+    "network_id": "NET_1839909642",
+    "seed": 1839909642,
+    "complexity_band": "easy",
+    "image_path": "data\\generated_images\\NET_1839909642.png",
+    "verified_answer_count": 6,
+    "answers": [
+        {
+            "question_id": "NET_1839909642_Q01",
+            "dimension": "Dimension 7 - Interchange Reasoning",
+            "category": "invalid_transfer_trap",
+            "answer_type": "boolean",
+            "ground_truth": false,
+            "supporting_evidence": {
+                "station_name": "Cedar Cross",
+                "station_type": "regular",
+                "actual_routes": [
+                    "Blue Line"
+                ],
+                "queried_other_route": "Green Line"
+            },
+            "verified": true
+        },
+        {
+            "question_id": "NET_1839909642_Q02",
+            "dimension": "Dimension 8 - Route Existence Detection",
+            "category": "route_existence_pair",
+            "answer_type": "boolean",
+            "ground_truth": true,
+            "supporting_evidence": {
+                "origin": "River Cross",
+                "destination": "East Square",
+                "reachable": true
+            },
+            "verified": true
+        },
+        {
+            "question_id": "NET_1839909642_Q03",
+            "dimension": "Dimension 6 - Junction Recognition",
+            "category": "junction_lines_at_station",
+            "answer_type": "list",
+            "ground_truth": [
+                "Blue Line",
+                "Green Line"
+            ],
+            "supporting_evidence": {
+                "station_id": "S001",
+                "station_name": "Maple Colony",
+                "routes": [
+                    "Blue Line",
+                    "Green Line"
+                ]
+            },
+            "verified": true
+        },
+        {
+            "question_id": "NET_1839909642_Q04",
+            "dimension": "Dimension 5 - Connectivity Understanding",
+            "category": "true_interchange_connection",
+            "answer_type": "boolean",
+            "ground_truth": true,
+            "supporting_evidence": {
+                "route_a": "Green Line",
+                "route_b": "Blue Line",
+                "interchange_station": "Maple Colony"
+            },
+            "verified": true
+        },
+        {
+            "question_id": "NET_1839909642_Q05",
+            "dimension": "Dimension 15 - Combined Multi-condition Reasoning",
+            "category": "combined_transfer_and_stop_count",
+            "answer_type": "integer",
+            "ground_truth": 9,
+            "supporting_evidence": {
+                "origin": "North Center",
+                "transfer_station": "Maple Colony",
+                "destination": "Cedar Cross",
+                "start_line": "Green Line",
+                "end_line": "Blue Line",
+                "station_sequence": [
+                    "North Center",
+                    "Crystal Colony",
+                    "Cedar Street",
+                    "West Heights",
+                    "Garden Gardens",
+                    "South Valley",
+                    "Green Valley",
+                    "Maple Colony",
+                    "West Road",
+                    "Cedar Cross"
+                ],
+                "total_segments": 9
+            },
+            "verified": true
+        },
+        {
+            "question_id": "NET_1839909642_Q06",
+            "dimension": "Dimension 3 - Station Counting",
+            "category": "visual_recognition_station_count",
+            "answer_type": "integer",
+            "ground_truth": 7,
+            "supporting_evidence": {
+                "route_id": "R02",
+                "route_name": "Blue Line",
+                "is_loop": false,
+                "ordered_stations": [
+                    "Golden Estate",
+                    "Green Junction",
+                    "West Park",
+                    "Maple Colony",
+                    "West Road",
+                    "Cedar Cross",
+                    "Hill Point"
+                ]
+            },
+            "verified": true
+        }
+    ]
+}

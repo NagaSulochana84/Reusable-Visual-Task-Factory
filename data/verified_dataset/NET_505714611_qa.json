@@ -1,0 +1,120 @@
+{
+    "network_id": "NET_505714611",
+    "network_seed": 505714611,
+    "qa_seed": 706975382,
+    "complexity_band": "medium",
+    "image_filename": "NET_505714611.png",
+    "question_count": 6,
+    "questions": [
+        {
+            "question_id": "NET_505714611_Q01",
+            "dimension": "Dimension 8 - Route Existence Detection",
+            "category": "route_existence_pair",
+            "question_text": "Does a valid connected path exist between 'North Plaza' and 'Metro Bridge' on the metro network?",
+            "answer_type": "boolean",
+            "ground_truth": true,
+            "supporting_evidence": {
+                "origin": "North Plaza",
+                "destination": "Metro Bridge",
+                "reachable": true
+            }
+        },
+        {
+            "question_id": "NET_505714611_Q02",
+            "dimension": "Dimension 5 - Connectivity Understanding",
+            "category": "visual_crossing_trap",
+            "question_text": "At the point on the map where the Blue Line and the Yellow Line visually cross each other, is there an interchange station connecting these two lines where a passenger can transfer?",
+            "answer_type": "boolean",
+            "ground_truth": false,
+            "supporting_evidence": {
+                "route_a": "Blue Line",
+                "route_b": "Yellow Line",
+                "crossing_coordinates": [
+                    703.3,
+                    396.35
+                ],
+                "shared_stations": []
+            }
+        },
+        {
+            "question_id": "NET_505714611_Q03",
+            "dimension": "Dimension 7 - Interchange Reasoning",
+            "category": "valid_interchange_lines",
+            "question_text": "Which metro lines intersect and allow transfers at 'Cedar Circle'?",
+            "answer_type": "list",
+            "ground_truth": [
+                "Blue Line",
+                "Green Line"
+            ],
+            "supporting_evidence": {
+                "station_id": "S001",
+                "station_name": "Cedar Circle",
+                "routes": [
+                    "Blue Line",
+                    "Green Line"
+                ]
+            }
+        },
+        {
+            "question_id": "NET_505714611_Q04",
+            "dimension": "Dimension 6 - Junction Recognition",
+            "category": "junction_lines_at_station",
+            "question_text": "Which metro lines meet at the junction station 'North Harbor'?",
+            "answer_type": "list",
+            "ground_truth": [
+                "Orange Line",
+                "Yellow Line"
+            ],
+            "supporting_evidence": {
+                "station_id": "S005",
+                "station_name": "North Harbor",
+                "routes": [
+                    "Orange Line",
+                    "Yellow Line"
+                ]
+            }
+        },
+        {
+            "question_id": "NET_505714611_Q05",
+            "dimension": "Dimension 9 - Multi-hop Tracing",
+            "category": "multihop_intermediate_stop_count",
+            "question_text": "Following the Green Line directly from 'Cedar Circle' to 'River Harbor' along the shortest segment, how many intermediate stations lie strictly between them?",
+            "answer_type": "integer",
+            "ground_truth": 8,
+            "supporting_evidence": {
+                "route_name": "Green Line",
+                "start_station": "Cedar Circle",
+                "end_station": "River Harbor",
+                "intermediate_stations": [
+                    "North Plaza",
+                    "Grand Valley",
+                    "Hill Nagar",
+                    "Grand Estate",
+                    "Metro Bridge",
+                    "East Harbor",
+                    "Lake Colony",
+                    "Metro Town"
+                ]
+            }
+        },
+        {
+            "question_id": "NET_505714611_Q06",
+            "dimension": "Dimension 13 - Distance Calculation",
+            "category": "shortest_path_pixel_distance",
+            "question_text": "Using the rendered map coordinates, what is the total straight-line segment distance (in pixels, rounded to 1 decimal place) along the shortest station path from 'East Harbor' to 'Hill Nagar'?",
+            "answer_type": "float",
+            "ground_truth": 400.4,
+            "supporting_evidence": {
+                "origin": "East Harbor",
+                "destination": "Hill Nagar",
+                "station_path": [
+                    "East Harbor",
+                    "Metro Bridge",
+                    "Grand Estate",
+                    "Hill Nagar"
+                ],
+                "distance_px": 400.4
+            }
+        }
+    ]
+}

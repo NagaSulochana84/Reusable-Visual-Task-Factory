@@ -1,0 +1,44 @@
+{
+    "network_id": "NET_505978708",
+    "complexity_band": "hard",
+    "image_path": "data\\generated_images\\NET_505978708.png",
+    "question_count": 6,
+    "questions": [
+        {
+            "question_id": "NET_505978708_Q01",
+            "dimension": "Dimension 6 - Junction Recognition",
+            "question_text": "Which metro lines meet at the junction station 'Central Point'?",
+            "expected_answer_type": "list"
+        },
+        {
+            "question_id": "NET_505978708_Q02",
+            "dimension": "Dimension 7 - Interchange Reasoning",
+            "question_text": "Can a passenger transfer between the Red Line and the Yellow Line at 'Green Market'?",
+            "expected_answer_type": "boolean"
+        },
+        {
+            "question_id": "NET_505978708_Q03",
+            "dimension": "Dimension 8 - Route Existence Detection",
+            "question_text": "Does a valid connected path exist between 'Cedar Junction' and 'North Town' on the metro network?",
+            "expected_answer_type": "boolean"
+        },
+        {
+            "question_id": "NET_505978708_Q04",
+            "dimension": "Dimension 5 - Connectivity Understanding",
+            "question_text": "At the point on the map where the Blue Line and the Brown Line visually cross each other, is there an interchange station connecting these two lines where a passenger can transfer?",
+            "expected_answer_type": "boolean"
+        },
+        {
+            "question_id": "NET_505978708_Q05",
+            "dimension": "Dimension 11 - Alternative Route Reasoning",
+            "question_text": "Are there at least two distinct simple alternative routes without repeated stations between 'Green Junction' and 'Garden Market'?",
+            "expected_answer_type": "boolean"
+        },
+        {
+            "question_id": "NET_505978708_Q06",
+            "dimension": "Dimension 9 - Multi-hop Tracing",
+            "question_text": "Following the Green Line directly from 'South Market' to 'Green Bridge' along the shortest segment, how many intermediate stations lie strictly between them?",
+            "expected_answer_type": "integer"
+        }
+    ]
+}

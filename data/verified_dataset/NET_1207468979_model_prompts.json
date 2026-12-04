@@ -1,0 +1,44 @@
+{
+    "network_id": "NET_1207468979",
+    "complexity_band": "medium",
+    "image_path": "data\\generated_images\\NET_1207468979.png",
+    "question_count": 6,
+    "questions": [
+        {
+            "question_id": "NET_1207468979_Q01",
+            "dimension": "Dimension 7 - Interchange Reasoning",
+            "question_text": "Can a passenger transfer between the Purple Line and the Pink Line at 'Metro Valley'?",
+            "expected_answer_type": "boolean"
+        },
+        {
+            "question_id": "NET_1207468979_Q02",
+            "dimension": "Dimension 8 - Route Existence Detection",
+            "question_text": "Does a valid connected path exist between 'West Point' and 'Maple Park' on the metro network?",
+            "expected_answer_type": "boolean"
+        },
+        {
+            "question_id": "NET_1207468979_Q03",
+            "dimension": "Dimension 6 - Junction Recognition",
+            "question_text": "Which metro lines meet at the junction station 'Grand Market'?",
+            "expected_answer_type": "list"
+        },
+        {
+            "question_id": "NET_1207468979_Q04",
+            "dimension": "Dimension 5 - Connectivity Understanding",
+            "question_text": "Do the Red Line and the Pink Line connect at a shared interchange station?",
+            "expected_answer_type": "boolean"
+        },
+        {
+            "question_id": "NET_1207468979_Q05",
+            "dimension": "Dimension 4 - Neighbour Identification",
+            "question_text": "Which stations are immediate neighbouring stations directly connected to 'Grand Market'?",
+            "expected_answer_type": "list"
+        },
+        {
+            "question_id": "NET_1207468979_Q06",
+            "dimension": "Dimension 1 - Basic Visual Recognition",
+            "question_text": "Which metro line serves the station 'Metro Estate'?",
+            "expected_answer_type": "string"
+        }
+    ]
+}

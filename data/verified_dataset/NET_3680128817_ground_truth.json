@@ -1,0 +1,124 @@
+{
+    "network_id": "NET_3680128817",
+    "seed": 3680128817,
+    "complexity_band": "easy",
+    "image_path": "data\\generated_images\\NET_3680128817.png",
+    "verified_answer_count": 6,
+    "answers": [
+        {
+            "question_id": "NET_3680128817_Q01",
+            "dimension": "Dimension 6 - Junction Recognition",
+            "category": "junction_lines_at_station",
+            "answer_type": "list",
+            "ground_truth": [
+                "Blue Line",
+                "Green Line",
+                "Red Line"
+            ],
+            "supporting_evidence": {
+                "station_id": "S001",
+                "station_name": "Park Park",
+                "routes": [
+                    "Blue Line",
+                    "Green Line",
+                    "Red Line"
+                ]
+            },
+            "verified": true
+        },
+        {
+            "question_id": "NET_3680128817_Q02",
+            "dimension": "Dimension 8 - Route Existence Detection",
+            "category": "route_existence_pair",
+            "answer_type": "boolean",
+            "ground_truth": true,
+            "supporting_evidence": {
+                "origin": "Park Plaza",
+                "destination": "Royal Center",
+                "reachable": true
+            },
+            "verified": true
+        },
+        {
+            "question_id": "NET_3680128817_Q03",
+            "dimension": "Dimension 5 - Connectivity Understanding",
+            "category": "true_interchange_connection",
+            "answer_type": "boolean",
+            "ground_truth": true,
+            "supporting_evidence": {
+                "route_a": "Blue Line",
+                "route_b": "Green Line",
+                "interchange_station": "Silver Street"
+            },
+            "verified": true
+        },
+        {
+            "question_id": "NET_3680128817_Q04",
+            "dimension": "Dimension 7 - Interchange Reasoning",
+            "category": "valid_interchange_lines",
+            "answer_type": "list",
+            "ground_truth": [
+                "Blue Line",
+                "Green Line",
+                "Red Line"
+            ],
+            "supporting_evidence": {
+                "station_id": "S001",
+                "station_name": "Park Park",
+                "routes": [
+                    "Blue Line",
+                    "Green Line",
+                    "Red Line"
+                ]
+            },
+            "verified": true
+        },
+        {
+            "question_id": "NET_3680128817_Q05",
+            "dimension": "Dimension 3 - Station Counting",
+            "category": "visual_recognition_station_count",
+            "answer_type": "integer",
+            "ground_truth": 9,
+            "supporting_evidence": {
+                "route_id": "R02",
+                "route_name": "Blue Line",
+                "is_loop": true,
+                "ordered_stations": [
+                    "Lake Bridge",
+                    "Green Park",
+                    "Cedar Junction",
+                    "Silver Street",
+                    "Grand Junction",
+                    "Crystal Plaza",
+                    "Oak Estate",
+                    "Park Park",
+                    "Maple Street"
+                ]
+            },
+            "verified": true
+        },
+        {
+            "question_id": "NET_3680128817_Q06",
+            "dimension": "Dimension 15 - Combined Multi-condition Reasoning",
+            "category": "combined_transfer_and_stop_count",
+            "answer_type": "integer",
+            "ground_truth": 4,
+            "supporting_evidence": {
+                "origin": "Grand Junction",
+                "transfer_station": "Park Park",
+                "destination": "Golden Park",
+                "start_line": "Blue Line",
+                "end_line": "Red Line",
+                "station_sequence": [
+                    "Grand Junction",
+                    "Crystal Plaza",
+                    "Oak Estate",
+                    "Park Park",
+                    "Golden Park"
+                ],
+                "total_segments": 4
+            },
+            "verified": true
+        }
+    ]
+}

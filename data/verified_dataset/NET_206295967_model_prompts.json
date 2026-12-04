@@ -1,0 +1,44 @@
+{
+    "network_id": "NET_206295967",
+    "complexity_band": "easy",
+    "image_path": "data\\generated_images\\NET_206295967.png",
+    "question_count": 6,
+    "questions": [
+        {
+            "question_id": "NET_206295967_Q01",
+            "dimension": "Dimension 6 - Junction Recognition",
+            "question_text": "Which metro lines meet at the junction station 'Metro Colony'?",
+            "expected_answer_type": "list"
+        },
+        {
+            "question_id": "NET_206295967_Q02",
+            "dimension": "Dimension 8 - Route Existence Detection",
+            "question_text": "Does a valid connected path exist between 'Central Town' and 'Hill Bridge' on the metro network?",
+            "expected_answer_type": "boolean"
+        },
+        {
+            "question_id": "NET_206295967_Q03",
+            "dimension": "Dimension 7 - Interchange Reasoning",
+            "question_text": "Which metro lines intersect and allow transfers at 'Royal Point'?",
+            "expected_answer_type": "list"
+        },
+        {
+            "question_id": "NET_206295967_Q04",
+            "dimension": "Dimension 5 - Connectivity Understanding",
+            "question_text": "Do the Red Line and the Orange Line connect at a shared interchange station?",
+            "expected_answer_type": "boolean"
+        },
+        {
+            "question_id": "NET_206295967_Q05",
+            "dimension": "Dimension 1 - Basic Visual Recognition",
+            "question_text": "Which metro line serves the station 'Metro Street'?",
+            "expected_answer_type": "string"
+        },
+        {
+            "question_id": "NET_206295967_Q06",
+            "dimension": "Dimension 10 - Shortest Route Reasoning",
+            "question_text": "What is the minimum number of stops (track segments) on a shortest valid path from 'Crystal Colony' to 'Silver Cross'?",
+            "expected_answer_type": "integer"
+        }
+    ]
+}

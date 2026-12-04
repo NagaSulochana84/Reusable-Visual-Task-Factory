@@ -1,0 +1,44 @@
+{
+    "network_id": "NET_1839909642",
+    "complexity_band": "easy",
+    "image_path": "data\\generated_images\\NET_1839909642.png",
+    "question_count": 6,
+    "questions": [
+        {
+            "question_id": "NET_1839909642_Q01",
+            "dimension": "Dimension 7 - Interchange Reasoning",
+            "question_text": "Can a passenger transfer between the Blue Line and the Green Line at 'Cedar Cross'?",
+            "expected_answer_type": "boolean"
+        },
+        {
+            "question_id": "NET_1839909642_Q02",
+            "dimension": "Dimension 8 - Route Existence Detection",
+            "question_text": "Does a valid connected path exist between 'River Cross' and 'East Square' on the metro network?",
+            "expected_answer_type": "boolean"
+        },
+        {
+            "question_id": "NET_1839909642_Q03",
+            "dimension": "Dimension 6 - Junction Recognition",
+            "question_text": "Which metro lines meet at the junction station 'Maple Colony'?",
+            "expected_answer_type": "list"
+        },
+        {
+            "question_id": "NET_1839909642_Q04",
+            "dimension": "Dimension 5 - Connectivity Understanding",
+            "question_text": "Do the Green Line and the Blue Line connect at a shared interchange station?",
+            "expected_answer_type": "boolean"
+        },
+        {
+            "question_id": "NET_1839909642_Q05",
+            "dimension": "Dimension 15 - Combined Multi-condition Reasoning",
+            "question_text": "A passenger starts at 'North Center' on the Green Line, transfers at 'Maple Colony' onto the Blue Line, and travels to 'Cedar Cross' taking the shortest segment along each line. How many total train stops (segments) does this journey take?",
+            "expected_answer_type": "integer"
+        },
+        {
+            "question_id": "NET_1839909642_Q06",
+            "dimension": "Dimension 3 - Station Counting",
+            "question_text": "How many distinct stations are located along the Blue Line?",
+            "expected_answer_type": "integer"
+        }
+    ]
+}

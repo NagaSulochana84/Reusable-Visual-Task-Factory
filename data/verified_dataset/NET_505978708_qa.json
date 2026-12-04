@@ -1,0 +1,114 @@
+{
+    "network_id": "NET_505978708",
+    "network_seed": 505978708,
+    "qa_seed": 917924532,
+    "complexity_band": "hard",
+    "image_filename": "NET_505978708.png",
+    "question_count": 6,
+    "questions": [
+        {
+            "question_id": "NET_505978708_Q01",
+            "dimension": "Dimension 6 - Junction Recognition",
+            "category": "junction_lines_at_station",
+            "question_text": "Which metro lines meet at the junction station 'Central Point'?",
+            "answer_type": "list",
+            "ground_truth": [
+                "Brown Line",
+                "Red Line"
+            ],
+            "supporting_evidence": {
+                "station_id": "S007",
+                "station_name": "Central Point",
+                "routes": [
+                    "Brown Line",
+                    "Red Line"
+                ]
+            }
+        },
+        {
+            "question_id": "NET_505978708_Q02",
+            "dimension": "Dimension 7 - Interchange Reasoning",
+            "category": "invalid_transfer_trap",
+            "question_text": "Can a passenger transfer between the Red Line and the Yellow Line at 'Green Market'?",
+            "answer_type": "boolean",
+            "ground_truth": false,
+            "supporting_evidence": {
+                "station_name": "Green Market",
+                "station_type": "regular",
+                "actual_routes": [
+                    "Red Line"
+                ],
+                "queried_other_route": "Yellow Line"
+            }
+        },
+        {
+            "question_id": "NET_505978708_Q03",
+            "dimension": "Dimension 8 - Route Existence Detection",
+            "category": "route_existence_pair",
+            "question_text": "Does a valid connected path exist between 'Cedar Junction' and 'North Town' on the metro network?",
+            "answer_type": "boolean",
+            "ground_truth": true,
+            "supporting_evidence": {
+                "origin": "Cedar Junction",
+                "destination": "North Town",
+                "reachable": true
+            }
+        },
+        {
+            "question_id": "NET_505978708_Q04",
+            "dimension": "Dimension 5 - Connectivity Understanding",
+            "category": "visual_crossing_trap",
+            "question_text": "At the point on the map where the Blue Line and the Brown Line visually cross each other, is there an interchange station connecting these two lines where a passenger can transfer?",
+            "answer_type": "boolean",
+            "ground_truth": false,
+            "supporting_evidence": {
+                "route_a": "Blue Line",
+                "route_b": "Brown Line",
+                "crossing_coordinates": [
+                    600.71,
+                    608.48
+                ],
+                "shared_stations": []
+            }
+        },
+        {
+            "question_id": "NET_505978708_Q05",
+            "dimension": "Dimension 11 - Alternative Route Reasoning",
+            "category": "alternative_route_exists",
+            "question_text": "Are there at least two distinct simple alternative routes without repeated stations between 'Green Junction' and 'Garden Market'?",
+            "answer_type": "boolean",
+            "ground_truth": true,
+            "supporting_evidence": {
+                "origin": "Green Junction",
+                "destination": "Garden Market",
+                "sample_paths_found": 2,
+                "has_alternative": true
+            }
+        },
+        {
+            "question_id": "NET_505978708_Q06",
+            "dimension": "Dimension 9 - Multi-hop Tracing",
+            "category": "multihop_intermediate_stop_count",
+            "question_text": "Following the Green Line directly from 'South Market' to 'Green Bridge' along the shortest segment, how many intermediate stations lie strictly between them?",
+            "answer_type": "integer",
+            "ground_truth": 10,
+            "supporting_evidence": {
+                "route_name": "Green Line",
+                "start_station": "South Market",
+                "end_station": "Green Bridge",
+                "intermediate_stations": [
+                    "Metro Park",
+                    "Green Junction",
+                    "Silver Valley",
+                    "North Square",
+                    "Hill Plaza",
+                    "Park Nagar",
+                    "Oak Town",
+                    "Cedar Road",
+                    "Central Heights",
+                    "Hill Square"
+                ]
+            }
+        }
+    ]
+}

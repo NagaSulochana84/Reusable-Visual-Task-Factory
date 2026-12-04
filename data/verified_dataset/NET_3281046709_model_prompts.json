@@ -1,0 +1,44 @@
+{
+    "network_id": "NET_3281046709",
+    "complexity_band": "medium",
+    "image_path": "data\\generated_images\\NET_3281046709.png",
+    "question_count": 6,
+    "questions": [
+        {
+            "question_id": "NET_3281046709_Q01",
+            "dimension": "Dimension 5 - Connectivity Understanding",
+            "question_text": "Do the Blue Line and the Orange Line connect at a shared interchange station?",
+            "expected_answer_type": "boolean"
+        },
+        {
+            "question_id": "NET_3281046709_Q02",
+            "dimension": "Dimension 7 - Interchange Reasoning",
+            "question_text": "Can a passenger transfer between the Yellow Line and the Green Line at 'River Road'?",
+            "expected_answer_type": "boolean"
+        },
+        {
+            "question_id": "NET_3281046709_Q03",
+            "dimension": "Dimension 6 - Junction Recognition",
+            "question_text": "Which metro lines meet at the junction station 'North Market'?",
+            "expected_answer_type": "list"
+        },
+        {
+            "question_id": "NET_3281046709_Q04",
+            "dimension": "Dimension 8 - Route Existence Detection",
+            "question_text": "Is it possible to travel from 'Lake Plaza' to 'Hill Street' using the metro network?",
+            "expected_answer_type": "boolean"
+        },
+        {
+            "question_id": "NET_3281046709_Q05",
+            "dimension": "Dimension 12 - Minimum Interchange Reasoning",
+            "question_text": "Assuming all stations and lines are operating normally, what is the minimum number of line transfers required to travel from 'Hill Harbor' to 'Maple Colony'?",
+            "expected_answer_type": "integer"
+        },
+        {
+            "question_id": "NET_3281046709_Q06",
+            "dimension": "Dimension 10 - Shortest Route Reasoning",
+            "question_text": "What is the minimum number of stops (track segments) on a shortest valid path from 'Park Square' to 'Cedar Circle'?",
+            "expected_answer_type": "integer"
+        }
+    ]
+}

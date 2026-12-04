@@ -1,0 +1,106 @@
+{
+    "network_id": "NET_206295967",
+    "seed": 206295967,
+    "complexity_band": "easy",
+    "image_path": "data\\generated_images\\NET_206295967.png",
+    "verified_answer_count": 6,
+    "answers": [
+        {
+            "question_id": "NET_206295967_Q01",
+            "dimension": "Dimension 6 - Junction Recognition",
+            "category": "junction_lines_at_station",
+            "answer_type": "list",
+            "ground_truth": [
+                "Orange Line",
+                "Red Line"
+            ],
+            "supporting_evidence": {
+                "station_id": "S001",
+                "station_name": "Metro Colony",
+                "routes": [
+                    "Orange Line",
+                    "Red Line"
+                ]
+            },
+            "verified": true
+        },
+        {
+            "question_id": "NET_206295967_Q02",
+            "dimension": "Dimension 8 - Route Existence Detection",
+            "category": "route_existence_pair",
+            "answer_type": "boolean",
+            "ground_truth": true,
+            "supporting_evidence": {
+                "origin": "Central Town",
+                "destination": "Hill Bridge",
+                "reachable": true
+            },
+            "verified": true
+        },
+        {
+            "question_id": "NET_206295967_Q03",
+            "dimension": "Dimension 7 - Interchange Reasoning",
+            "category": "valid_interchange_lines",
+            "answer_type": "list",
+            "ground_truth": [
+                "Green Line",
+                "Yellow Line"
+            ],
+            "supporting_evidence": {
+                "station_id": "S002",
+                "station_name": "Royal Point",
+                "routes": [
+                    "Green Line",
+                    "Yellow Line"
+                ]
+            },
+            "verified": true
+        },
+        {
+            "question_id": "NET_206295967_Q04",
+            "dimension": "Dimension 5 - Connectivity Understanding",
+            "category": "true_interchange_connection",
+            "answer_type": "boolean",
+            "ground_truth": true,
+            "supporting_evidence": {
+                "route_a": "Red Line",
+                "route_b": "Orange Line",
+                "interchange_station": "Metro Colony"
+            },
+            "verified": true
+        },
+        {
+            "question_id": "NET_206295967_Q05",
+            "dimension": "Dimension 1 - Basic Visual Recognition",
+            "category": "visual_recognition_line_identification",
+            "answer_type": "string",
+            "ground_truth": "Green Line",
+            "supporting_evidence": {
+                "station_id": "S012",
+                "station_name": "Metro Street",
+                "route_id": "R03"
+            },
+            "verified": true
+        },
+        {
+            "question_id": "NET_206295967_Q06",
+            "dimension": "Dimension 10 - Shortest Route Reasoning",
+            "category": "shortest_route_min_stops",
+            "answer_type": "integer",
+            "ground_truth": 4,
+            "supporting_evidence": {
+                "origin": "Crystal Colony",
+                "destination": "Silver Cross",
+                "shortest_station_path": [
+                    "Crystal Colony",
+                    "Crystal Point",
+                    "Royal Point",
+                    "Oak Town",
+                    "Silver Cross"
+                ],
+                "min_stops": 4
+            },
+            "verified": true
+        }
+    ]
+}

@@ -1,0 +1,114 @@
+{
+    "network_id": "NET_3533777766",
+    "seed": 3533777766,
+    "complexity_band": "medium",
+    "image_path": "data\\generated_images\\NET_3533777766.png",
+    "verified_answer_count": 6,
+    "answers": [
+        {
+            "question_id": "NET_3533777766_Q01",
+            "dimension": "Dimension 5 - Connectivity Understanding",
+            "category": "visual_crossing_trap",
+            "answer_type": "boolean",
+            "ground_truth": false,
+            "supporting_evidence": {
+                "route_a": "Blue Line",
+                "route_b": "Yellow Line",
+                "crossing_coordinates": [
+                    330.44,
+                    301.08
+                ],
+                "shared_stations": []
+            },
+            "verified": true
+        },
+        {
+            "question_id": "NET_3533777766_Q02",
+            "dimension": "Dimension 6 - Junction Recognition",
+            "category": "junction_lines_at_station",
+            "answer_type": "list",
+            "ground_truth": [
+                "Green Line",
+                "Orange Line",
+                "Red Line"
+            ],
+            "supporting_evidence": {
+                "station_id": "S006",
+                "station_name": "Garden Point",
+                "routes": [
+                    "Green Line",
+                    "Orange Line",
+                    "Red Line"
+                ]
+            },
+            "verified": true
+        },
+        {
+            "question_id": "NET_3533777766_Q03",
+            "dimension": "Dimension 7 - Interchange Reasoning",
+            "category": "valid_interchange_lines",
+            "answer_type": "list",
+            "ground_truth": [
+                "Blue Line",
+                "Purple Line"
+            ],
+            "supporting_evidence": {
+                "station_id": "S009",
+                "station_name": "Oak Center",
+                "routes": [
+                    "Blue Line",
+                    "Purple Line"
+                ]
+            },
+            "verified": true
+        },
+        {
+            "question_id": "NET_3533777766_Q04",
+            "dimension": "Dimension 8 - Route Existence Detection",
+            "category": "route_existence_pair",
+            "answer_type": "boolean",
+            "ground_truth": true,
+            "supporting_evidence": {
+                "origin": "West Bridge",
+                "destination": "Garden Cross",
+                "reachable": true
+            },
+            "verified": true
+        },
+        {
+            "question_id": "NET_3533777766_Q05",
+            "dimension": "Dimension 12 - Minimum Interchange Reasoning",
+            "category": "alternative_routes_and_transfers",
+            "answer_type": "integer",
+            "ground_truth": 1,
+            "supporting_evidence": {
+                "origin": "Green Colony",
+                "destination": "West Bridge",
+                "optimal_station_path": [
+                    "Green Colony",
+                    "Oak Center",
+                    "West Bridge"
+                ],
+                "routes_used": [
+                    "Purple Line",
+                    "Blue Line"
+                ],
+                "total_stops": 2
+            },
+            "verified": true
+        },
+        {
+            "question_id": "NET_3533777766_Q06",
+            "dimension": "Dimension 1 - Basic Visual Recognition",
+            "category": "visual_recognition_line_identification",
+            "answer_type": "string",
+            "ground_truth": "Green Line",
+            "supporting_evidence": {
+                "station_id": "S019",
+                "station_name": "Grand Plaza",
+                "route_id": "R03"
+            },
+            "verified": true
+        }
+    ]
+}

@@ -1,0 +1,113 @@
+{
+    "network_id": "NET_3968565882",
+    "network_seed": 3968565882,
+    "qa_seed": 496876052,
+    "complexity_band": "hard",
+    "image_filename": "NET_3968565882.png",
+    "question_count": 6,
+    "questions": [
+        {
+            "question_id": "NET_3968565882_Q01",
+            "dimension": "Dimension 6 - Junction Recognition",
+            "category": "junction_lines_at_station",
+            "question_text": "Which metro lines meet at the junction station 'South Estate'?",
+            "answer_type": "list",
+            "ground_truth": [
+                "Blue Line",
+                "Green Line",
+                "Red Line"
+            ],
+            "supporting_evidence": {
+                "station_id": "S001",
+                "station_name": "South Estate",
+                "routes": [
+                    "Blue Line",
+                    "Green Line",
+                    "Red Line"
+                ]
+            }
+        },
+        {
+            "question_id": "NET_3968565882_Q02",
+            "dimension": "Dimension 7 - Interchange Reasoning",
+            "category": "valid_interchange_lines",
+            "question_text": "Which metro lines intersect and allow transfers at 'Cedar Street'?",
+            "answer_type": "list",
+            "ground_truth": [
+                "Brown Line",
+                "Purple Line"
+            ],
+            "supporting_evidence": {
+                "station_id": "S002",
+                "station_name": "Cedar Street",
+                "routes": [
+                    "Brown Line",
+                    "Purple Line"
+                ]
+            }
+        },
+        {
+            "question_id": "NET_3968565882_Q03",
+            "dimension": "Dimension 5 - Connectivity Understanding",
+            "category": "true_interchange_connection",
+            "question_text": "Do the Green Line and the Blue Line connect at a shared interchange station?",
+            "answer_type": "boolean",
+            "ground_truth": true,
+            "supporting_evidence": {
+                "route_a": "Green Line",
+                "route_b": "Blue Line",
+                "interchange_station": "South Estate"
+            }
+        },
+        {
+            "question_id": "NET_3968565882_Q04",
+            "dimension": "Dimension 8 - Route Existence Detection",
+            "category": "route_existence_pair",
+            "question_text": "Does a valid connected path exist between 'South Estate' and 'Park Road' on the metro network?",
+            "answer_type": "boolean",
+            "ground_truth": true,
+            "supporting_evidence": {
+                "origin": "South Estate",
+                "destination": "Park Road",
+                "reachable": true
+            }
+        },
+        {
+            "question_id": "NET_3968565882_Q05",
+            "dimension": "Dimension 11 - Alternative Route Reasoning",
+            "category": "alternative_route_exists",
+            "question_text": "Are there at least two distinct simple alternative routes without repeated stations between 'Lake Harbor' and 'Central Junction'?",
+            "answer_type": "boolean",
+            "ground_truth": false,
+            "supporting_evidence": {
+                "origin": "Lake Harbor",
+                "destination": "Central Junction",
+                "sample_paths_found": 0,
+                "has_alternative": false
+            }
+        },
+        {
+            "question_id": "NET_3968565882_Q06",
+            "dimension": "Dimension 15 - Combined Multi-condition Reasoning",
+            "category": "combined_transfer_and_stop_count",
+            "question_text": "A passenger starts at 'South Square' on the Red Line, transfers at 'Oak Colony' onto the Orange Line, and travels to 'South Plaza' taking the shortest segment along each line. How many total train stops (segments) does this journey take?",
+            "answer_type": "integer",
+            "ground_truth": 4,
+            "supporting_evidence": {
+                "origin": "South Square",
+                "transfer_station": "Oak Colony",
+                "destination": "South Plaza",
+                "start_line": "Red Line",
+                "end_line": "Orange Line",
+                "station_sequence": [
+                    "South Square",
+                    "Cedar Valley",
+                    "Oak Colony",
+                    "River Valley",
+                    "South Plaza"
+                ],
+                "total_segments": 4
+            }
+        }
+    ]
+}

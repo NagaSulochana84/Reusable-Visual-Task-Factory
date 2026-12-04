@@ -1,0 +1,114 @@
+{
+    "network_id": "NET_1365244689",
+    "seed": 1365244689,
+    "complexity_band": "hard",
+    "image_path": "data\\generated_images\\NET_1365244689.png",
+    "verified_answer_count": 6,
+    "answers": [
+        {
+            "question_id": "NET_1365244689_Q01",
+            "dimension": "Dimension 7 - Interchange Reasoning",
+            "category": "invalid_transfer_trap",
+            "answer_type": "boolean",
+            "ground_truth": false,
+            "supporting_evidence": {
+                "station_name": "Silver Street",
+                "station_type": "regular",
+                "actual_routes": [
+                    "Orange Line"
+                ],
+                "queried_other_route": "Yellow Line"
+            },
+            "verified": true
+        },
+        {
+            "question_id": "NET_1365244689_Q02",
+            "dimension": "Dimension 5 - Connectivity Understanding",
+            "category": "true_interchange_connection",
+            "answer_type": "boolean",
+            "ground_truth": true,
+            "supporting_evidence": {
+                "route_a": "Green Line",
+                "route_b": "Cyan Line",
+                "interchange_station": "Green Road"
+            },
+            "verified": true
+        },
+        {
+            "question_id": "NET_1365244689_Q03",
+            "dimension": "Dimension 8 - Route Existence Detection",
+            "category": "unreachable_isolated_station",
+            "answer_type": "boolean",
+            "ground_truth": false,
+            "supporting_evidence": {
+                "origin": "Green Road",
+                "destination": "Maple Circle",
+                "reason": "Destination is an isolated station with no track connections."
+            },
+            "verified": true
+        },
+        {
+            "question_id": "NET_1365244689_Q04",
+            "dimension": "Dimension 6 - Junction Recognition",
+            "category": "junction_lines_at_station",
+            "answer_type": "list",
+            "ground_truth": [
+                "Brown Line",
+                "Pink Line"
+            ],
+            "supporting_evidence": {
+                "station_id": "S001",
+                "station_name": "West Estate",
+                "routes": [
+                    "Brown Line",
+                    "Pink Line"
+                ]
+            },
+            "verified": true
+        },
+        {
+            "question_id": "NET_1365244689_Q05",
+            "dimension": "Dimension 3 - Station Counting",
+            "category": "visual_recognition_station_count",
+            "answer_type": "integer",
+            "ground_truth": 8,
+            "supporting_evidence": {
+                "route_id": "R07",
+                "route_name": "Pink Line",
+                "is_loop": true,
+                "ordered_stations": [
+                    "North Town",
+                    "Grand Gardens",
+                    "Cedar Town",
+                    "West Estate",
+                    "West Colony",
+                    "West Park",
+                    "Silver Cross",
+                    "Lake Valley"
+                ]
+            },
+            "verified": true
+        },
+        {
+            "question_id": "NET_1365244689_Q06",
+            "dimension": "Dimension 14 - Restricted-route Reasoning",
+            "category": "global_isolated_stations",
+            "answer_type": "list",
+            "ground_truth": [
+                "Green Park",
+                "Maple Circle"
+            ],
+            "supporting_evidence": {
+                "isolated_station_ids": [
+                    "S072",
+                    "S073"
+                ],
+                "isolated_station_names": [
+                    "Green Park",
+                    "Maple Circle"
+                ]
+            },
+            "verified": true
+        }
+    ]
+}

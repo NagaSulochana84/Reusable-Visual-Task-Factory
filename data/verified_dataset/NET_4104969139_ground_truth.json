@@ -1,0 +1,116 @@
+{
+    "network_id": "NET_4104969139",
+    "seed": 4104969139,
+    "complexity_band": "hard",
+    "image_path": "data\\generated_images\\NET_4104969139.png",
+    "verified_answer_count": 6,
+    "answers": [
+        {
+            "question_id": "NET_4104969139_Q01",
+            "dimension": "Dimension 5 - Connectivity Understanding",
+            "category": "true_interchange_connection",
+            "answer_type": "boolean",
+            "ground_truth": true,
+            "supporting_evidence": {
+                "route_a": "Cyan Line",
+                "route_b": "Blue Line",
+                "interchange_station": "East Circle"
+            },
+            "verified": true
+        },
+        {
+            "question_id": "NET_4104969139_Q02",
+            "dimension": "Dimension 7 - Interchange Reasoning",
+            "category": "valid_interchange_lines",
+            "answer_type": "list",
+            "ground_truth": [
+                "Blue Line",
+                "Green Line"
+            ],
+            "supporting_evidence": {
+                "station_id": "S010",
+                "station_name": "Park Road",
+                "routes": [
+                    "Blue Line",
+                    "Green Line"
+                ]
+            },
+            "verified": true
+        },
+        {
+            "question_id": "NET_4104969139_Q03",
+            "dimension": "Dimension 6 - Junction Recognition",
+            "category": "junction_lines_at_station",
+            "answer_type": "list",
+            "ground_truth": [
+                "Cyan Line",
+                "Red Line"
+            ],
+            "supporting_evidence": {
+                "station_id": "S006",
+                "station_name": "Green Valley",
+                "routes": [
+                    "Cyan Line",
+                    "Red Line"
+                ]
+            },
+            "verified": true
+        },
+        {
+            "question_id": "NET_4104969139_Q04",
+            "dimension": "Dimension 8 - Route Existence Detection",
+            "category": "unreachable_isolated_station",
+            "answer_type": "boolean",
+            "ground_truth": false,
+            "supporting_evidence": {
+                "origin": "North Road",
+                "destination": "Silver Valley",
+                "reason": "Destination is an isolated station with no track connections."
+            },
+            "verified": true
+        },
+        {
+            "question_id": "NET_4104969139_Q05",
+            "dimension": "Dimension 12 - Minimum Interchange Reasoning",
+            "category": "alternative_routes_and_transfers",
+            "answer_type": "integer",
+            "ground_truth": 2,
+            "supporting_evidence": {
+                "origin": "Silver Junction",
+                "destination": "Silver Point",
+                "optimal_station_path": [
+                    "Silver Junction",
+                    "Park Street",
+                    "Maple Point",
+                    "East Plaza",
+                    "Oak Bridge",
+                    "East Circle",
+                    "River Park",
+                    "Park Road",
+                    "Crystal Square",
+                    "Silver Point"
+                ],
+                "routes_used": [
+                    "Red Line",
+                    "Blue Line",
+                    "Green Line"
+                ],
+                "total_stops": 9
+            },
+            "verified": true
+        },
+        {
+            "question_id": "NET_4104969139_Q06",
+            "dimension": "Dimension 1 - Basic Visual Recognition",
+            "category": "visual_recognition_line_identification",
+            "answer_type": "string",
+            "ground_truth": "Pink Line",
+            "supporting_evidence": {
+                "station_id": "S039",
+                "station_name": "East Street",
+                "route_id": "R07"
+            },
+            "verified": true
+        }
+    ]
+}

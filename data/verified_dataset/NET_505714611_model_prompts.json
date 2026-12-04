@@ -1,0 +1,44 @@
+{
+    "network_id": "NET_505714611",
+    "complexity_band": "medium",
+    "image_path": "data\\generated_images\\NET_505714611.png",
+    "question_count": 6,
+    "questions": [
+        {
+            "question_id": "NET_505714611_Q01",
+            "dimension": "Dimension 8 - Route Existence Detection",
+            "question_text": "Does a valid connected path exist between 'North Plaza' and 'Metro Bridge' on the metro network?",
+            "expected_answer_type": "boolean"
+        },
+        {
+            "question_id": "NET_505714611_Q02",
+            "dimension": "Dimension 5 - Connectivity Understanding",
+            "question_text": "At the point on the map where the Blue Line and the Yellow Line visually cross each other, is there an interchange station connecting these two lines where a passenger can transfer?",
+            "expected_answer_type": "boolean"
+        },
+        {
+            "question_id": "NET_505714611_Q03",
+            "dimension": "Dimension 7 - Interchange Reasoning",
+            "question_text": "Which metro lines intersect and allow transfers at 'Cedar Circle'?",
+            "expected_answer_type": "list"
+        },
+        {
+            "question_id": "NET_505714611_Q04",
+            "dimension": "Dimension 6 - Junction Recognition",
+            "question_text": "Which metro lines meet at the junction station 'North Harbor'?",
+            "expected_answer_type": "list"
+        },
+        {
+            "question_id": "NET_505714611_Q05",
+            "dimension": "Dimension 9 - Multi-hop Tracing",
+            "question_text": "Following the Green Line directly from 'Cedar Circle' to 'River Harbor' along the shortest segment, how many intermediate stations lie strictly between them?",
+            "expected_answer_type": "integer"
+        },
+        {
+            "question_id": "NET_505714611_Q06",
+            "dimension": "Dimension 13 - Distance Calculation",
+            "question_text": "Using the rendered map coordinates, what is the total straight-line segment distance (in pixels, rounded to 1 decimal place) along the shortest station path from 'East Harbor' to 'Hill Nagar'?",
+            "expected_answer_type": "float"
+        }
+    ]
+}

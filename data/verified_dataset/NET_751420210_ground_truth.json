@@ -1,0 +1,119 @@
+{
+    "network_id": "NET_751420210",
+    "seed": 751420210,
+    "complexity_band": "easy",
+    "image_path": "data\\generated_images\\NET_751420210.png",
+    "verified_answer_count": 6,
+    "answers": [
+        {
+            "question_id": "NET_751420210_Q01",
+            "dimension": "Dimension 7 - Interchange Reasoning",
+            "category": "valid_interchange_lines",
+            "answer_type": "list",
+            "ground_truth": [
+                "Blue Line",
+                "Orange Line",
+                "Red Line"
+            ],
+            "supporting_evidence": {
+                "station_id": "S001",
+                "station_name": "Crystal Plaza",
+                "routes": [
+                    "Blue Line",
+                    "Orange Line",
+                    "Red Line"
+                ]
+            },
+            "verified": true
+        },
+        {
+            "question_id": "NET_751420210_Q02",
+            "dimension": "Dimension 8 - Route Existence Detection",
+            "category": "route_existence_pair",
+            "answer_type": "boolean",
+            "ground_truth": true,
+            "supporting_evidence": {
+                "origin": "North Nagar",
+                "destination": "West Estate",
+                "reachable": true
+            },
+            "verified": true
+        },
+        {
+            "question_id": "NET_751420210_Q03",
+            "dimension": "Dimension 5 - Connectivity Understanding",
+            "category": "true_interchange_connection",
+            "answer_type": "boolean",
+            "ground_truth": true,
+            "supporting_evidence": {
+                "route_a": "Orange Line",
+                "route_b": "Blue Line",
+                "interchange_station": "Garden Town"
+            },
+            "verified": true
+        },
+        {
+            "question_id": "NET_751420210_Q04",
+            "dimension": "Dimension 6 - Junction Recognition",
+            "category": "junction_lines_at_station",
+            "answer_type": "list",
+            "ground_truth": [
+                "Blue Line",
+                "Orange Line"
+            ],
+            "supporting_evidence": {
+                "station_id": "S005",
+                "station_name": "Garden Town",
+                "routes": [
+                    "Blue Line",
+                    "Orange Line"
+                ]
+            },
+            "verified": true
+        },
+        {
+            "question_id": "NET_751420210_Q05",
+            "dimension": "Dimension 15 - Combined Multi-condition Reasoning",
+            "category": "combined_transfer_and_stop_count",
+            "answer_type": "integer",
+            "ground_truth": 6,
+            "supporting_evidence": {
+                "origin": "Royal Point",
+                "transfer_station": "Crystal Plaza",
+                "destination": "Park Colony",
+                "start_line": "Orange Line",
+                "end_line": "Red Line",
+                "station_sequence": [
+                    "Royal Point",
+                    "Garden Town",
+                    "Green Cross",
+                    "West Estate",
+                    "Crystal Plaza",
+                    "Cedar Circle",
+                    "Park Colony"
+                ],
+                "total_segments": 6
+            },
+            "verified": true
+        },
+        {
+            "question_id": "NET_751420210_Q06",
+            "dimension": "Dimension 4 - Neighbour Identification",
+            "category": "neighbour_identification_list",
+            "answer_type": "list",
+            "ground_truth": [
+                "Crystal Plaza",
+                "Garden Town"
+            ],
+            "supporting_evidence": {
+                "station_id": "S026",
+                "station_name": "Oak Market",
+                "neighbours": [
+                    "Crystal Plaza",
+                    "Garden Town"
+                ]
+            },
+            "verified": true
+        }
+    ]
+}

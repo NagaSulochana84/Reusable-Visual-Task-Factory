@@ -1,0 +1,97 @@
+{
+    "network_id": "NET_997296783",
+    "seed": 997296783,
+    "complexity_band": "easy",
+    "image_path": "data\\generated_images\\NET_997296783.png",
+    "verified_answer_count": 6,
+    "answers": [
+        {
+            "question_id": "NET_997296783_Q01",
+            "dimension": "Dimension 5 - Connectivity Understanding",
+            "category": "true_interchange_connection",
+            "answer_type": "boolean",
+            "ground_truth": true,
+            "supporting_evidence": {
+                "route_a": "Red Line",
+                "route_b": "Green Line",
+                "interchange_station": "Hill Harbor"
+            },
+            "verified": true
+        },
+        {
+            "question_id": "NET_997296783_Q02",
+            "dimension": "Dimension 6 - Junction Recognition",
+            "category": "junction_lines_at_station",
+            "answer_type": "list",
+            "ground_truth": [
+                "Green Line",
+                "Red Line"
+            ],
+            "supporting_evidence": {
+                "station_id": "S001",
+                "station_name": "Hill Harbor",
+                "routes": [
+                    "Green Line",
+                    "Red Line"
+                ]
+            },
+            "verified": true
+        },
+        {
+            "question_id": "NET_997296783_Q03",
+            "dimension": "Dimension 7 - Interchange Reasoning",
+            "category": "invalid_transfer_trap",
+            "answer_type": "boolean",
+            "ground_truth": false,
+            "supporting_evidence": {
+                "station_name": "Metro Point",
+                "station_type": "regular",
+                "actual_routes": [
+                    "Blue Line"
+                ],
+                "queried_other_route": "Red Line"
+            },
+            "verified": true
+        },
+        {
+            "question_id": "NET_997296783_Q04",
+            "dimension": "Dimension 8 - Route Existence Detection",
+            "category": "route_existence_pair",
+            "answer_type": "boolean",
+            "ground_truth": false,
+            "supporting_evidence": {
+                "origin": "Golden Market",
+                "destination": "Cedar Circle",
+                "reachable": false
+            },
+            "verified": true
+        },
+        {
+            "question_id": "NET_997296783_Q05",
+            "dimension": "Dimension 1 - Basic Visual Recognition",
+            "category": "visual_recognition_line_identification",
+            "answer_type": "string",
+            "ground_truth": "Blue Line",
+            "supporting_evidence": {
+                "station_id": "S018",
+                "station_name": "Crystal Circle",
+                "route_id": "R02"
+            },
+            "verified": true
+        },
+        {
+            "question_id": "NET_997296783_Q06",
+            "dimension": "Dimension 11 - Alternative Route Reasoning",
+            "category": "alternative_route_exists",
+            "answer_type": "boolean",
+            "ground_truth": false,
+            "supporting_evidence": {
+                "origin": "Golden Market",
+                "destination": "Central Circle",
+                "sample_paths_found": 1,
+                "has_alternative": false
+            },
+            "verified": true
+        }
+    ]
+}

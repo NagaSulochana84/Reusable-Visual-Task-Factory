@@ -1,0 +1,44 @@
+{
+    "network_id": "NET_1613710342",
+    "complexity_band": "medium",
+    "image_path": "data\\generated_images\\NET_1613710342.png",
+    "question_count": 6,
+    "questions": [
+        {
+            "question_id": "NET_1613710342_Q01",
+            "dimension": "Dimension 7 - Interchange Reasoning",
+            "question_text": "Which metro lines intersect and allow transfers at 'Lake Plaza'?",
+            "expected_answer_type": "list"
+        },
+        {
+            "question_id": "NET_1613710342_Q02",
+            "dimension": "Dimension 8 - Route Existence Detection",
+            "question_text": "Does a valid connected path exist between 'Golden Bridge' and 'Crystal Nagar' on the metro network?",
+            "expected_answer_type": "boolean"
+        },
+        {
+            "question_id": "NET_1613710342_Q03",
+            "dimension": "Dimension 5 - Connectivity Understanding",
+            "question_text": "At the point on the map where the Yellow Line and the Purple Line visually cross each other, is there an interchange station connecting these two lines where a passenger can transfer?",
+            "expected_answer_type": "boolean"
+        },
+        {
+            "question_id": "NET_1613710342_Q04",
+            "dimension": "Dimension 6 - Junction Recognition",
+            "question_text": "Which metro lines meet at the junction station 'Golden Square'?",
+            "expected_answer_type": "list"
+        },
+        {
+            "question_id": "NET_1613710342_Q05",
+            "dimension": "Dimension 14 - Restricted-route Reasoning",
+            "question_text": "Suppose 'North Square' station is temporarily closed and trains cannot pass through it. Can a passenger still travel between 'Hill Park' and 'Garden Center' using an alternative path?",
+            "expected_answer_type": "boolean"
+        },
+        {
+            "question_id": "NET_1613710342_Q06",
+            "dimension": "Dimension 4 - Neighbour Identification",
+            "question_text": "Which stations are immediate neighbouring stations directly connected to 'Hill Park'?",
+            "expected_answer_type": "list"
+        }
+    ]
+}

@@ -1,0 +1,44 @@
+{
+    "network_id": "NET_3806597328",
+    "complexity_band": "hard",
+    "image_path": "data\\generated_images\\NET_3806597328.png",
+    "question_count": 6,
+    "questions": [
+        {
+            "question_id": "NET_3806597328_Q01",
+            "dimension": "Dimension 5 - Connectivity Understanding",
+            "question_text": "At the point on the map where the Red Line and the Orange Line visually cross each other, is there an interchange station connecting these two lines where a passenger can transfer?",
+            "expected_answer_type": "boolean"
+        },
+        {
+            "question_id": "NET_3806597328_Q02",
+            "dimension": "Dimension 6 - Junction Recognition",
+            "question_text": "Which metro lines meet at the junction station 'Central Nagar'?",
+            "expected_answer_type": "list"
+        },
+        {
+            "question_id": "NET_3806597328_Q03",
+            "dimension": "Dimension 8 - Route Existence Detection",
+            "question_text": "Does a valid connected path exist between 'Park Gardens' and 'Park Colony' on the metro network?",
+            "expected_answer_type": "boolean"
+        },
+        {
+            "question_id": "NET_3806597328_Q04",
+            "dimension": "Dimension 7 - Interchange Reasoning",
+            "question_text": "Which metro lines intersect and allow transfers at 'East Valley'?",
+            "expected_answer_type": "list"
+        },
+        {
+            "question_id": "NET_3806597328_Q05",
+            "dimension": "Dimension 12 - Minimum Interchange Reasoning",
+            "question_text": "Assuming all stations and lines are operating normally, what is the minimum number of line transfers required to travel from 'Garden Plaza' to 'East Market'?",
+            "expected_answer_type": "integer"
+        },
+        {
+            "question_id": "NET_3806597328_Q06",
+            "dimension": "Dimension 3 - Station Counting",
+            "question_text": "How many distinct stations are located along the Blue Line?",
+            "expected_answer_type": "integer"
+        }
+    ]
+}

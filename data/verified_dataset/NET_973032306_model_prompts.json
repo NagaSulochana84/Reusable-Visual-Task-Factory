@@ -1,0 +1,44 @@
+{
+    "network_id": "NET_973032306",
+    "complexity_band": "medium",
+    "image_path": "data\\generated_images\\NET_973032306.png",
+    "question_count": 6,
+    "questions": [
+        {
+            "question_id": "NET_973032306_Q01",
+            "dimension": "Dimension 7 - Interchange Reasoning",
+            "question_text": "Which metro lines intersect and allow transfers at 'Lake Circle'?",
+            "expected_answer_type": "list"
+        },
+        {
+            "question_id": "NET_973032306_Q02",
+            "dimension": "Dimension 6 - Junction Recognition",
+            "question_text": "Which metro lines meet at the junction station 'Oak Road'?",
+            "expected_answer_type": "list"
+        },
+        {
+            "question_id": "NET_973032306_Q03",
+            "dimension": "Dimension 5 - Connectivity Understanding",
+            "question_text": "Do the Red Line and the Green Line connect at a shared interchange station?",
+            "expected_answer_type": "boolean"
+        },
+        {
+            "question_id": "NET_973032306_Q04",
+            "dimension": "Dimension 8 - Route Existence Detection",
+            "question_text": "Does a valid connected path exist between 'Oak Bridge' and 'South Nagar' on the metro network?",
+            "expected_answer_type": "boolean"
+        },
+        {
+            "question_id": "NET_973032306_Q05",
+            "dimension": "Dimension 2 - Line Identification",
+            "question_text": "Does 'River Junction' lie along the Green Line?",
+            "expected_answer_type": "boolean"
+        },
+        {
+            "question_id": "NET_973032306_Q06",
+            "dimension": "Dimension 10 - Shortest Route Reasoning",
+            "question_text": "What is the minimum number of stops (track segments) on a shortest valid path from 'Lake Circle' to 'Crystal Point'?",
+            "expected_answer_type": "integer"
+        }
+    ]
+}

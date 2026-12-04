@@ -1,0 +1,44 @@
+{
+    "network_id": "NET_430409172",
+    "complexity_band": "hard",
+    "image_path": "data\\generated_images\\NET_430409172.png",
+    "question_count": 6,
+    "questions": [
+        {
+            "question_id": "NET_430409172_Q01",
+            "dimension": "Dimension 5 - Connectivity Understanding",
+            "question_text": "Do the Green Line and the Orange Line connect at a shared interchange station?",
+            "expected_answer_type": "boolean"
+        },
+        {
+            "question_id": "NET_430409172_Q02",
+            "dimension": "Dimension 6 - Junction Recognition",
+            "question_text": "Which metro lines meet at the junction station 'Lake Gardens'?",
+            "expected_answer_type": "list"
+        },
+        {
+            "question_id": "NET_430409172_Q03",
+            "dimension": "Dimension 8 - Route Existence Detection",
+            "question_text": "Does a valid connected path exist between 'Garden Plaza' and 'South Valley' on the metro network?",
+            "expected_answer_type": "boolean"
+        },
+        {
+            "question_id": "NET_430409172_Q04",
+            "dimension": "Dimension 7 - Interchange Reasoning",
+            "question_text": "Can a passenger transfer between the Purple Line and the Blue Line at 'South Plaza'?",
+            "expected_answer_type": "boolean"
+        },
+        {
+            "question_id": "NET_430409172_Q05",
+            "dimension": "Dimension 13 - Distance Calculation",
+            "question_text": "Using the rendered map coordinates, what is the total straight-line segment distance (in pixels, rounded to 1 decimal place) along the shortest station path from 'Silver Heights' to 'Oak Gardens'?",
+            "expected_answer_type": "float"
+        },
+        {
+            "question_id": "NET_430409172_Q06",
+            "dimension": "Dimension 2 - Line Identification",
+            "question_text": "Does 'Oak Gardens' lie along the Pink Line?",
+            "expected_answer_type": "boolean"
+        }
+    ]
+}

@@ -1,0 +1,110 @@
+{
+    "network_id": "NET_4072119823",
+    "network_seed": 4072119823,
+    "qa_seed": 971741580,
+    "complexity_band": "medium",
+    "image_filename": "NET_4072119823.png",
+    "question_count": 6,
+    "questions": [
+        {
+            "question_id": "NET_4072119823_Q01",
+            "dimension": "Dimension 8 - Route Existence Detection",
+            "category": "route_existence_pair",
+            "question_text": "Does a valid connected path exist between 'East Market' and 'Hill Market' on the metro network?",
+            "answer_type": "boolean",
+            "ground_truth": false,
+            "supporting_evidence": {
+                "origin": "East Market",
+                "destination": "Hill Market",
+                "reachable": false
+            }
+        },
+        {
+            "question_id": "NET_4072119823_Q02",
+            "dimension": "Dimension 5 - Connectivity Understanding",
+            "category": "true_interchange_connection",
+            "question_text": "Do the Orange Line and the Green Line connect at a shared interchange station?",
+            "answer_type": "boolean",
+            "ground_truth": true,
+            "supporting_evidence": {
+                "route_a": "Orange Line",
+                "route_b": "Green Line",
+                "interchange_station": "Lake Bridge"
+            }
+        },
+        {
+            "question_id": "NET_4072119823_Q03",
+            "dimension": "Dimension 7 - Interchange Reasoning",
+            "category": "valid_interchange_lines",
+            "question_text": "Which metro lines intersect and allow transfers at 'Maple Road'?",
+            "answer_type": "list",
+            "ground_truth": [
+                "Red Line",
+                "Yellow Line"
+            ],
+            "supporting_evidence": {
+                "station_id": "S003",
+                "station_name": "Maple Road",
+                "routes": [
+                    "Red Line",
+                    "Yellow Line"
+                ]
+            }
+        },
+        {
+            "question_id": "NET_4072119823_Q04",
+            "dimension": "Dimension 6 - Junction Recognition",
+            "category": "junction_lines_at_station",
+            "question_text": "Which metro lines meet at the junction station 'West Center'?",
+            "answer_type": "list",
+            "ground_truth": [
+                "Blue Line",
+                "Orange Line"
+            ],
+            "supporting_evidence": {
+                "station_id": "S001",
+                "station_name": "West Center",
+                "routes": [
+                    "Blue Line",
+                    "Orange Line"
+                ]
+            }
+        },
+        {
+            "question_id": "NET_4072119823_Q05",
+            "dimension": "Dimension 14 - Restricted-route Reasoning",
+            "category": "station_closure_reachability",
+            "question_text": "Suppose 'West Center' station is temporarily closed and trains cannot pass through it. Can a passenger still travel between 'Central Colony' and 'Central Plaza' using an alternative path?",
+            "answer_type": "boolean",
+            "ground_truth": false,
+            "supporting_evidence": {
+                "closed_station": "West Center",
+                "origin": "Central Colony",
+                "destination": "Central Plaza",
+                "is_graph_articulation_point": true,
+                "still_reachable": false
+            }
+        },
+        {
+            "question_id": "NET_4072119823_Q06",
+            "dimension": "Dimension 10 - Shortest Route Reasoning",
+            "category": "shortest_route_min_stops",
+            "question_text": "What is the minimum number of stops (track segments) on a shortest valid path from 'River Harbor' to 'Silver Square'?",
+            "answer_type": "integer",
+            "ground_truth": 5,
+            "supporting_evidence": {
+                "origin": "River Harbor",
+                "destination": "Silver Square",
+                "shortest_station_path": [
+                    "River Harbor",
+                    "Golden Town",
+                    "East Street",
+                    "Maple Road",
+                    "Cedar Gardens",
+                    "Silver Square"
+                ],
+                "min_stops": 5
+            }
+        }
+    ]
+}

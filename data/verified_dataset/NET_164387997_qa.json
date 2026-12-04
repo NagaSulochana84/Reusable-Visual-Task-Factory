@@ -1,0 +1,122 @@
+{
+    "network_id": "NET_164387997",
+    "network_seed": 164387997,
+    "qa_seed": 465774521,
+    "complexity_band": "hard",
+    "image_filename": "NET_164387997.png",
+    "question_count": 6,
+    "questions": [
+        {
+            "question_id": "NET_164387997_Q01",
+            "dimension": "Dimension 6 - Junction Recognition",
+            "category": "junction_lines_at_station",
+            "question_text": "Which metro lines meet at the junction station 'Cedar Center'?",
+            "answer_type": "list",
+            "ground_truth": [
+                "Pink Line",
+                "Red Line"
+            ],
+            "supporting_evidence": {
+                "station_id": "S016",
+                "station_name": "Cedar Center",
+                "routes": [
+                    "Pink Line",
+                    "Red Line"
+                ]
+            }
+        },
+        {
+            "question_id": "NET_164387997_Q02",
+            "dimension": "Dimension 7 - Interchange Reasoning",
+            "category": "invalid_transfer_trap",
+            "question_text": "Can a passenger transfer between the Orange Line and the Yellow Line at 'South Park'?",
+            "answer_type": "boolean",
+            "ground_truth": false,
+            "supporting_evidence": {
+                "station_name": "South Park",
+                "station_type": "regular",
+                "actual_routes": [
+                    "Orange Line"
+                ],
+                "queried_other_route": "Yellow Line"
+            }
+        },
+        {
+            "question_id": "NET_164387997_Q03",
+            "dimension": "Dimension 5 - Connectivity Understanding",
+            "category": "true_interchange_connection",
+            "question_text": "Do the Purple Line and the Pink Line connect at a shared interchange station?",
+            "answer_type": "boolean",
+            "ground_truth": true,
+            "supporting_evidence": {
+                "route_a": "Purple Line",
+                "route_b": "Pink Line",
+                "interchange_station": "Green Plaza"
+            }
+        },
+        {
+            "question_id": "NET_164387997_Q04",
+            "dimension": "Dimension 8 - Route Existence Detection",
+            "category": "unreachable_isolated_station",
+            "question_text": "Is it possible to travel from 'Cedar Center' to 'Grand Valley' using the metro network?",
+            "answer_type": "boolean",
+            "ground_truth": false,
+            "supporting_evidence": {
+                "origin": "Cedar Center",
+                "destination": "Grand Valley",
+                "reason": "Destination is an isolated station with no track connections."
+            }
+        },
+        {
+            "question_id": "NET_164387997_Q05",
+            "dimension": "Dimension 12 - Minimum Interchange Reasoning",
+            "category": "alternative_routes_and_transfers",
+            "question_text": "Assuming all stations and lines are operating normally, what is the minimum number of line transfers required to travel from 'Crystal Colony' to 'Lake Road'?",
+            "answer_type": "integer",
+            "ground_truth": 1,
+            "supporting_evidence": {
+                "origin": "Crystal Colony",
+                "destination": "Lake Road",
+                "optimal_station_path": [
+                    "Crystal Colony",
+                    "Crystal Plaza",
+                    "Crystal Center",
+                    "Royal Harbor",
+                    "North Nagar",
+                    "Lake Road"
+                ],
+                "routes_used": [
+                    "Green Line",
+                    "Pink Line"
+                ],
+                "total_stops": 5
+            }
+        },
+        {
+            "question_id": "NET_164387997_Q06",
+            "dimension": "Dimension 9 - Multi-hop Tracing",
+            "category": "multihop_intermediate_stop_count",
+            "question_text": "Following the Red Line directly from 'Central Bridge' to 'Royal Bridge' along the shortest segment, how many intermediate stations lie strictly between them?",
+            "answer_type": "integer",
+            "ground_truth": 11,
+            "supporting_evidence": {
+                "route_name": "Red Line",
+                "start_station": "Central Bridge",
+                "end_station": "Royal Bridge",
+                "intermediate_stations": [
+                    "Royal Colony",
+                    "Maple Estate",
+                    "North Plaza",
+                    "Crystal Colony",
+                    "Central Market",
+                    "Hill Park",
+                    "Cedar Center",
+                    "Oak Circle",
+                    "River Plaza",
+                    "Metro Market",
+                    "Metro Harbor"
+                ]
+            }
+        }
+    ]
+}

@@ -1,0 +1,101 @@
+{
+    "network_id": "NET_430409172",
+    "seed": 430409172,
+    "complexity_band": "hard",
+    "image_path": "data\\generated_images\\NET_430409172.png",
+    "verified_answer_count": 6,
+    "answers": [
+        {
+            "question_id": "NET_430409172_Q01",
+            "dimension": "Dimension 5 - Connectivity Understanding",
+            "category": "true_interchange_connection",
+            "answer_type": "boolean",
+            "ground_truth": true,
+            "supporting_evidence": {
+                "route_a": "Green Line",
+                "route_b": "Orange Line",
+                "interchange_station": "Garden Heights"
+            },
+            "verified": true
+        },
+        {
+            "question_id": "NET_430409172_Q02",
+            "dimension": "Dimension 6 - Junction Recognition",
+            "category": "junction_lines_at_station",
+            "answer_type": "list",
+            "ground_truth": [
+                "Green Line",
+                "Red Line"
+            ],
+            "supporting_evidence": {
+                "station_id": "S006",
+                "station_name": "Lake Gardens",
+                "routes": [
+                    "Green Line",
+                    "Red Line"
+                ]
+            },
+            "verified": true
+        },
+        {
+            "question_id": "NET_430409172_Q03",
+            "dimension": "Dimension 8 - Route Existence Detection",
+            "category": "route_existence_pair",
+            "answer_type": "boolean",
+            "ground_truth": true,
+            "supporting_evidence": {
+                "origin": "Garden Plaza",
+                "destination": "South Valley",
+                "reachable": true
+            },
+            "verified": true
+        },
+        {
+            "question_id": "NET_430409172_Q04",
+            "dimension": "Dimension 7 - Interchange Reasoning",
+            "category": "invalid_transfer_trap",
+            "answer_type": "boolean",
+            "ground_truth": false,
+            "supporting_evidence": {
+                "station_name": "South Plaza",
+                "station_type": "regular",
+                "actual_routes": [
+                    "Purple Line"
+                ],
+                "queried_other_route": "Blue Line"
+            },
+            "verified": true
+        },
+        {
+            "question_id": "NET_430409172_Q05",
+            "dimension": "Dimension 13 - Distance Calculation",
+            "category": "shortest_path_pixel_distance",
+            "answer_type": "float",
+            "ground_truth": 165.9,
+            "supporting_evidence": {
+                "origin": "Silver Heights",
+                "destination": "Oak Gardens",
+                "station_path": [
+                    "Silver Heights",
+                    "West Point",
+                    "Oak Gardens"
+                ],
+                "distance_px": 165.9
+            },
+            "verified": true
+        },
+        {
+            "question_id": "NET_430409172_Q06",
+            "dimension": "Dimension 2 - Line Identification",
+            "category": "line_identification_station_membership",
+            "answer_type": "boolean",
+            "ground_truth": true,
+            "supporting_evidence": {
+                "route_id": "R07",
+                "route_name": "Pink Line",
+                "station_name": "Oak Gardens"
+            },
+            "verified": true
+        }
+    ]
+}

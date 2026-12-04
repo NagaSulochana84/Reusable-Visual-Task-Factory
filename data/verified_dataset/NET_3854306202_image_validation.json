@@ -1,0 +1,19 @@
+{
+    "network_id": "NET_3854306202",
+    "complexity_band": "easy",
+    "image_path": "C:\\Users\\nagas\\OneDrive\\Documents\\Resume Projects\\Reusable-Visual-Task-Factory\\data\\generated_images\\NET_3854306202.png",
+    "is_valid": true,
+    "checks": {
+        "image_dimensions": [
+            1200,
+            900
+        ],
+        "station_count_verified": 13,
+        "route_count_verified": 5,
+        "interchange_count_verified": 3,
+        "visual_crossing_count_verified": 0,
+        "minimum_station_spacing_px": 101.5
+    },
+    "errors": [],
+    "warnings": []
+}

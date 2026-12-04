@@ -1,0 +1,107 @@
+{
+    "network_id": "NET_206295967",
+    "network_seed": 206295967,
+    "qa_seed": 290500641,
+    "complexity_band": "easy",
+    "image_filename": "NET_206295967.png",
+    "question_count": 6,
+    "questions": [
+        {
+            "question_id": "NET_206295967_Q01",
+            "dimension": "Dimension 6 - Junction Recognition",
+            "category": "junction_lines_at_station",
+            "question_text": "Which metro lines meet at the junction station 'Metro Colony'?",
+            "answer_type": "list",
+            "ground_truth": [
+                "Orange Line",
+                "Red Line"
+            ],
+            "supporting_evidence": {
+                "station_id": "S001",
+                "station_name": "Metro Colony",
+                "routes": [
+                    "Orange Line",
+                    "Red Line"
+                ]
+            }
+        },
+        {
+            "question_id": "NET_206295967_Q02",
+            "dimension": "Dimension 8 - Route Existence Detection",
+            "category": "route_existence_pair",
+            "question_text": "Does a valid connected path exist between 'Central Town' and 'Hill Bridge' on the metro network?",
+            "answer_type": "boolean",
+            "ground_truth": true,
+            "supporting_evidence": {
+                "origin": "Central Town",
+                "destination": "Hill Bridge",
+                "reachable": true
+            }
+        },
+        {
+            "question_id": "NET_206295967_Q03",
+            "dimension": "Dimension 7 - Interchange Reasoning",
+            "category": "valid_interchange_lines",
+            "question_text": "Which metro lines intersect and allow transfers at 'Royal Point'?",
+            "answer_type": "list",
+            "ground_truth": [
+                "Green Line",
+                "Yellow Line"
+            ],
+            "supporting_evidence": {
+                "station_id": "S002",
+                "station_name": "Royal Point",
+                "routes": [
+                    "Green Line",
+                    "Yellow Line"
+                ]
+            }
+        },
+        {
+            "question_id": "NET_206295967_Q04",
+            "dimension": "Dimension 5 - Connectivity Understanding",
+            "category": "true_interchange_connection",
+            "question_text": "Do the Red Line and the Orange Line connect at a shared interchange station?",
+            "answer_type": "boolean",
+            "ground_truth": true,
+            "supporting_evidence": {
+                "route_a": "Red Line",
+                "route_b": "Orange Line",
+                "interchange_station": "Metro Colony"
+            }
+        },
+        {
+            "question_id": "NET_206295967_Q05",
+            "dimension": "Dimension 1 - Basic Visual Recognition",
+            "category": "visual_recognition_line_identification",
+            "question_text": "Which metro line serves the station 'Metro Street'?",
+            "answer_type": "string",
+            "ground_truth": "Green Line",
+            "supporting_evidence": {
+                "station_id": "S012",
+                "station_name": "Metro Street",
+                "route_id": "R03"
+            }
+        },
+        {
+            "question_id": "NET_206295967_Q06",
+            "dimension": "Dimension 10 - Shortest Route Reasoning",
+            "category": "shortest_route_min_stops",
+            "question_text": "What is the minimum number of stops (track segments) on a shortest valid path from 'Crystal Colony' to 'Silver Cross'?",
+            "answer_type": "integer",
+            "ground_truth": 4,
+            "supporting_evidence": {
+                "origin": "Crystal Colony",
+                "destination": "Silver Cross",
+                "shortest_station_path": [
+                    "Crystal Colony",
+                    "Crystal Point",
+                    "Royal Point",
+                    "Oak Town",
+                    "Silver Cross"
+                ],
+                "min_stops": 4
+            }
+        }
+    ]
+}

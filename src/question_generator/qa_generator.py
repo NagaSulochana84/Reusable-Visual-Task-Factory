@@ -6,8 +6,9 @@ File: qa_generator.py
 
 Purpose:
 Generate 6 unique, high-signal visual reasoning questions and verified
-ground-truth answers per metro network image, tailored strictly to the
-structural and geometric features present in that specific network.
+ground-truth answers per metro network image across all 15 cognitive
+dimensions, tailored strictly to the structural and geometric features
+present in that specific network.
 
 Rules:
 - Uses only human-readable station names and route names in questions and answers
@@ -20,6 +21,7 @@ Rules:
 import argparse
 from collections import deque
 import json
+import math
 from pathlib import Path
 import random
 import networkx as nx
@@ -121,33 +123,12 @@ def compute_min_transfers_and_stops(graph, start_id, end_id):
 
 
 # ---------------------------------------------------------
-# CANDIDATE QUESTION GENERATORS BY COGNITIVE DIMENSION
+# CANDIDATE QUESTION GENERATORS BY COGNITIVE DIMENSION (1-15)
 # ---------------------------------------------------------
 
-def _gen_dim1_visual_recognition(network, station_map, route_map, rng):
-    """Dimension 1: Basic visual recognition (station count on a line / route color identification)."""
+def _gen_dim1_basic_visual_recognition(network, station_map, route_map, rng):
+    """Dimension 1 - Basic Visual Recognition."""
     candidates = []
-    routes = list(network["routes"])
-    rng.shuffle(routes)
-
-    for route in routes[:3]:
-        station_names = [station_map[sid]["name"] for sid in route["stations"]]
-        candidates.append({
-            "dimension": "Dimension 1 - Basic Visual Recognition",
-            "category": "visual_recognition_station_count",
-            "question_text": (
-                f"How many distinct stations are located along the {route['name']}?"
-            ),
-            "answer_type": "integer",
-            "ground_truth": len(station_names),
-            "supporting_evidence": {
-                "route_id": route["id"],
-                "route_name": route["name"],
-                "is_loop": route["is_loop"],
-                "ordered_stations": station_names
-            }
-        })
-
     regular_stations = [s for s in network["stations"] if s["type"] == "regular"]
     if regular_stations:
         for st in rng.sample(regular_stations, min(2, len(regular_stations))):
@@ -167,11 +148,107 @@ def _gen_dim1_visual_recognition(network, station_map, route_map, rng):
                 }
             })
 
+    loop_routes = [r["name"] for r in network["routes"] if r.get("is_loop")]
+    if loop_routes:
+        candidates.append({
+            "dimension": "Dimension 1 - Basic Visual Recognition",
+            "category": "global_loop_identification",
+            "question_text": (
+                "How many metro lines on this map form closed circular loops?"
+            ),
+            "answer_type": "integer",
+            "ground_truth": len(loop_routes),
+            "supporting_evidence": {
+                "loop_routes": sorted(loop_routes)
+            }
+        })
+
     return candidates
 
 
-def _gen_dim2_connectivity_vs_crossing(network, layout, station_map, route_map, rng):
-    """Dimension 2: Connectivity understanding (distinguishing bridge crossings from interchanges)."""
+def _gen_dim2_line_identification(network, station_map, route_map, rng):
+    """Dimension 2 - Line Identification."""
+    candidates = []
+    routes = list(network["routes"])
+    rng.shuffle(routes)
+
+    for route in routes[:2]:
+        station_names = [station_map[sid]["name"] for sid in route["stations"]]
+        if len(station_names) >= 2:
+            sample_st = rng.choice(station_names)
+            candidates.append({
+                "dimension": "Dimension 2 - Line Identification",
+                "category": "line_identification_station_membership",
+                "question_text": (
+                    f"Does '{sample_st}' lie along the {route['name']}?"
+                ),
+                "answer_type": "boolean",
+                "ground_truth": True,
+                "supporting_evidence": {
+                    "route_id": route["id"],
+                    "route_name": route["name"],
+                    "station_name": sample_st
+                }
+            })
+
+    return candidates
+
+
+def _gen_dim3_station_counting(network, station_map, rng):
+    """Dimension 3 - Station Counting."""
+    candidates = []
+    routes = list(network["routes"])
+    rng.shuffle(routes)
+
+    for route in routes[:3]:
+        station_names = [station_map[sid]["name"] for sid in route["stations"]]
+        candidates.append({
+            "dimension": "Dimension 3 - Station Counting",
+            "category": "visual_recognition_station_count",
+            "question_text": (
+                f"How many distinct stations are located along the {route['name']}?"
+            ),
+            "answer_type": "integer",
+            "ground_truth": len(set(station_names)),
+            "supporting_evidence": {
+                "route_id": route["id"],
+                "route_name": route["name"],
+                "is_loop": route.get("is_loop", False),
+                "ordered_stations": station_names
+            }
+        })
+
+    return candidates
+
+
+def _gen_dim4_neighbour_identification(network, graph, station_map, rng):
+    """Dimension 4 - Neighbour Identification."""
+    candidates = []
+    connected_stations = [s["id"] for s in network["stations"] if graph.degree(s["id"]) > 0]
+    rng.shuffle(connected_stations)
+
+    for sid in connected_stations[:2]:
+        neigh_names = sorted(station_map[nid]["name"] for nid in graph.neighbors(sid))
+        candidates.append({
+            "dimension": "Dimension 4 - Neighbour Identification",
+            "category": "neighbour_identification_list",
+            "question_text": (
+                f"Which stations are immediate neighbouring stations directly connected to '{station_map[sid]['name']}'?"
+            ),
+            "answer_type": "list",
+            "ground_truth": neigh_names,
+            "supporting_evidence": {
+                "station_id": sid,
+                "station_name": station_map[sid]["name"],
+                "neighbours": neigh_names
+            }
+        })
+
+    return candidates
+
+
+def _gen_dim5_connectivity_understanding(network, layout, route_map, rng):
+    """Dimension 5 - Connectivity Understanding."""
     candidates = []
     actual_crossings = layout.get("visual_crossings", [])
 
@@ -179,7 +256,7 @@ def _gen_dim2_connectivity_vs_crossing(network, layout, station_map, route_map, 
         ra_name = route_map[crossing["route_a"]]["name"]
         rb_name = route_map[crossing["route_b"]]["name"]
         candidates.append({
-            "dimension": "Dimension 2 - Connectivity Understanding",
+            "dimension": "Dimension 5 - Connectivity Understanding",
             "category": "visual_crossing_trap",
             "question_text": (
                 f"At the point on the map where the {ra_name} and the {rb_name} visually cross each other, "
@@ -195,14 +272,14 @@ def _gen_dim2_connectivity_vs_crossing(network, layout, station_map, route_map, 
             }
         })
 
-    if network["interchanges"]:
+    if network.get("interchanges"):
         for ic in rng.sample(network["interchanges"], min(2, len(network["interchanges"]))):
             if len(ic["routes"]) >= 2:
                 ra_id, rb_id = rng.sample(ic["routes"], 2)
                 ra_name = route_map[ra_id]["name"]
                 rb_name = route_map[rb_id]["name"]
                 candidates.append({
-                    "dimension": "Dimension 2 - Connectivity Understanding",
+                    "dimension": "Dimension 5 - Connectivity Understanding",
                     "category": "true_interchange_connection",
                     "question_text": (
                         f"Do the {ra_name} and the {rb_name} connect at a shared interchange station?"
@@ -219,8 +296,129 @@ def _gen_dim2_connectivity_vs_crossing(network, layout, station_map, route_map, 
     return candidates
 
 
-def _gen_dim3_multihop_tracing(network, station_map, rng):
-    """Dimension 3: Multi-hop tracing along a single line without losing track."""
+def _gen_dim6_junction_recognition(network, route_map, rng):
+    """Dimension 6 - Junction Recognition."""
+    candidates = []
+    interchanges = list(network.get("interchanges", []))
+    if interchanges:
+        rng.shuffle(interchanges)
+        for ic in interchanges[:2]:
+            line_names = sorted(route_map[rid]["name"] for rid in ic["routes"])
+            candidates.append({
+                "dimension": "Dimension 6 - Junction Recognition",
+                "category": "junction_lines_at_station",
+                "question_text": (
+                    f"Which metro lines meet at the junction station '{ic['station_name']}'?"
+                ),
+                "answer_type": "list",
+                "ground_truth": line_names,
+                "supporting_evidence": {
+                    "station_id": ic["station_id"],
+                    "station_name": ic["station_name"],
+                    "routes": line_names
+                }
+            })
+
+    return candidates
+
+
+def _gen_dim7_interchange_reasoning(network, station_map, route_map, rng):
+    """Dimension 7 - Interchange Reasoning."""
+    candidates = []
+    regulars = [s for s in network["stations"] if s["type"] == "regular"]
+    if regulars and len(network["routes"]) >= 2:
+        for reg in rng.sample(regulars, min(2, len(regulars))):
+            actual_route_id = reg["routes"][0]
+            other_routes = [r for r in network["routes"] if r["id"] != actual_route_id]
+            other_route = rng.choice(other_routes)
+            candidates.append({
+                "dimension": "Dimension 7 - Interchange Reasoning",
+                "category": "invalid_transfer_trap",
+                "question_text": (
+                    f"Can a passenger transfer between the {route_map[actual_route_id]['name']} and "
+                    f"the {other_route['name']} at '{reg['name']}'?"
+                ),
+                "answer_type": "boolean",
+                "ground_truth": False,
+                "supporting_evidence": {
+                    "station_name": reg["name"],
+                    "station_type": "regular",
+                    "actual_routes": [route_map[actual_route_id]["name"]],
+                    "queried_other_route": other_route["name"]
+                }
+            })
+
+    if network.get("interchanges"):
+        for ic in rng.sample(network["interchanges"], min(2, len(network["interchanges"]))):
+            line_names = sorted(route_map[rid]["name"] for rid in ic["routes"])
+            candidates.append({
+                "dimension": "Dimension 7 - Interchange Reasoning",
+                "category": "valid_interchange_lines",
+                "question_text": (
+                    f"Which metro lines intersect and allow transfers at '{ic['station_name']}'?"
+                ),
+                "answer_type": "list",
+                "ground_truth": line_names,
+                "supporting_evidence": {
+                    "station_id": ic["station_id"],
+                    "station_name": ic["station_name"],
+                    "routes": line_names
+                }
+            })
+
+    return candidates
+
+
+def _gen_dim8_route_existence_detection(network, graph, station_map, rng):
+    """Dimension 8 - Route Existence Detection."""
+    candidates = []
+    station_ids = [s["id"] for s in network["stations"]]
+    isolated = network.get("isolated_stations", [])
+    connected_nodes = [sid for sid in station_ids if graph.degree(sid) > 0]
+
+    if isolated and connected_nodes:
+        iso_id = rng.choice(isolated)
+        conn_id = rng.choice(connected_nodes)
+        candidates.append({
+            "dimension": "Dimension 8 - Route Existence Detection",
+            "category": "unreachable_isolated_station",
+            "question_text": (
+                f"Is it possible to travel from '{station_map[conn_id]['name']}' to "
+                f"'{station_map[iso_id]['name']}' using the metro network?"
+            ),
+            "answer_type": "boolean",
+            "ground_truth": False,
+            "supporting_evidence": {
+                "origin": station_map[conn_id]["name"],
+                "destination": station_map[iso_id]["name"],
+                "reason": "Destination is an isolated station with no track connections."
+            }
+        })
+
+    if len(connected_nodes) >= 2:
+        sa, sb = rng.sample(connected_nodes, 2)
+        reachable = nx.has_path(graph, sa, sb)
+        candidates.append({
+            "dimension": "Dimension 8 - Route Existence Detection",
+            "category": "route_existence_pair",
+            "question_text": (
+                f"Does a valid connected path exist between '{station_map[sa]['name']}' and "
+                f"'{station_map[sb]['name']}' on the metro network?"
+            ),
+            "answer_type": "boolean",
+            "ground_truth": reachable,
+            "supporting_evidence": {
+                "origin": station_map[sa]["name"],
+                "destination": station_map[sb]["name"],
+                "reachable": reachable
+            }
+        })
+
+    return candidates
+
+
+def _gen_dim9_multihop_tracing(network, station_map, rng):
+    """Dimension 9 - Multi-hop Tracing."""
     candidates = []
     long_routes = [r for r in network["routes"] if len(r["stations"]) >= 4]
     rng.shuffle(long_routes)
@@ -229,7 +427,7 @@ def _gen_dim3_multihop_tracing(network, station_map, rng):
         stations = route["stations"]
         n = len(stations)
         idx_a = 0
-        idx_b = n - 1 if not route["is_loop"] else n // 2
+        idx_b = n - 1 if not route.get("is_loop", False) else n // 2
 
         if idx_b - idx_a < 2:
             continue
@@ -240,7 +438,7 @@ def _gen_dim3_multihop_tracing(network, station_map, rng):
         end_name = station_map[stations[idx_b]]["name"]
 
         candidates.append({
-            "dimension": "Dimension 3 - Multi-Hop Tracing",
+            "dimension": "Dimension 9 - Multi-hop Tracing",
             "category": "multihop_intermediate_stop_count",
             "question_text": (
                 f"Following the {route['name']} directly from '{start_name}' to '{end_name}' "
@@ -259,192 +457,228 @@ def _gen_dim3_multihop_tracing(network, station_map, rng):
     return candidates
 
 
-def _gen_dim4_9_interchange_reasoning(network, station_map, route_map, rng):
-    """Dimensions 4 & 9: Interchange reasoning (valid vs. invalid transfers at a station)."""
+def _gen_dim10_shortest_route_reasoning(network, graph, station_map, rng):
+    """Dimension 10 - Shortest Route Reasoning."""
     candidates = []
-
-    if network["interchanges"]:
-        for ic in rng.sample(network["interchanges"], min(2, len(network["interchanges"]))):
-            line_names = sorted(route_map[rid]["name"] for rid in ic["routes"])
-            candidates.append({
-                "dimension": "Dimension 9 - Interchange Reasoning",
-                "category": "valid_interchange_lines",
-                "question_text": (
-                    f"Which metro lines intersect and allow transfers at '{ic['station_name']}'?"
-                ),
-                "answer_type": "list",
-                "ground_truth": line_names,
-                "supporting_evidence": {
-                    "station_id": ic["station_id"],
-                    "station_name": ic["station_name"],
-                    "routes": line_names
-                }
-            })
-
-    regulars = [s for s in network["stations"] if s["type"] == "regular"]
-    if regulars and len(network["routes"]) >= 2:
-        for reg in rng.sample(regulars, min(2, len(regulars))):
-            actual_route_id = reg["routes"][0]
-            other_routes = [r for r in network["routes"] if r["id"] != actual_route_id]
-            other_route = rng.choice(other_routes)
-            candidates.append({
-                "dimension": "Dimension 4 - Interchange Reasoning",
-                "category": "invalid_transfer_trap",
-                "question_text": (
-                    f"Can a passenger transfer between the {route_map[actual_route_id]['name']} and "
-                    f"the {other_route['name']} at '{reg['name']}'?"
-                ),
-                "answer_type": "boolean",
-                "ground_truth": False,
-                "supporting_evidence": {
-                    "station_name": reg["name"],
-                    "station_type": "regular",
-                    "actual_routes": [route_map[actual_route_id]["name"]],
-                    "queried_other_route": other_route["name"]
-                }
-            })
-
-    return candidates
-
-
-def _gen_dim10_11_reachability_and_alternatives(network, graph, station_map, route_map, rng):
-    """Dimensions 10 & 11: Route existence, reachability, and alternative route reasoning."""
-    candidates = []
-    station_ids = [s["id"] for s in network["stations"]]
-
-    isolated = network.get("isolated_stations", [])
-    connected_nodes = [sid for sid in station_ids if graph.degree(sid) > 0]
-    if isolated and connected_nodes:
-        iso_id = rng.choice(isolated)
-        conn_id = rng.choice(connected_nodes)
-        candidates.append({
-            "dimension": "Dimension 10 - Route Existence and Reachability",
-            "category": "unreachable_isolated_station",
-            "question_text": (
-                f"Is it possible to travel from '{station_map[conn_id]['name']}' to "
-                f"'{station_map[iso_id]['name']}' using the metro network?"
-            ),
-            "answer_type": "boolean",
-            "ground_truth": False,
-            "supporting_evidence": {
-                "origin": station_map[conn_id]["name"],
-                "destination": station_map[iso_id]["name"],
-                "reason": "Destination is an isolated station with no track connections."
-            }
-        })
-
-    if len(connected_nodes) >= 6:
-        seen_pairs = set()
-        for _ in range(30):
-            sa, sb = rng.sample(connected_nodes, 2)
-            pair_key = tuple(sorted((sa, sb)))
-            if pair_key in seen_pairs:
-                continue
-            seen_pairs.add(pair_key)
-
-            if set(station_map[sa]["routes"]).isdisjoint(station_map[sb]["routes"]):
-                transfers, stops, path, r_seq = compute_min_transfers_and_stops(graph, sa, sb)
-                if transfers is not None and transfers >= 1:
-                    alt_paths = []
-                    for p in nx.all_simple_paths(graph, sa, sb, cutoff=min(10, stops + 4)):
-                        alt_paths.append(p)
-                        if len(alt_paths) >= 2:
-                            break
-
-                    candidates.append({
-                        "dimension": "Dimension 11 - Alternative Route Reasoning",
-                        "category": "alternative_routes_and_transfers",
-                        "question_text": (
-                            f"Assuming all stations and lines are operating normally, what is the minimum number of "
-                            f"line transfers required to travel from '{station_map[sa]['name']}' to '{station_map[sb]['name']}'?"
-                        ),
-                        "answer_type": "integer",
-                        "ground_truth": transfers,
-                        "supporting_evidence": {
-                            "origin": station_map[sa]["name"],
-                            "destination": station_map[sb]["name"],
-                            "optimal_station_path": [station_map[x]["name"] for x in path],
-                            "routes_used": [route_map[r]["name"] for r in r_seq],
-                            "total_stops": stops,
-                            "multiple_simple_paths_exist": len(alt_paths) >= 2
-                        }
-                    })
-                    if len(candidates) >= 2:
-                        break
-
-    return candidates
-
-
-def _gen_dim12_14_constraint_and_failure(network, graph, station_map, rng):
-    """Dimensions 12 & 14: Constraint-based avoidance and station/interchange failure reasoning."""
-    candidates = []
-    interchanges = list(network.get("interchanges", []))
-    if not interchanges:
+    connected_nodes = [s["id"] for s in network["stations"] if graph.degree(s["id"]) > 0]
+    if len(connected_nodes) < 4:
         return candidates
 
-    articulation_set = set(nx.articulation_points(graph))
-    rng.shuffle(interchanges)
-
-    for ic in interchanges[:3]:
-        closed_id = ic["station_id"]
-        closed_name = ic["station_name"]
-
-        reduced_graph = graph.copy()
-        reduced_graph.remove_node(closed_id)
-
-        neighbors = list(graph.neighbors(closed_id))
-        if len(neighbors) < 2:
+    seen_pairs = set()
+    for _ in range(25):
+        sa, sb = rng.sample(connected_nodes, 2)
+        key = tuple(sorted((sa, sb)))
+        if key in seen_pairs:
             continue
+        seen_pairs.add(key)
 
-        na, nb = rng.sample(neighbors, 2)
-        still_reachable = nx.has_path(reduced_graph, na, nb)
-
-        candidates.append({
-            "dimension": "Dimension 14 - Network Change and Failure Reasoning",
-            "category": "station_closure_reachability",
-            "question_text": (
-                f"Suppose '{closed_name}' station is temporarily closed and trains cannot pass through it. "
-                f"Can a passenger still travel between '{station_map[na]['name']}' and "
-                f"'{station_map[nb]['name']}' using an alternative path?"
-            ),
-            "answer_type": "boolean",
-            "ground_truth": still_reachable,
-            "supporting_evidence": {
-                "closed_station": closed_name,
-                "origin": station_map[na]["name"],
-                "destination": station_map[nb]["name"],
-                "is_graph_articulation_point": closed_id in articulation_set,
-                "still_reachable": still_reachable
-            }
-        })
+        if nx.has_path(graph, sa, sb):
+            shortest_path = nx.shortest_path(graph, sa, sb)
+            stops = len(shortest_path) - 1
+            if stops >= 2:
+                candidates.append({
+                    "dimension": "Dimension 10 - Shortest Route Reasoning",
+                    "category": "shortest_route_min_stops",
+                    "question_text": (
+                        f"What is the minimum number of stops (track segments) on a shortest valid path "
+                        f"from '{station_map[sa]['name']}' to '{station_map[sb]['name']}'?"
+                    ),
+                    "answer_type": "integer",
+                    "ground_truth": stops,
+                    "supporting_evidence": {
+                        "origin": station_map[sa]["name"],
+                        "destination": station_map[sb]["name"],
+                        "shortest_station_path": [station_map[x]["name"] for x in shortest_path],
+                        "min_stops": stops
+                    }
+                })
+                if len(candidates) >= 2:
+                    break
 
     return candidates
 
 
-def _gen_dim13_global_network(network, graph, station_map):
-    """Dimension 13: Global network understanding (loops, isolated stations)."""
+def _gen_dim11_alternative_route_reasoning(network, graph, station_map, rng):
+    """Dimension 11 - Alternative Route Reasoning."""
     candidates = []
+    connected_nodes = [s["id"] for s in network["stations"] if graph.degree(s["id"]) > 0]
+    if len(connected_nodes) < 5:
+        return candidates
 
-    loop_routes = [r["name"] for r in network["routes"] if r["is_loop"]]
-    if loop_routes:
-        candidates.append({
-            "dimension": "Dimension 13 - Global Network Understanding",
-            "category": "global_loop_identification",
-            "question_text": (
-                "How many metro lines on this map form closed circular loops?"
-            ),
-            "answer_type": "integer",
-            "ground_truth": len(loop_routes),
-            "supporting_evidence": {
-                "loop_routes": sorted(loop_routes)
-            }
-        })
+    seen_pairs = set()
+    for _ in range(30):
+        sa, sb = rng.sample(connected_nodes, 2)
+        key = tuple(sorted((sa, sb)))
+        if key in seen_pairs:
+            continue
+        seen_pairs.add(key)
+
+        if nx.has_path(graph, sa, sb):
+            simple_paths = []
+            for p in nx.all_simple_paths(graph, sa, sb, cutoff=8):
+                simple_paths.append(p)
+                if len(simple_paths) >= 2:
+                    break
+            has_alt = len(simple_paths) >= 2
+            candidates.append({
+                "dimension": "Dimension 11 - Alternative Route Reasoning",
+                "category": "alternative_route_exists",
+                "question_text": (
+                    f"Are there at least two distinct simple alternative routes without repeated stations "
+                    f"between '{station_map[sa]['name']}' and '{station_map[sb]['name']}'?"
+                ),
+                "answer_type": "boolean",
+                "ground_truth": has_alt,
+                "supporting_evidence": {
+                    "origin": station_map[sa]["name"],
+                    "destination": station_map[sb]["name"],
+                    "sample_paths_found": len(simple_paths),
+                    "has_alternative": has_alt
+                }
+            })
+            if len(candidates) >= 2:
+                break
+
+    return candidates
+
+
+def _gen_dim12_minimum_interchange_reasoning(network, graph, station_map, route_map, rng):
+    """Dimension 12 - Minimum Interchange Reasoning."""
+    candidates = []
+    connected_nodes = [s["id"] for s in network["stations"] if graph.degree(s["id"]) > 0]
+    if len(connected_nodes) < 6:
+        return candidates
+
+    seen_pairs = set()
+    for _ in range(30):
+        sa, sb = rng.sample(connected_nodes, 2)
+        pair_key = tuple(sorted((sa, sb)))
+        if pair_key in seen_pairs:
+            continue
+        seen_pairs.add(pair_key)
+
+        if set(station_map[sa]["routes"]).isdisjoint(station_map[sb]["routes"]):
+            transfers, stops, path, r_seq = compute_min_transfers_and_stops(graph, sa, sb)
+            if transfers is not None and transfers >= 1:
+                candidates.append({
+                    "dimension": "Dimension 12 - Minimum Interchange Reasoning",
+                    "category": "alternative_routes_and_transfers",
+                    "question_text": (
+                        f"Assuming all stations and lines are operating normally, what is the minimum number of "
+                        f"line transfers required to travel from '{station_map[sa]['name']}' to '{station_map[sb]['name']}'?"
+                    ),
+                    "answer_type": "integer",
+                    "ground_truth": transfers,
+                    "supporting_evidence": {
+                        "origin": station_map[sa]["name"],
+                        "destination": station_map[sb]["name"],
+                        "optimal_station_path": [station_map[x]["name"] for x in path],
+                        "routes_used": [route_map[r]["name"] for r in r_seq],
+                        "total_stops": stops
+                    }
+                })
+                if len(candidates) >= 2:
+                    break
+
+    return candidates
+
+
+def _gen_dim13_distance_calculation(network, graph, layout, station_map, rng):
+    """Dimension 13 - Distance Calculation."""
+    candidates = []
+    station_positions = layout.get("station_positions", {})
+    connected_nodes = [
+        s["id"] for s in network["stations"]
+        if graph.degree(s["id"]) > 0 and s["id"] in station_positions
+    ]
+    if len(connected_nodes) < 4:
+        return candidates
+
+    seen_pairs = set()
+    for _ in range(25):
+        sa, sb = rng.sample(connected_nodes, 2)
+        key = tuple(sorted((sa, sb)))
+        if key in seen_pairs:
+            continue
+        seen_pairs.add(key)
+
+        if nx.has_path(graph, sa, sb):
+            path = nx.shortest_path(graph, sa, sb)
+            if len(path) >= 3:
+                total_px = 0.0
+                for u, v in zip(path[:-1], path[1:]):
+                    pu, pv = station_positions[u], station_positions[v]
+                    total_px += math.hypot(pv["x"] - pu["x"], pv["y"] - pu["y"])
+                rounded_dist = round(total_px, 1)
+                candidates.append({
+                    "dimension": "Dimension 13 - Distance Calculation",
+                    "category": "shortest_path_pixel_distance",
+                    "question_text": (
+                        f"Using the rendered map coordinates, what is the total straight-line segment distance "
+                        f"(in pixels, rounded to 1 decimal place) along the shortest station path from "
+                        f"'{station_map[sa]['name']}' to '{station_map[sb]['name']}'?"
+                    ),
+                    "answer_type": "float",
+                    "ground_truth": rounded_dist,
+                    "supporting_evidence": {
+                        "origin": station_map[sa]["name"],
+                        "destination": station_map[sb]["name"],
+                        "station_path": [station_map[x]["name"] for x in path],
+                        "distance_px": rounded_dist
+                    }
+                })
+                if len(candidates) >= 2:
+                    break
+
+    return candidates
+
+
+def _gen_dim14_restricted_route_reasoning(network, graph, station_map, rng):
+    """Dimension 14 - Restricted-route Reasoning."""
+    candidates = []
+    interchanges = list(network.get("interchanges", []))
+    if interchanges:
+        articulation_set = set(nx.articulation_points(graph))
+        rng.shuffle(interchanges)
+
+        for ic in interchanges[:3]:
+            closed_id = ic["station_id"]
+            closed_name = ic["station_name"]
+
+            reduced_graph = graph.copy()
+            reduced_graph.remove_node(closed_id)
+
+            neighbors = list(graph.neighbors(closed_id))
+            if len(neighbors) < 2:
+                continue
+
+            na, nb = rng.sample(neighbors, 2)
+            still_reachable = nx.has_path(reduced_graph, na, nb)
+
+            candidates.append({
+                "dimension": "Dimension 14 - Restricted-route Reasoning",
+                "category": "station_closure_reachability",
+                "question_text": (
+                    f"Suppose '{closed_name}' station is temporarily closed and trains cannot pass through it. "
+                    f"Can a passenger still travel between '{station_map[na]['name']}' and "
+                    f"'{station_map[nb]['name']}' using an alternative path?"
+                ),
+                "answer_type": "boolean",
+                "ground_truth": still_reachable,
+                "supporting_evidence": {
+                    "closed_station": closed_name,
+                    "origin": station_map[na]["name"],
+                    "destination": station_map[nb]["name"],
+                    "is_graph_articulation_point": closed_id in articulation_set,
+                    "still_reachable": still_reachable
+                }
+            })
 
     isolated = network.get("isolated_stations", [])
     if isolated:
         iso_names = sorted(station_map[sid]["name"] for sid in isolated)
         candidates.append({
-            "dimension": "Dimension 13 - Global Network Understanding",
+            "dimension": "Dimension 14 - Restricted-route Reasoning",
             "category": "global_isolated_stations",
             "question_text": (
                 "Which stations on the map are completely isolated and not connected to any metro line?"
@@ -460,8 +694,8 @@ def _gen_dim13_global_network(network, graph, station_map):
     return candidates
 
 
-def _gen_dim15_combined_reasoning(network, graph, station_map, route_map, rng):
-    """Dimension 15: Combined multi-dimensional reasoning (visual + interchange + multi-hop)."""
+def _gen_dim15_combined_multi_condition_reasoning(network, graph, station_map, route_map, rng):
+    """Dimension 15 - Combined Multi-condition Reasoning."""
     candidates = []
     connected_nodes = [s["id"] for s in network["stations"] if graph.degree(s["id"]) > 0]
 
@@ -491,7 +725,7 @@ def _gen_dim15_combined_reasoning(network, graph, station_map, route_map, rng):
                     start_line = route_map[r_seq[0]]["name"]
                     end_line = route_map[r_seq[1]]["name"]
                     candidates.append({
-                        "dimension": "Dimension 15 - Combined Multi-Dimensional Reasoning",
+                        "dimension": "Dimension 15 - Combined Multi-condition Reasoning",
                         "category": "combined_transfer_and_stop_count",
                         "question_text": (
                             f"A passenger starts at '{station_map[sa]['name']}' on the {start_line}, "
@@ -524,7 +758,7 @@ def _gen_dim15_combined_reasoning(network, graph, station_map, route_map, rng):
 def generate_qa_for_network(network, layout, target_count=6, qa_seed=None):
     """
     Generate a curated set of `target_count` (default 6) diverse, high-signal
-    visual reasoning questions and verified ground truths for one network.
+    visual reasoning questions and verified ground truths across the 15 dimensions.
     Uses a fresh random qa_seed on every run unless explicitly specified.
     """
     if qa_seed is None:
@@ -536,35 +770,48 @@ def generate_qa_for_network(network, layout, target_count=6, qa_seed=None):
     route_map = {r["id"]: r for r in network["routes"]}
 
     pools = [
-        _gen_dim15_combined_reasoning(network, graph, station_map, route_map, rng),
-        _gen_dim2_connectivity_vs_crossing(network, layout, station_map, route_map, rng),
-        _gen_dim12_14_constraint_and_failure(network, graph, station_map, rng),
-        _gen_dim10_11_reachability_and_alternatives(network, graph, station_map, route_map, rng),
-        _gen_dim4_9_interchange_reasoning(network, station_map, route_map, rng),
-        _gen_dim3_multihop_tracing(network, station_map, rng),
-        _gen_dim13_global_network(network, graph, station_map),
-        _gen_dim1_visual_recognition(network, station_map, route_map, rng),
+        _gen_dim1_basic_visual_recognition(network, station_map, route_map, rng),
+        _gen_dim2_line_identification(network, station_map, route_map, rng),
+        _gen_dim3_station_counting(network, station_map, rng),
+        _gen_dim4_neighbour_identification(network, graph, station_map, rng),
+        _gen_dim5_connectivity_understanding(network, layout, route_map, rng),
+        _gen_dim6_junction_recognition(network, route_map, rng),
+        _gen_dim7_interchange_reasoning(network, station_map, route_map, rng),
+        _gen_dim8_route_existence_detection(network, graph, station_map, rng),
+        _gen_dim9_multihop_tracing(network, station_map, rng),
+        _gen_dim10_shortest_route_reasoning(network, graph, station_map, rng),
+        _gen_dim11_alternative_route_reasoning(network, graph, station_map, rng),
+        _gen_dim12_minimum_interchange_reasoning(network, graph, station_map, route_map, rng),
+        _gen_dim13_distance_calculation(network, graph, layout, station_map, rng),
+        _gen_dim14_restricted_route_reasoning(network, graph, station_map, rng),
+        _gen_dim15_combined_multi_condition_reasoning(network, graph, station_map, route_map, rng),
     ]
 
     for pool in pools:
         rng.shuffle(pool)
-    rng.shuffle(pools)
+
+    # Prioritize Dimensions 5-8 (indices 4..7) first so small batches reliably include them
+    priority_indices = [4, 5, 6, 7]
+    rng.shuffle(priority_indices)
+
+    other_indices = [i for i in range(len(pools)) if i not in set(priority_indices)]
+    rng.shuffle(other_indices)
 
     selected = []
     used_categories = set()
 
-    for pool in pools:
+    for idx in priority_indices + other_indices:
         if len(selected) >= target_count:
             break
-        for item in pool:
+        for item in pools[idx]:
             if item["category"] not in used_categories:
                 selected.append(item)
                 used_categories.add(item["category"])
                 break
 
     if len(selected) < target_count:
-        for pool in pools:
-            for item in pool:
+        for idx in priority_indices + other_indices:
+            for item in pools[idx]:
                 if len(selected) >= target_count:
                     break
                 if item not in selected:
@@ -581,7 +828,7 @@ def generate_qa_for_network(network, layout, target_count=6, qa_seed=None):
             "question_text": item["question_text"],
             "answer_type": item["answer_type"],
             "ground_truth": item["ground_truth"],
-            "supporting_evidence": item["supporting_evidence"]
+            "supporting_evidence": item["supporting_evidence"],
         })
 
     qa_bundle = {
@@ -591,11 +838,10 @@ def generate_qa_for_network(network, layout, target_count=6, qa_seed=None):
         "complexity_band": network["complexity_band"],
         "image_filename": f"{network['network_id']}.png",
         "question_count": len(qa_items),
-        "questions": qa_items
+        "questions": qa_items,
     }
 
-    return qa_bundle
-
+    return qa_bundle        
 
 # ---------------------------------------------------------
 # FIND LATEST ARTIFACTS & SAVE Q&A

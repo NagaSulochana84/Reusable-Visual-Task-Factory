@@ -1,0 +1,105 @@
+{
+    "network_id": "NET_1207468979",
+    "network_seed": 1207468979,
+    "qa_seed": 859152881,
+    "complexity_band": "medium",
+    "image_filename": "NET_1207468979.png",
+    "question_count": 6,
+    "questions": [
+        {
+            "question_id": "NET_1207468979_Q01",
+            "dimension": "Dimension 7 - Interchange Reasoning",
+            "category": "invalid_transfer_trap",
+            "question_text": "Can a passenger transfer between the Purple Line and the Pink Line at 'Metro Valley'?",
+            "answer_type": "boolean",
+            "ground_truth": false,
+            "supporting_evidence": {
+                "station_name": "Metro Valley",
+                "station_type": "regular",
+                "actual_routes": [
+                    "Purple Line"
+                ],
+                "queried_other_route": "Pink Line"
+            }
+        },
+        {
+            "question_id": "NET_1207468979_Q02",
+            "dimension": "Dimension 8 - Route Existence Detection",
+            "category": "route_existence_pair",
+            "question_text": "Does a valid connected path exist between 'West Point' and 'Maple Park' on the metro network?",
+            "answer_type": "boolean",
+            "ground_truth": true,
+            "supporting_evidence": {
+                "origin": "West Point",
+                "destination": "Maple Park",
+                "reachable": true
+            }
+        },
+        {
+            "question_id": "NET_1207468979_Q03",
+            "dimension": "Dimension 6 - Junction Recognition",
+            "category": "junction_lines_at_station",
+            "question_text": "Which metro lines meet at the junction station 'Grand Market'?",
+            "answer_type": "list",
+            "ground_truth": [
+                "Orange Line",
+                "Purple Line"
+            ],
+            "supporting_evidence": {
+                "station_id": "S005",
+                "station_name": "Grand Market",
+                "routes": [
+                    "Orange Line",
+                    "Purple Line"
+                ]
+            }
+        },
+        {
+            "question_id": "NET_1207468979_Q04",
+            "dimension": "Dimension 5 - Connectivity Understanding",
+            "category": "true_interchange_connection",
+            "question_text": "Do the Red Line and the Pink Line connect at a shared interchange station?",
+            "answer_type": "boolean",
+            "ground_truth": true,
+            "supporting_evidence": {
+                "route_a": "Red Line",
+                "route_b": "Pink Line",
+                "interchange_station": "South Harbor"
+            }
+        },
+        {
+            "question_id": "NET_1207468979_Q05",
+            "dimension": "Dimension 4 - Neighbour Identification",
+            "category": "neighbour_identification_list",
+            "question_text": "Which stations are immediate neighbouring stations directly connected to 'Grand Market'?",
+            "answer_type": "list",
+            "ground_truth": [
+                "Crystal Street",
+                "Metro Valley",
+                "Park Plaza"
+            ],
+            "supporting_evidence": {
+                "station_id": "S005",
+                "station_name": "Grand Market",
+                "neighbours": [
+                    "Crystal Street",
+                    "Metro Valley",
+                    "Park Plaza"
+                ]
+            }
+        },
+        {
+            "question_id": "NET_1207468979_Q06",
+            "dimension": "Dimension 1 - Basic Visual Recognition",
+            "category": "visual_recognition_line_identification",
+            "question_text": "Which metro line serves the station 'Metro Estate'?",
+            "answer_type": "string",
+            "ground_truth": "Red Line",
+            "supporting_evidence": {
+                "station_id": "S019",
+                "station_name": "Metro Estate",
+                "route_id": "R01"
+            }
+        }
+    ]
+}

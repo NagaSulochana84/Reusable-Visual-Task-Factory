@@ -1,0 +1,121 @@
+{
+    "network_id": "NET_164387997",
+    "seed": 164387997,
+    "complexity_band": "hard",
+    "image_path": "data\\generated_images\\NET_164387997.png",
+    "verified_answer_count": 6,
+    "answers": [
+        {
+            "question_id": "NET_164387997_Q01",
+            "dimension": "Dimension 6 - Junction Recognition",
+            "category": "junction_lines_at_station",
+            "answer_type": "list",
+            "ground_truth": [
+                "Pink Line",
+                "Red Line"
+            ],
+            "supporting_evidence": {
+                "station_id": "S016",
+                "station_name": "Cedar Center",
+                "routes": [
+                    "Pink Line",
+                    "Red Line"
+                ]
+            },
+            "verified": true
+        },
+        {
+            "question_id": "NET_164387997_Q02",
+            "dimension": "Dimension 7 - Interchange Reasoning",
+            "category": "invalid_transfer_trap",
+            "answer_type": "boolean",
+            "ground_truth": false,
+            "supporting_evidence": {
+                "station_name": "South Park",
+                "station_type": "regular",
+                "actual_routes": [
+                    "Orange Line"
+                ],
+                "queried_other_route": "Yellow Line"
+            },
+            "verified": true
+        },
+        {
+            "question_id": "NET_164387997_Q03",
+            "dimension": "Dimension 5 - Connectivity Understanding",
+            "category": "true_interchange_connection",
+            "answer_type": "boolean",
+            "ground_truth": true,
+            "supporting_evidence": {
+                "route_a": "Purple Line",
+                "route_b": "Pink Line",
+                "interchange_station": "Green Plaza"
+            },
+            "verified": true
+        },
+        {
+            "question_id": "NET_164387997_Q04",
+            "dimension": "Dimension 8 - Route Existence Detection",
+            "category": "unreachable_isolated_station",
+            "answer_type": "boolean",
+            "ground_truth": false,
+            "supporting_evidence": {
+                "origin": "Cedar Center",
+                "destination": "Grand Valley",
+                "reason": "Destination is an isolated station with no track connections."
+            },
+            "verified": true
+        },
+        {
+            "question_id": "NET_164387997_Q05",
+            "dimension": "Dimension 12 - Minimum Interchange Reasoning",
+            "category": "alternative_routes_and_transfers",
+            "answer_type": "integer",
+            "ground_truth": 1,
+            "supporting_evidence": {
+                "origin": "Crystal Colony",
+                "destination": "Lake Road",
+                "optimal_station_path": [
+                    "Crystal Colony",
+                    "Crystal Plaza",
+                    "Crystal Center",
+                    "Royal Harbor",
+                    "North Nagar",
+                    "Lake Road"
+                ],
+                "routes_used": [
+                    "Green Line",
+                    "Pink Line"
+                ],
+                "total_stops": 5
+            },
+            "verified": true
+        },
+        {
+            "question_id": "NET_164387997_Q06",
+            "dimension": "Dimension 9 - Multi-hop Tracing",
+            "category": "multihop_intermediate_stop_count",
+            "answer_type": "integer",
+            "ground_truth": 11,
+            "supporting_evidence": {
+                "route_name": "Red Line",
+                "start_station": "Central Bridge",
+                "end_station": "Royal Bridge",
+                "intermediate_stations": [
+                    "Royal Colony",
+                    "Maple Estate",
+                    "North Plaza",
+                    "Crystal Colony",
+                    "Central Market",
+                    "Hill Park",
+                    "Cedar Center",
+                    "Oak Circle",
+                    "River Plaza",
+                    "Metro Market",
+                    "Metro Harbor"
+                ]
+            },
+            "verified": true
+        }
+    ]
+}

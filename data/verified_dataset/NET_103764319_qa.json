@@ -1,0 +1,110 @@
+{
+    "network_id": "NET_103764319",
+    "network_seed": 103764319,
+    "qa_seed": 985965695,
+    "complexity_band": "easy",
+    "image_filename": "NET_103764319.png",
+    "question_count": 6,
+    "questions": [
+        {
+            "question_id": "NET_103764319_Q01",
+            "dimension": "Dimension 8 - Route Existence Detection",
+            "category": "route_existence_pair",
+            "question_text": "Does a valid connected path exist between 'Grand Bridge' and 'Garden Heights' on the metro network?",
+            "answer_type": "boolean",
+            "ground_truth": true,
+            "supporting_evidence": {
+                "origin": "Grand Bridge",
+                "destination": "Garden Heights",
+                "reachable": true
+            }
+        },
+        {
+            "question_id": "NET_103764319_Q02",
+            "dimension": "Dimension 6 - Junction Recognition",
+            "category": "junction_lines_at_station",
+            "question_text": "Which metro lines meet at the junction station 'Silver Park'?",
+            "answer_type": "list",
+            "ground_truth": [
+                "Blue Line",
+                "Green Line"
+            ],
+            "supporting_evidence": {
+                "station_id": "S003",
+                "station_name": "Silver Park",
+                "routes": [
+                    "Blue Line",
+                    "Green Line"
+                ]
+            }
+        },
+        {
+            "question_id": "NET_103764319_Q03",
+            "dimension": "Dimension 5 - Connectivity Understanding",
+            "category": "true_interchange_connection",
+            "question_text": "Do the Blue Line and the Green Line connect at a shared interchange station?",
+            "answer_type": "boolean",
+            "ground_truth": true,
+            "supporting_evidence": {
+                "route_a": "Blue Line",
+                "route_b": "Green Line",
+                "interchange_station": "Silver Park"
+            }
+        },
+        {
+            "question_id": "NET_103764319_Q04",
+            "dimension": "Dimension 7 - Interchange Reasoning",
+            "category": "valid_interchange_lines",
+            "question_text": "Which metro lines intersect and allow transfers at 'Silver Park'?",
+            "answer_type": "list",
+            "ground_truth": [
+                "Blue Line",
+                "Green Line"
+            ],
+            "supporting_evidence": {
+                "station_id": "S003",
+                "station_name": "Silver Park",
+                "routes": [
+                    "Blue Line",
+                    "Green Line"
+                ]
+            }
+        },
+        {
+            "question_id": "NET_103764319_Q05",
+            "dimension": "Dimension 3 - Station Counting",
+            "category": "visual_recognition_station_count",
+            "question_text": "How many distinct stations are located along the Red Line?",
+            "answer_type": "integer",
+            "ground_truth": 6,
+            "supporting_evidence": {
+                "route_id": "R01",
+                "route_name": "Red Line",
+                "is_loop": true,
+                "ordered_stations": [
+                    "Golden Bridge",
+                    "West Junction",
+                    "Crystal Street",
+                    "East Center",
+                    "Metro Heights",
+                    "North Point"
+                ]
+            }
+        },
+        {
+            "question_id": "NET_103764319_Q06",
+            "dimension": "Dimension 14 - Restricted-route Reasoning",
+            "category": "station_closure_reachability",
+            "question_text": "Suppose 'North Point' station is temporarily closed and trains cannot pass through it. Can a passenger still travel between 'Oak Market' and 'Golden Bridge' using an alternative path?",
+            "answer_type": "boolean",
+            "ground_truth": true,
+            "supporting_evidence": {
+                "closed_station": "North Point",
+                "origin": "Oak Market",
+                "destination": "Golden Bridge",
+                "is_graph_articulation_point": false,
+                "still_reachable": true
+            }
+        }
+    ]
+}

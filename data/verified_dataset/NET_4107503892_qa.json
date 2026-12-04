@@ -1,0 +1,119 @@
+{
+    "network_id": "NET_4107503892",
+    "network_seed": 4107503892,
+    "qa_seed": 944846136,
+    "complexity_band": "medium",
+    "image_filename": "NET_4107503892.png",
+    "question_count": 6,
+    "questions": [
+        {
+            "question_id": "NET_4107503892_Q01",
+            "dimension": "Dimension 5 - Connectivity Understanding",
+            "category": "visual_crossing_trap",
+            "question_text": "At the point on the map where the Blue Line and the Orange Line visually cross each other, is there an interchange station connecting these two lines where a passenger can transfer?",
+            "answer_type": "boolean",
+            "ground_truth": false,
+            "supporting_evidence": {
+                "route_a": "Blue Line",
+                "route_b": "Orange Line",
+                "crossing_coordinates": [
+                    858.91,
+                    431.49
+                ],
+                "shared_stations": []
+            }
+        },
+        {
+            "question_id": "NET_4107503892_Q02",
+            "dimension": "Dimension 7 - Interchange Reasoning",
+            "category": "valid_interchange_lines",
+            "question_text": "Which metro lines intersect and allow transfers at 'Oak Heights'?",
+            "answer_type": "list",
+            "ground_truth": [
+                "Orange Line",
+                "Yellow Line"
+            ],
+            "supporting_evidence": {
+                "station_id": "S004",
+                "station_name": "Oak Heights",
+                "routes": [
+                    "Orange Line",
+                    "Yellow Line"
+                ]
+            }
+        },
+        {
+            "question_id": "NET_4107503892_Q03",
+            "dimension": "Dimension 6 - Junction Recognition",
+            "category": "junction_lines_at_station",
+            "question_text": "Which metro lines meet at the junction station 'River Park'?",
+            "answer_type": "list",
+            "ground_truth": [
+                "Orange Line",
+                "Purple Line"
+            ],
+            "supporting_evidence": {
+                "station_id": "S003",
+                "station_name": "River Park",
+                "routes": [
+                    "Orange Line",
+                    "Purple Line"
+                ]
+            }
+        },
+        {
+            "question_id": "NET_4107503892_Q04",
+            "dimension": "Dimension 8 - Route Existence Detection",
+            "category": "route_existence_pair",
+            "question_text": "Does a valid connected path exist between 'Golden Nagar' and 'Golden Point' on the metro network?",
+            "answer_type": "boolean",
+            "ground_truth": true,
+            "supporting_evidence": {
+                "origin": "Golden Nagar",
+                "destination": "Golden Point",
+                "reachable": true
+            }
+        },
+        {
+            "question_id": "NET_4107503892_Q05",
+            "dimension": "Dimension 13 - Distance Calculation",
+            "category": "shortest_path_pixel_distance",
+            "question_text": "Using the rendered map coordinates, what is the total straight-line segment distance (in pixels, rounded to 1 decimal place) along the shortest station path from 'Maple Park' to 'River Gardens'?",
+            "answer_type": "float",
+            "ground_truth": 424.7,
+            "supporting_evidence": {
+                "origin": "Maple Park",
+                "destination": "River Gardens",
+                "station_path": [
+                    "Maple Park",
+                    "Royal Nagar",
+                    "Central Square",
+                    "Silver Harbor",
+                    "Golden Square",
+                    "Crystal Market",
+                    "River Gardens"
+                ],
+                "distance_px": 424.7
+            }
+        },
+        {
+            "question_id": "NET_4107503892_Q06",
+            "dimension": "Dimension 4 - Neighbour Identification",
+            "category": "neighbour_identification_list",
+            "question_text": "Which stations are immediate neighbouring stations directly connected to 'North Junction'?",
+            "answer_type": "list",
+            "ground_truth": [
+                "Metro Colony",
+                "River Park"
+            ],
+            "supporting_evidence": {
+                "station_id": "S023",
+                "station_name": "North Junction",
+                "neighbours": [
+                    "Metro Colony",
+                    "River Park"
+                ]
+            }
+        }
+    ]
+}

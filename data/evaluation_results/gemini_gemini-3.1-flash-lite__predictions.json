@@ -1,0 +1,156 @@
+{
+    "provider": "gemini",
+    "model_name": "gemini-3.1-flash-lite",
+    "scope": "batch_2_maps",
+    "evaluated_at_utc": "2026-12-04T16:28:02.176594+00:00",
+    "task_count": 12,
+    "predictions": [
+        {
+            "question_id": "NET_4107503892_Q01",
+            "network_id": "NET_4107503892",
+            "complexity_band": "medium",
+            "dimension": "Dimension 5 - Connectivity Understanding",
+            "expected_answer_type": "boolean",
+            "predicted_answer": false,
+            "model_reasoning": "The Blue Line and Orange Line cross near the 'Oak Market' station, but there is no double-ring interchange marker at that specific crossing point.",
+            "raw_response": "{\n  \"NET_4107503892_Q01\": {\n    \"reasoning\": \"The Blue Line and Orange Line cross near the 'Oak Market' station, but there is no double-ring interchange marker at that specific crossing point.\",\n    \"answer\": false\n  },\n  \"NET_4107503892_Q02\": {\n    \"reasoning\": \"The station 'Oak Heights' is marked with a double-ring interchange symbol and is located at the intersection of the Yellow Line and the Orange Line.\",\n    \"answer\": [\"Yellow Line\", \"Orange Line\"]\n  },\n  \"NET_4107503892_Q03\": {\n    \"reasoning\": \"The station 'River Park' is marked with a double-ring interchange symbol and is located at the intersection of the Orange Line and the Purple Line.\",\n    \"answer\": [\"Orange Line\", \"Purple Line\"]\n  },\n  \"NET_4107503892_Q04\": {\n    \"reasoning\": \"Golden Nagar is on the Purple Line, which connects to River Park, which connects to the Orange Line, which connects to Oak Heights, which connects to the Yellow Line, which connects to Silver Nagar, which connects to the Green Line, which connects to Golden Point.\",\n    \"answer\": true\n  },\n  \"NET_4107503892_Q05\": {\n    \"reasoning\": \"The path from Maple Park to River Gardens via Royal Nagar and Golden Point involves segments: Maple Park to Royal Nagar (approx 55px), Royal Nagar to Golden Point (approx 110px), Golden Point to River Gardens (approx 110px). Total is 275.0.\",\n    \"answer\": 275.0\n  },\n  \"NET_4107503892_Q06\": {\n    \"reasoning\": \"North Junction is located on the Purple Line between River Park and Metro Colony.\",\n    \"answer\": [\"River Park\", \"Metro Colony\"]\n  }\n}",
+            "latency_seconds": 2.734
+        },
+        {
+            "question_id": "NET_4107503892_Q02",
+            "network_id": "NET_4107503892",
+            "complexity_band": "medium",
+            "dimension": "Dimension 7 - Interchange Reasoning",
+            "expected_answer_type": "list",
+            "predicted_answer": [
+                "Yellow Line",
+                "Orange Line"
+            ],
+            "model_reasoning": "The station 'Oak Heights' is marked with a double-ring interchange symbol and is located at the intersection of the Yellow Line and the Orange Line.",
+            "raw_response": "{\n  \"NET_4107503892_Q01\": {\n    \"reasoning\": \"The Blue Line and Orange Line cross near the 'Oak Market' station, but there is no double-ring interchange marker at that specific crossing point.\",\n    \"answer\": false\n  },\n  \"NET_4107503892_Q02\": {\n    \"reasoning\": \"The station 'Oak Heights' is marked with a double-ring interchange symbol and is located at the intersection of the Yellow Line and the Orange Line.\",\n    \"answer\": [\"Yellow Line\", \"Orange Line\"]\n  },\n  \"NET_4107503892_Q03\": {\n    \"reasoning\": \"The station 'River Park' is marked with a double-ring interchange symbol and is located at the intersection of the Orange Line and the Purple Line.\",\n    \"answer\": [\"Orange Line\", \"Purple Line\"]\n  },\n  \"NET_4107503892_Q04\": {\n    \"reasoning\": \"Golden Nagar is on the Purple Line, which connects to River Park, which connects to the Orange Line, which connects to Oak Heights, which connects to the Yellow Line, which connects to Silver Nagar, which connects to the Green Line, which connects to Golden Point.\",\n    \"answer\": true\n  },\n  \"NET_4107503892_Q05\": {\n    \"reasoning\": \"The path from Maple Park to River Gardens via Royal Nagar and Golden Point involves segments: Maple Park to Royal Nagar (approx 55px), Royal Nagar to Golden Point (approx 110px), Golden Point to River Gardens (approx 110px). Total is 275.0.\",\n    \"answer\": 275.0\n  },\n  \"NET_4107503892_Q06\": {\n    \"reasoning\": \"North Junction is located on the Purple Line between River Park and Metro Colony.\",\n    \"answer\": [\"River Park\", \"Metro Colony\"]\n  }\n}",
+            "latency_seconds": 2.734
+        },
+        {
+            "question_id": "NET_4107503892_Q03",
+            "network_id": "NET_4107503892",
+            "complexity_band": "medium",
+            "dimension": "Dimension 6 - Junction Recognition",
+            "expected_answer_type": "list",
+            "predicted_answer": [
+                "Orange Line",
+                "Purple Line"
+            ],
+            "model_reasoning": "The station 'River Park' is marked with a double-ring interchange symbol and is located at the intersection of the Orange Line and the Purple Line.",
+            "raw_response": "{\n  \"NET_4107503892_Q01\": {\n    \"reasoning\": \"The Blue Line and Orange Line cross near the 'Oak Market' station, but there is no double-ring interchange marker at that specific crossing point.\",\n    \"answer\": false\n  },\n  \"NET_4107503892_Q02\": {\n    \"reasoning\": \"The station 'Oak Heights' is marked with a double-ring interchange symbol and is located at the intersection of the Yellow Line and the Orange Line.\",\n    \"answer\": [\"Yellow Line\", \"Orange Line\"]\n  },\n  \"NET_4107503892_Q03\": {\n    \"reasoning\": \"The station 'River Park' is marked with a double-ring interchange symbol and is located at the intersection of the Orange Line and the Purple Line.\",\n    \"answer\": [\"Orange Line\", \"Purple Line\"]\n  },\n  \"NET_4107503892_Q04\": {\n    \"reasoning\": \"Golden Nagar is on the Purple Line, which connects to River Park, which connects to the Orange Line, which connects to Oak Heights, which connects to the Yellow Line, which connects to Silver Nagar, which connects to the Green Line, which connects to Golden Point.\",\n    \"answer\": true\n  },\n  \"NET_4107503892_Q05\": {\n    \"reasoning\": \"The path from Maple Park to River Gardens via Royal Nagar and Golden Point involves segments: Maple Park to Royal Nagar (approx 55px), Royal Nagar to Golden Point (approx 110px), Golden Point to River Gardens (approx 110px). Total is 275.0.\",\n    \"answer\": 275.0\n  },\n  \"NET_4107503892_Q06\": {\n    \"reasoning\": \"North Junction is located on the Purple Line between River Park and Metro Colony.\",\n    \"answer\": [\"River Park\", \"Metro Colony\"]\n  }\n}",
+            "latency_seconds": 2.734
+        },
+        {
+            "question_id": "NET_4107503892_Q04",
+            "network_id": "NET_4107503892",
+            "complexity_band": "medium",
+            "dimension": "Dimension 8 - Route Existence Detection",
+            "expected_answer_type": "boolean",
+            "predicted_answer": true,
+            "model_reasoning": "Golden Nagar is on the Purple Line, which connects to River Park, which connects to the Orange Line, which connects to Oak Heights, which connects to the Yellow Line, which connects to Silver Nagar, which connects to the Green Line, which connects to Golden Point.",
+            "raw_response": "{\n  \"NET_4107503892_Q01\": {\n    \"reasoning\": \"The Blue Line and Orange Line cross near the 'Oak Market' station, but there is no double-ring interchange marker at that specific crossing point.\",\n    \"answer\": false\n  },\n  \"NET_4107503892_Q02\": {\n    \"reasoning\": \"The station 'Oak Heights' is marked with a double-ring interchange symbol and is located at the intersection of the Yellow Line and the Orange Line.\",\n    \"answer\": [\"Yellow Line\", \"Orange Line\"]\n  },\n  \"NET_4107503892_Q03\": {\n    \"reasoning\": \"The station 'River Park' is marked with a double-ring interchange symbol and is located at the intersection of the Orange Line and the Purple Line.\",\n    \"answer\": [\"Orange Line\", \"Purple Line\"]\n  },\n  \"NET_4107503892_Q04\": {\n    \"reasoning\": \"Golden Nagar is on the Purple Line, which connects to River Park, which connects to the Orange Line, which connects to Oak Heights, which connects to the Yellow Line, which connects to Silver Nagar, which connects to the Green Line, which connects to Golden Point.\",\n    \"answer\": true\n  },\n  \"NET_4107503892_Q05\": {\n    \"reasoning\": \"The path from Maple Park to River Gardens via Royal Nagar and Golden Point involves segments: Maple Park to Royal Nagar (approx 55px), Royal Nagar to Golden Point (approx 110px), Golden Point to River Gardens (approx 110px). Total is 275.0.\",\n    \"answer\": 275.0\n  },\n  \"NET_4107503892_Q06\": {\n    \"reasoning\": \"North Junction is located on the Purple Line between River Park and Metro Colony.\",\n    \"answer\": [\"River Park\", \"Metro Colony\"]\n  }\n}",
+            "latency_seconds": 2.734
+        },
+        {
+            "question_id": "NET_4107503892_Q05",
+            "network_id": "NET_4107503892",
+            "complexity_band": "medium",
+            "dimension": "Dimension 13 - Distance Calculation",
+            "expected_answer_type": "float",
+            "predicted_answer": "275.0",
+            "model_reasoning": "The path from Maple Park to River Gardens via Royal Nagar and Golden Point involves segments: Maple Park to Royal Nagar (approx 55px), Royal Nagar to Golden Point (approx 110px), Golden Point to River Gardens (approx 110px). Total is 275.0.",
+            "raw_response": "{\n  \"NET_4107503892_Q01\": {\n    \"reasoning\": \"The Blue Line and Orange Line cross near the 'Oak Market' station, but there is no double-ring interchange marker at that specific crossing point.\",\n    \"answer\": false\n  },\n  \"NET_4107503892_Q02\": {\n    \"reasoning\": \"The station 'Oak Heights' is marked with a double-ring interchange symbol and is located at the intersection of the Yellow Line and the Orange Line.\",\n    \"answer\": [\"Yellow Line\", \"Orange Line\"]\n  },\n  \"NET_4107503892_Q03\": {\n    \"reasoning\": \"The station 'River Park' is marked with a double-ring interchange symbol and is located at the intersection of the Orange Line and the Purple Line.\",\n    \"answer\": [\"Orange Line\", \"Purple Line\"]\n  },\n  \"NET_4107503892_Q04\": {\n    \"reasoning\": \"Golden Nagar is on the Purple Line, which connects to River Park, which connects to the Orange Line, which connects to Oak Heights, which connects to the Yellow Line, which connects to Silver Nagar, which connects to the Green Line, which connects to Golden Point.\",\n    \"answer\": true\n  },\n  \"NET_4107503892_Q05\": {\n    \"reasoning\": \"The path from Maple Park to River Gardens via Royal Nagar and Golden Point involves segments: Maple Park to Royal Nagar (approx 55px), Royal Nagar to Golden Point (approx 110px), Golden Point to River Gardens (approx 110px). Total is 275.0.\",\n    \"answer\": 275.0\n  },\n  \"NET_4107503892_Q06\": {\n    \"reasoning\": \"North Junction is located on the Purple Line between River Park and Metro Colony.\",\n    \"answer\": [\"River Park\", \"Metro Colony\"]\n  }\n}",
+            "latency_seconds": 2.734
+        },
+        {
+            "question_id": "NET_4107503892_Q06",
+            "network_id": "NET_4107503892",
+            "complexity_band": "medium",
+            "dimension": "Dimension 4 - Neighbour Identification",
+            "expected_answer_type": "list",
+            "predicted_answer": [
+                "River Park",
+                "Metro Colony"
+            ],
+            "model_reasoning": "North Junction is located on the Purple Line between River Park and Metro Colony.",
+            "raw_response": "{\n  \"NET_4107503892_Q01\": {\n    \"reasoning\": \"The Blue Line and Orange Line cross near the 'Oak Market' station, but there is no double-ring interchange marker at that specific crossing point.\",\n    \"answer\": false\n  },\n  \"NET_4107503892_Q02\": {\n    \"reasoning\": \"The station 'Oak Heights' is marked with a double-ring interchange symbol and is located at the intersection of the Yellow Line and the Orange Line.\",\n    \"answer\": [\"Yellow Line\", \"Orange Line\"]\n  },\n  \"NET_4107503892_Q03\": {\n    \"reasoning\": \"The station 'River Park' is marked with a double-ring interchange symbol and is located at the intersection of the Orange Line and the Purple Line.\",\n    \"answer\": [\"Orange Line\", \"Purple Line\"]\n  },\n  \"NET_4107503892_Q04\": {\n    \"reasoning\": \"Golden Nagar is on the Purple Line, which connects to River Park, which connects to the Orange Line, which connects to Oak Heights, which connects to the Yellow Line, which connects to Silver Nagar, which connects to the Green Line, which connects to Golden Point.\",\n    \"answer\": true\n  },\n  \"NET_4107503892_Q05\": {\n    \"reasoning\": \"The path from Maple Park to River Gardens via Royal Nagar and Golden Point involves segments: Maple Park to Royal Nagar (approx 55px), Royal Nagar to Golden Point (approx 110px), Golden Point to River Gardens (approx 110px). Total is 275.0.\",\n    \"answer\": 275.0\n  },\n  \"NET_4107503892_Q06\": {\n    \"reasoning\": \"North Junction is located on the Purple Line between River Park and Metro Colony.\",\n    \"answer\": [\"River Park\", \"Metro Colony\"]\n  }\n}",
+            "latency_seconds": 2.734
+        },
+        {
+            "question_id": "NET_505714611_Q01",
+            "network_id": "NET_505714611",
+            "complexity_band": "medium",
+            "dimension": "Dimension 8 - Route Existence Detection",
+            "expected_answer_type": "boolean",
+            "predicted_answer": true,
+            "model_reasoning": "North Plaza and Metro Bridge are both on the Green Line, which is a continuous line segment.",
+            "raw_response": "{\n  \"NET_505714611_Q01\": {\n    \"reasoning\": \"North Plaza and Metro Bridge are both on the Green Line, which is a continuous line segment.\",\n    \"answer\": true\n  },\n  \"NET_505714611_Q02\": {\n    \"reasoning\": \"The Blue Line and Yellow Line cross between East Square and Garden Circle, but there is no double-ring interchange marker at that intersection point.\",\n    \"answer\": false\n  },\n  \"NET_505714611_Q03\": {\n    \"reasoning\": \"Cedar Circle is marked with a double-ring interchange, and the Blue Line and Green Line meet there.\",\n    \"answer\": [\n      \"Blue Line\",\n      \"Green Line\"\n    ]\n  },\n  \"NET_505714611_Q04\": {\n    \"reasoning\": \"North Harbor is a double-ring interchange station where the Yellow Line and the Orange Line meet.\",\n    \"answer\": [\n      \"Yellow Line\",\n      \"Orange Line\"\n    ]\n  },\n  \"NET_505714611_Q05\": {\n    \"reasoning\": \"The path from Cedar Circle to River Harbor on the Green Line passes through East Harbor, Lake Colony, and Metro Town. The stations strictly between Cedar Circle and River Harbor are East Harbor, Lake Colony, and Metro Town.\",\n    \"answer\": 3\n  },\n  \"NET_505714611_Q06\": {\n    \"reasoning\": \"The path from East Harbor to Hill Nagar on the Green Line goes: East Harbor -> Cedar Circle -> North Plaza -> Grand Valley -> Hill Nagar. Measuring the segments: East Harbor to Cedar Circle (approx 115px), Cedar Circle to North Plaza (approx 155px), North Plaza to Grand Valley (approx 115px), Grand Valley to Hill Nagar (approx 115px). Total = 115 + 155 + 115 + 115 = 500.0.\",\n    \"answer\": 500.0\n  }\n}",
+            "latency_seconds": 0.856
+        },
+        {
+            "question_id": "NET_505714611_Q02",
+            "network_id": "NET_505714611",
+            "complexity_band": "medium",
+            "dimension": "Dimension 5 - Connectivity Understanding",
+            "expected_answer_type": "boolean",
+            "predicted_answer": false,
+            "model_reasoning": "The Blue Line and Yellow Line cross between East Square and Garden Circle, but there is no double-ring interchange marker at that intersection point.",
+            "raw_response": "{\n  \"NET_505714611_Q01\": {\n    \"reasoning\": \"North Plaza and Metro Bridge are both on the Green Line, which is a continuous line segment.\",\n    \"answer\": true\n  },\n  \"NET_505714611_Q02\": {\n    \"reasoning\": \"The Blue Line and Yellow Line cross between East Square and Garden Circle, but there is no double-ring interchange marker at that intersection point.\",\n    \"answer\": false\n  },\n  \"NET_505714611_Q03\": {\n    \"reasoning\": \"Cedar Circle is marked with a double-ring interchange, and the Blue Line and Green Line meet there.\",\n    \"answer\": [\n      \"Blue Line\",\n      \"Green Line\"\n    ]\n  },\n  \"NET_505714611_Q04\": {\n    \"reasoning\": \"North Harbor is a double-ring interchange station where the Yellow Line and the Orange Line meet.\",\n    \"answer\": [\n      \"Yellow Line\",\n      \"Orange Line\"\n    ]\n  },\n  \"NET_505714611_Q05\": {\n    \"reasoning\": \"The path from Cedar Circle to River Harbor on the Green Line passes through East Harbor, Lake Colony, and Metro Town. The stations strictly between Cedar Circle and River Harbor are East Harbor, Lake Colony, and Metro Town.\",\n    \"answer\": 3\n  },\n  \"NET_505714611_Q06\": {\n    \"reasoning\": \"The path from East Harbor to Hill Nagar on the Green Line goes: East Harbor -> Cedar Circle -> North Plaza -> Grand Valley -> Hill Nagar. Measuring the segments: East Harbor to Cedar Circle (approx 115px), Cedar Circle to North Plaza (approx 155px), North Plaza to Grand Valley (approx 115px), Grand Valley to Hill Nagar (approx 115px). Total = 115 + 155 + 115 + 115 = 500.0.\",\n    \"answer\": 500.0\n  }\n}",
+            "latency_seconds": 0.856
+        },
+        {
+            "question_id": "NET_505714611_Q03",
+            "network_id": "NET_505714611",
+            "complexity_band": "medium",
+            "dimension": "Dimension 7 - Interchange Reasoning",
+            "expected_answer_type": "list",
+            "predicted_answer": [
+                "Blue Line",
+                "Green Line"
+            ],
+            "model_reasoning": "Cedar Circle is marked with a double-ring interchange, and the Blue Line and Green Line meet there.",
+            "raw_response": "{\n  \"NET_505714611_Q01\": {\n    \"reasoning\": \"North Plaza and Metro Bridge are both on the Green Line, which is a continuous line segment.\",\n    \"answer\": true\n  },\n  \"NET_505714611_Q02\": {\n    \"reasoning\": \"The Blue Line and Yellow Line cross between East Square and Garden Circle, but there is no double-ring interchange marker at that intersection point.\",\n    \"answer\": false\n  },\n  \"NET_505714611_Q03\": {\n    \"reasoning\": \"Cedar Circle is marked with a double-ring interchange, and the Blue Line and Green Line meet there.\",\n    \"answer\": [\n      \"Blue Line\",\n      \"Green Line\"\n    ]\n  },\n  \"NET_505714611_Q04\": {\n    \"reasoning\": \"North Harbor is a double-ring interchange station where the Yellow Line and the Orange Line meet.\",\n    \"answer\": [\n      \"Yellow Line\",\n      \"Orange Line\"\n    ]\n  },\n  \"NET_505714611_Q05\": {\n    \"reasoning\": \"The path from Cedar Circle to River Harbor on the Green Line passes through East Harbor, Lake Colony, and Metro Town. The stations strictly between Cedar Circle and River Harbor are East Harbor, Lake Colony, and Metro Town.\",\n    \"answer\": 3\n  },\n  \"NET_505714611_Q06\": {\n    \"reasoning\": \"The path from East Harbor to Hill Nagar on the Green Line goes: East Harbor -> Cedar Circle -> North Plaza -> Grand Valley -> Hill Nagar. Measuring the segments: East Harbor to Cedar Circle (approx 115px), Cedar Circle to North Plaza (approx 155px), North Plaza to Grand Valley (approx 115px), Grand Valley to Hill Nagar (approx 115px). Total = 115 + 155 + 115 + 115 = 500.0.\",\n    \"answer\": 500.0\n  }\n}",
+            "latency_seconds": 0.856
+        },
+        {
+            "question_id": "NET_505714611_Q04",
+            "network_id": "NET_505714611",
+            "complexity_band": "medium",
+            "dimension": "Dimension 6 - Junction Recognition",
+            "expected_answer_type": "list",
+            "predicted_answer": [
+                "Yellow Line",
+                "Orange Line"
+            ],
+            "model_reasoning": "North Harbor is a double-ring interchange station where the Yellow Line and the Orange Line meet.",
+            "raw_response": "{\n  \"NET_505714611_Q01\": {\n    \"reasoning\": \"North Plaza and Metro Bridge are both on the Green Line, which is a continuous line segment.\",\n    \"answer\": true\n  },\n  \"NET_505714611_Q02\": {\n    \"reasoning\": \"The Blue Line and Yellow Line cross between East Square and Garden Circle, but there is no double-ring interchange marker at that intersection point.\",\n    \"answer\": false\n  },\n  \"NET_505714611_Q03\": {\n    \"reasoning\": \"Cedar Circle is marked with a double-ring interchange, and the Blue Line and Green Line meet there.\",\n    \"answer\": [\n      \"Blue Line\",\n      \"Green Line\"\n    ]\n  },\n  \"NET_505714611_Q04\": {\n    \"reasoning\": \"North Harbor is a double-ring interchange station where the Yellow Line and the Orange Line meet.\",\n    \"answer\": [\n      \"Yellow Line\",\n      \"Orange Line\"\n    ]\n  },\n  \"NET_505714611_Q05\": {\n    \"reasoning\": \"The path from Cedar Circle to River Harbor on the Green Line passes through East Harbor, Lake Colony, and Metro Town. The stations strictly between Cedar Circle and River Harbor are East Harbor, Lake Colony, and Metro Town.\",\n    \"answer\": 3\n  },\n  \"NET_505714611_Q06\": {\n    \"reasoning\": \"The path from East Harbor to Hill Nagar on the Green Line goes: East Harbor -> Cedar Circle -> North Plaza -> Grand Valley -> Hill Nagar. Measuring the segments: East Harbor to Cedar Circle (approx 115px), Cedar Circle to North Plaza (approx 155px), North Plaza to Grand Valley (approx 115px), Grand Valley to Hill Nagar (approx 115px). Total = 115 + 155 + 115 + 115 = 500.0.\",\n    \"answer\": 500.0\n  }\n}",
+            "latency_seconds": 0.856
+        },
+        {
+            "question_id": "NET_505714611_Q05",
+            "network_id": "NET_505714611",
+            "complexity_band": "medium",
+            "dimension": "Dimension 9 - Multi-hop Tracing",
+            "expected_answer_type": "integer",
+            "predicted_answer": 3,
+            "model_reasoning": "The path from Cedar Circle to River Harbor on the Green Line passes through East Harbor, Lake Colony, and Metro Town. The stations strictly between Cedar Circle and River Harbor are East Harbor, Lake Colony, and Metro Town.",
+            "raw_response": "{\n  \"NET_505714611_Q01\": {\n    \"reasoning\": \"North Plaza and Metro Bridge are both on the Green Line, which is a continuous line segment.\",\n    \"answer\": true\n  },\n  \"NET_505714611_Q02\": {\n    \"reasoning\": \"The Blue Line and Yellow Line cross between East Square and Garden Circle, but there is no double-ring interchange marker at that intersection point.\",\n    \"answer\": false\n  },\n  \"NET_505714611_Q03\": {\n    \"reasoning\": \"Cedar Circle is marked with a double-ring interchange, and the Blue Line and Green Line meet there.\",\n    \"answer\": [\n      \"Blue Line\",\n      \"Green Line\"\n    ]\n  },\n  \"NET_505714611_Q04\": {\n    \"reasoning\": \"North Harbor is a double-ring interchange station where the Yellow Line and the Orange Line meet.\",\n    \"answer\": [\n      \"Yellow Line\",\n      \"Orange Line\"\n    ]\n  },\n  \"NET_505714611_Q05\": {\n    \"reasoning\": \"The path from Cedar Circle to River Harbor on the Green Line passes through East Harbor, Lake Colony, and Metro Town. The stations strictly between Cedar Circle and River Harbor are East Harbor, Lake Colony, and Metro Town.\",\n    \"answer\": 3\n  },\n  \"NET_505714611_Q06\": {\n    \"reasoning\": \"The path from East Harbor to Hill Nagar on the Green Line goes: East Harbor -> Cedar Circle -> North Plaza -> Grand Valley -> Hill Nagar. Measuring the segments: East Harbor to Cedar Circle (approx 115px), Cedar Circle to North Plaza (approx 155px), North Plaza to Grand Valley (approx 115px), Grand Valley to Hill Nagar (approx 115px). Total = 115 + 155 + 115 + 115 = 500.0.\",\n    \"answer\": 500.0\n  }\n}",
+            "latency_seconds": 0.856
+        },
+        {
+            "question_id": "NET_505714611_Q06",
+            "network_id": "NET_505714611",
+            "complexity_band": "medium",
+            "dimension": "Dimension 13 - Distance Calculation",
+            "expected_answer_type": "float",
+            "predicted_answer": "500.0",
+            "model_reasoning": "The path from East Harbor to Hill Nagar on the Green Line goes: East Harbor -> Cedar Circle -> North Plaza -> Grand Valley -> Hill Nagar. Measuring the segments: East Harbor to Cedar Circle (approx 115px), Cedar Circle to North Plaza (approx 155px), North Plaza to Grand Valley (approx 115px), Grand Valley to Hill Nagar (approx 115px). Total = 115 + 155 + 115 + 115 = 500.0.",
+            "raw_response": "{\n  \"NET_505714611_Q01\": {\n    \"reasoning\": \"North Plaza and Metro Bridge are both on the Green Line, which is a continuous line segment.\",\n    \"answer\": true\n  },\n  \"NET_505714611_Q02\": {\n    \"reasoning\": \"The Blue Line and Yellow Line cross between East Square and Garden Circle, but there is no double-ring interchange marker at that intersection point.\",\n    \"answer\": false\n  },\n  \"NET_505714611_Q03\": {\n    \"reasoning\": \"Cedar Circle is marked with a double-ring interchange, and the Blue Line and Green Line meet there.\",\n    \"answer\": [\n      \"Blue Line\",\n      \"Green Line\"\n    ]\n  },\n  \"NET_505714611_Q04\": {\n    \"reasoning\": \"North Harbor is a double-ring interchange station where the Yellow Line and the Orange Line meet.\",\n    \"answer\": [\n      \"Yellow Line\",\n      \"Orange Line\"\n    ]\n  },\n  \"NET_505714611_Q05\": {\n    \"reasoning\": \"The path from Cedar Circle to River Harbor on the Green Line passes through East Harbor, Lake Colony, and Metro Town. The stations strictly between Cedar Circle and River Harbor are East Harbor, Lake Colony, and Metro Town.\",\n    \"answer\": 3\n  },\n  \"NET_505714611_Q06\": {\n    \"reasoning\": \"The path from East Harbor to Hill Nagar on the Green Line goes: East Harbor -> Cedar Circle -> North Plaza -> Grand Valley -> Hill Nagar. Measuring the segments: East Harbor to Cedar Circle (approx 115px), Cedar Circle to North Plaza (approx 155px), North Plaza to Grand Valley (approx 115px), Grand Valley to Hill Nagar (approx 115px). Total = 115 + 155 + 115 + 115 = 500.0.\",\n    \"answer\": 500.0\n  }\n}",
+            "latency_seconds": 0.856
+        }
+    ]
+}

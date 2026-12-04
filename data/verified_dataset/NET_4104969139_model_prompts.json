@@ -1,0 +1,44 @@
+{
+    "network_id": "NET_4104969139",
+    "complexity_band": "hard",
+    "image_path": "data\\generated_images\\NET_4104969139.png",
+    "question_count": 6,
+    "questions": [
+        {
+            "question_id": "NET_4104969139_Q01",
+            "dimension": "Dimension 5 - Connectivity Understanding",
+            "question_text": "Do the Cyan Line and the Blue Line connect at a shared interchange station?",
+            "expected_answer_type": "boolean"
+        },
+        {
+            "question_id": "NET_4104969139_Q02",
+            "dimension": "Dimension 7 - Interchange Reasoning",
+            "question_text": "Which metro lines intersect and allow transfers at 'Park Road'?",
+            "expected_answer_type": "list"
+        },
+        {
+            "question_id": "NET_4104969139_Q03",
+            "dimension": "Dimension 6 - Junction Recognition",
+            "question_text": "Which metro lines meet at the junction station 'Green Valley'?",
+            "expected_answer_type": "list"
+        },
+        {
+            "question_id": "NET_4104969139_Q04",
+            "dimension": "Dimension 8 - Route Existence Detection",
+            "question_text": "Is it possible to travel from 'North Road' to 'Silver Valley' using the metro network?",
+            "expected_answer_type": "boolean"
+        },
+        {
+            "question_id": "NET_4104969139_Q05",
+            "dimension": "Dimension 12 - Minimum Interchange Reasoning",
+            "question_text": "Assuming all stations and lines are operating normally, what is the minimum number of line transfers required to travel from 'Silver Junction' to 'Silver Point'?",
+            "expected_answer_type": "integer"
+        },
+        {
+            "question_id": "NET_4104969139_Q06",
+            "dimension": "Dimension 1 - Basic Visual Recognition",
+            "question_text": "Which metro line serves the station 'East Street'?",
+            "expected_answer_type": "string"
+        }
+    ]
+}

@@ -1,0 +1,44 @@
+{
+    "network_id": "NET_1270740978",
+    "complexity_band": "easy",
+    "image_path": "data\\generated_images\\NET_1270740978.png",
+    "question_count": 6,
+    "questions": [
+        {
+            "question_id": "NET_1270740978_Q01",
+            "dimension": "Dimension 9 - Interchange Reasoning",
+            "question_text": "Which metro lines intersect and allow transfers at 'North Harbor'?",
+            "expected_answer_type": "list"
+        },
+        {
+            "question_id": "NET_1270740978_Q02",
+            "dimension": "Dimension 3 - Multi-Hop Tracing",
+            "question_text": "Following the Yellow Line directly from 'Garden Point' to 'Lake Cross' along the shortest segment, how many intermediate stations lie strictly between them?",
+            "expected_answer_type": "integer"
+        },
+        {
+            "question_id": "NET_1270740978_Q03",
+            "dimension": "Dimension 14 - Network Change and Failure Reasoning",
+            "question_text": "Suppose 'Golden Valley' station is temporarily closed and trains cannot pass through it. Can a passenger still travel between 'Park Junction' and 'Green Center' using an alternative path?",
+            "expected_answer_type": "boolean"
+        },
+        {
+            "question_id": "NET_1270740978_Q04",
+            "dimension": "Dimension 15 - Combined Multi-Dimensional Reasoning",
+            "question_text": "A passenger starts at 'Garden Point' on the Yellow Line, transfers at 'Green Park' onto the Blue Line, and travels to 'River Valley' taking the shortest segment along each line. How many total train stops (segments) does this journey take?",
+            "expected_answer_type": "integer"
+        },
+        {
+            "question_id": "NET_1270740978_Q05",
+            "dimension": "Dimension 11 - Alternative Route Reasoning",
+            "question_text": "Assuming all stations and lines are operating normally, what is the minimum number of line transfers required to travel from 'Metro Town' to 'Park Junction'?",
+            "expected_answer_type": "integer"
+        },
+        {
+            "question_id": "NET_1270740978_Q06",
+            "dimension": "Dimension 2 - Connectivity Understanding",
+            "question_text": "Do the Red Line and the Blue Line connect at a shared interchange station?",
+            "expected_answer_type": "boolean"
+        }
+    ]
+}

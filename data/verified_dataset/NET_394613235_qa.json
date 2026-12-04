@@ -1,0 +1,119 @@
+{
+    "network_id": "NET_394613235",
+    "network_seed": 394613235,
+    "qa_seed": 203097850,
+    "complexity_band": "medium",
+    "image_filename": "NET_394613235.png",
+    "question_count": 6,
+    "questions": [
+        {
+            "question_id": "NET_394613235_Q01",
+            "dimension": "Dimension 5 - Connectivity Understanding",
+            "category": "true_interchange_connection",
+            "question_text": "Do the Purple Line and the Orange Line connect at a shared interchange station?",
+            "answer_type": "boolean",
+            "ground_truth": true,
+            "supporting_evidence": {
+                "route_a": "Purple Line",
+                "route_b": "Orange Line",
+                "interchange_station": "Garden Square"
+            }
+        },
+        {
+            "question_id": "NET_394613235_Q02",
+            "dimension": "Dimension 7 - Interchange Reasoning",
+            "category": "valid_interchange_lines",
+            "question_text": "Which metro lines intersect and allow transfers at 'Green Plaza'?",
+            "answer_type": "list",
+            "ground_truth": [
+                "Blue Line",
+                "Red Line"
+            ],
+            "supporting_evidence": {
+                "station_id": "S004",
+                "station_name": "Green Plaza",
+                "routes": [
+                    "Blue Line",
+                    "Red Line"
+                ]
+            }
+        },
+        {
+            "question_id": "NET_394613235_Q03",
+            "dimension": "Dimension 8 - Route Existence Detection",
+            "category": "unreachable_isolated_station",
+            "question_text": "Is it possible to travel from 'North Junction' to 'Silver Square' using the metro network?",
+            "answer_type": "boolean",
+            "ground_truth": false,
+            "supporting_evidence": {
+                "origin": "North Junction",
+                "destination": "Silver Square",
+                "reason": "Destination is an isolated station with no track connections."
+            }
+        },
+        {
+            "question_id": "NET_394613235_Q04",
+            "dimension": "Dimension 6 - Junction Recognition",
+            "category": "junction_lines_at_station",
+            "question_text": "Which metro lines meet at the junction station 'Oak Plaza'?",
+            "answer_type": "list",
+            "ground_truth": [
+                "Brown Line",
+                "Green Line"
+            ],
+            "supporting_evidence": {
+                "station_id": "S001",
+                "station_name": "Oak Plaza",
+                "routes": [
+                    "Brown Line",
+                    "Green Line"
+                ]
+            }
+        },
+        {
+            "question_id": "NET_394613235_Q05",
+            "dimension": "Dimension 12 - Minimum Interchange Reasoning",
+            "category": "alternative_routes_and_transfers",
+            "question_text": "Assuming all stations and lines are operating normally, what is the minimum number of line transfers required to travel from 'West Street' to 'Oak Heights'?",
+            "answer_type": "integer",
+            "ground_truth": 2,
+            "supporting_evidence": {
+                "origin": "West Street",
+                "destination": "Oak Heights",
+                "optimal_station_path": [
+                    "West Street",
+                    "Royal Colony",
+                    "Silver Circle",
+                    "South Cross",
+                    "Garden Square",
+                    "Park Cross",
+                    "Maple Center",
+                    "Oak Heights"
+                ],
+                "routes_used": [
+                    "Pink Line",
+                    "Orange Line",
+                    "Purple Line"
+                ],
+                "total_stops": 7
+            }
+        },
+        {
+            "question_id": "NET_394613235_Q06",
+            "dimension": "Dimension 1 - Basic Visual Recognition",
+            "category": "global_loop_identification",
+            "question_text": "How many metro lines on this map form closed circular loops?",
+            "answer_type": "integer",
+            "ground_truth": 5,
+            "supporting_evidence": {
+                "loop_routes": [
+                    "Brown Line",
+                    "Green Line",
+                    "Pink Line",
+                    "Purple Line",
+                    "Red Line"
+                ]
+            }
+        }
+    ]
+}

@@ -1,0 +1,108 @@
+{
+    "network_id": "NET_973032306",
+    "network_seed": 973032306,
+    "qa_seed": 853509744,
+    "complexity_band": "medium",
+    "image_filename": "NET_973032306.png",
+    "question_count": 6,
+    "questions": [
+        {
+            "question_id": "NET_973032306_Q01",
+            "dimension": "Dimension 7 - Interchange Reasoning",
+            "category": "valid_interchange_lines",
+            "question_text": "Which metro lines intersect and allow transfers at 'Lake Circle'?",
+            "answer_type": "list",
+            "ground_truth": [
+                "Blue Line",
+                "Red Line"
+            ],
+            "supporting_evidence": {
+                "station_id": "S002",
+                "station_name": "Lake Circle",
+                "routes": [
+                    "Blue Line",
+                    "Red Line"
+                ]
+            }
+        },
+        {
+            "question_id": "NET_973032306_Q02",
+            "dimension": "Dimension 6 - Junction Recognition",
+            "category": "junction_lines_at_station",
+            "question_text": "Which metro lines meet at the junction station 'Oak Road'?",
+            "answer_type": "list",
+            "ground_truth": [
+                "Blue Line",
+                "Red Line"
+            ],
+            "supporting_evidence": {
+                "station_id": "S005",
+                "station_name": "Oak Road",
+                "routes": [
+                    "Blue Line",
+                    "Red Line"
+                ]
+            }
+        },
+        {
+            "question_id": "NET_973032306_Q03",
+            "dimension": "Dimension 5 - Connectivity Understanding",
+            "category": "true_interchange_connection",
+            "question_text": "Do the Red Line and the Green Line connect at a shared interchange station?",
+            "answer_type": "boolean",
+            "ground_truth": true,
+            "supporting_evidence": {
+                "route_a": "Red Line",
+                "route_b": "Green Line",
+                "interchange_station": "River Junction"
+            }
+        },
+        {
+            "question_id": "NET_973032306_Q04",
+            "dimension": "Dimension 8 - Route Existence Detection",
+            "category": "route_existence_pair",
+            "question_text": "Does a valid connected path exist between 'Oak Bridge' and 'South Nagar' on the metro network?",
+            "answer_type": "boolean",
+            "ground_truth": true,
+            "supporting_evidence": {
+                "origin": "Oak Bridge",
+                "destination": "South Nagar",
+                "reachable": true
+            }
+        },
+        {
+            "question_id": "NET_973032306_Q05",
+            "dimension": "Dimension 2 - Line Identification",
+            "category": "line_identification_station_membership",
+            "question_text": "Does 'River Junction' lie along the Green Line?",
+            "answer_type": "boolean",
+            "ground_truth": true,
+            "supporting_evidence": {
+                "route_id": "R03",
+                "route_name": "Green Line",
+                "station_name": "River Junction"
+            }
+        },
+        {
+            "question_id": "NET_973032306_Q06",
+            "dimension": "Dimension 10 - Shortest Route Reasoning",
+            "category": "shortest_route_min_stops",
+            "question_text": "What is the minimum number of stops (track segments) on a shortest valid path from 'Lake Circle' to 'Crystal Point'?",
+            "answer_type": "integer",
+            "ground_truth": 5,
+            "supporting_evidence": {
+                "origin": "Lake Circle",
+                "destination": "Crystal Point",
+                "shortest_station_path": [
+                    "Lake Circle",
+                    "Lake Heights",
+                    "East Heights",
+                    "Metro Square",
+                    "Lake Gardens",
+                    "Crystal Point"
+                ],
+                "min_stops": 5
+            }
+        }
+    ]
+}

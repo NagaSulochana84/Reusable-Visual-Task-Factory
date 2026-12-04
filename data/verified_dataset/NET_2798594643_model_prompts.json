@@ -1,0 +1,44 @@
+{
+    "network_id": "NET_2798594643",
+    "complexity_band": "hard",
+    "image_path": "data\\generated_images\\NET_2798594643.png",
+    "question_count": 6,
+    "questions": [
+        {
+            "question_id": "NET_2798594643_Q01",
+            "dimension": "Dimension 5 - Connectivity Understanding",
+            "question_text": "Do the Orange Line and the Purple Line connect at a shared interchange station?",
+            "expected_answer_type": "boolean"
+        },
+        {
+            "question_id": "NET_2798594643_Q02",
+            "dimension": "Dimension 7 - Interchange Reasoning",
+            "question_text": "Can a passenger transfer between the Pink Line and the Purple Line at 'West Town'?",
+            "expected_answer_type": "boolean"
+        },
+        {
+            "question_id": "NET_2798594643_Q03",
+            "dimension": "Dimension 8 - Route Existence Detection",
+            "question_text": "Does a valid connected path exist between 'North Market' and 'Silver Colony' on the metro network?",
+            "expected_answer_type": "boolean"
+        },
+        {
+            "question_id": "NET_2798594643_Q04",
+            "dimension": "Dimension 6 - Junction Recognition",
+            "question_text": "Which metro lines meet at the junction station 'Hill Street'?",
+            "expected_answer_type": "list"
+        },
+        {
+            "question_id": "NET_2798594643_Q05",
+            "dimension": "Dimension 10 - Shortest Route Reasoning",
+            "question_text": "What is the minimum number of stops (track segments) on a shortest valid path from 'Maple Valley' to 'River Heights'?",
+            "expected_answer_type": "integer"
+        },
+        {
+            "question_id": "NET_2798594643_Q06",
+            "dimension": "Dimension 3 - Station Counting",
+            "question_text": "How many distinct stations are located along the Brown Line?",
+            "expected_answer_type": "integer"
+        }
+    ]
+}

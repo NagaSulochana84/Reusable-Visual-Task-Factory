@@ -1,0 +1,44 @@
+{
+    "network_id": "NET_2284434609",
+    "complexity_band": "hard",
+    "image_path": "data\\generated_images\\NET_2284434609.png",
+    "question_count": 6,
+    "questions": [
+        {
+            "question_id": "NET_2284434609_Q01",
+            "dimension": "Dimension 13 - Global Network Understanding",
+            "question_text": "Which stations on the map are completely isolated and not connected to any metro line?",
+            "expected_answer_type": "list"
+        },
+        {
+            "question_id": "NET_2284434609_Q02",
+            "dimension": "Dimension 10 - Route Existence and Reachability",
+            "question_text": "Is it possible to travel from 'River Bridge' to 'Lake Street' using the metro network?",
+            "expected_answer_type": "boolean"
+        },
+        {
+            "question_id": "NET_2284434609_Q03",
+            "dimension": "Dimension 14 - Network Change and Failure Reasoning",
+            "question_text": "Suppose 'South Plaza' station is temporarily closed and trains cannot pass through it. Can a passenger still travel between 'Garden Square' and 'Green Nagar' using an alternative path?",
+            "expected_answer_type": "boolean"
+        },
+        {
+            "question_id": "NET_2284434609_Q04",
+            "dimension": "Dimension 1 - Basic Visual Recognition",
+            "question_text": "How many distinct stations are located along the Green Line?",
+            "expected_answer_type": "integer"
+        },
+        {
+            "question_id": "NET_2284434609_Q05",
+            "dimension": "Dimension 9 - Interchange Reasoning",
+            "question_text": "Which metro lines intersect and allow transfers at 'Hill Bridge'?",
+            "expected_answer_type": "list"
+        },
+        {
+            "question_id": "NET_2284434609_Q06",
+            "dimension": "Dimension 2 - Connectivity Understanding",
+            "question_text": "At the point on the map where the Purple Line and the Pink Line visually cross each other, is there an interchange station connecting these two lines where a passenger can transfer?",
+            "expected_answer_type": "boolean"
+        }
+    ]
+}

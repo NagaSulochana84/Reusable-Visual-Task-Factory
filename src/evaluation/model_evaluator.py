@@ -28,9 +28,8 @@ SYSTEM_INSTRUCTION = (
     "matching each question's exact expected_answer_type (integer, boolean, string, or list)."
 )
 
-
 def query_gemini_batch(image_path, prompt_text, model_name, max_retries=2, fallback_model=None):
-    """Query Google Gemini Vision once per map with fast 503/429 retry and model failover."""
+    """Query Google Gemini Vision once per map with exponential backoff across a model fallback chain."""
     api_key = os.environ.get("GEMINI_API_KEY")
     if not api_key:
         raise EnvironmentError("GEMINI_API_KEY is not set. Run: $env:GEMINI_API_KEY='your_key_here'")
@@ -54,50 +53,53 @@ def query_gemini_batch(image_path, prompt_text, model_name, max_retries=2, fallb
             cfg["thinking_config"] = types.ThinkingConfig(thinking_budget=512)
         return types.GenerateContentConfig(**cfg)
 
-    for attempt in range(1, max_retries + 1):
-        try:
-            response = client.models.generate_content(
-                model=model_name,
-                contents=[
-                    types.Part.from_bytes(data=image_bytes, mime_type="image/png"),
-                    prompt_text,
-                ],
-                config=_build_config(model_name),
-            )
-            time.sleep(3.0)
-            return response.text
-        except Exception as err:
-            err_str = str(err).lower()
-            is_retryable = any(
-                k in err_str for k in ("429", "500", "502", "503", "504", "timeout", "timed out", "unavailable")
-            )
-            if is_retryable and attempt < max_retries:
-                wait_sec = 60 if "429" in err_str else 5
-                print(f"    [{model_name} busy - retrying in {wait_sec}s]...")
-                time.sleep(wait_sec)
-            elif is_retryable and fallback_model and fallback_model != model_name:
-                print(f"    [{model_name} overloaded -> switching to {fallback_model}]...")
+    # Ordered model chain to survive single-model 503 high-demand spikes
+    candidate_models = [model_name]
+    for fb in (fallback_model, "gemini-2.5-flash-lite", "gemini-3.1-flash-lite"):
+        if fb and fb not in candidate_models:
+            candidate_models.append(fb)
+
+    last_err = None
+    for target_model in candidate_models:
+        for attempt in range(1, max_retries + 1):
+            try:
                 response = client.models.generate_content(
-                    model=fallback_model,
+                    model=target_model,
                     contents=[
                         types.Part.from_bytes(data=image_bytes, mime_type="image/png"),
                         prompt_text,
                     ],
-                    config=_build_config(fallback_model),
+                    config=_build_config(target_model),
                 )
-                time.sleep(3.0)
+                time.sleep(1.5)
                 return response.text
-            else:
-                raise
+            except Exception as err:
+                last_err = err
+                err_str = str(err).lower()
+                is_retryable = any(
+                    k in err_str
+                    for k in ("429", "500", "502", "503", "504", "timeout", "timed out", "unavailable", "high demand")
+                )
+                if not is_retryable:
+                    raise
+                if attempt < max_retries:
+                    wait_sec = 60 if "429" in err_str else 3
+                    print(f"    [{target_model} busy (attempt {attempt}/{max_retries}) - retrying in {wait_sec}s]...")
+                    time.sleep(wait_sec)
+                else:
+                    print(f"    [{target_model} overloaded -> failing over to next model]...")
+
+    raise last_err
 
 
 def query_openai_batch(image_path, prompt_text, model_name):
     """Query OpenAI-compatible Vision model once per map."""
+
+    from openai import OpenAI
+
     api_key = os.environ.get("OPENAI_API_KEY")
     if not api_key:
         raise EnvironmentError("OPENAI_API_KEY is not set.")
-
-    from openai import OpenAI
 
     client = OpenAI(
         api_key=api_key,
@@ -231,20 +233,81 @@ def build_batch_prompt(map_tasks):
         )
     return "\n".join(lines)
 
-def run_model_evaluation(provider="blind_baseline", model_name="blind-text-only", network_id=None, network_ids=None, limit=None, fallback_model=None):
+
+def _save_deduplicated_predictions(provider, model_name, scope_label, new_predictions, overwrite=False):
+    """Save a single canonical prediction file per (provider, model) without duplicate task_ids."""
+    RESULTS_DIR.mkdir(parents=True, exist_ok=True)
+    safe_model = re.sub(r"[^a-zA-Z0-9._-]+", "_", model_name)
+    prefix = f"{provider}_{safe_model}"
+    out_file = RESULTS_DIR / f"{prefix}__predictions.json"
+
+    # Clean up legacy scope-suffixed files for this same (provider, model) to prevent duplicate leaderboard rows
+    for legacy_file in RESULTS_DIR.glob(f"{prefix}__*__predictions.json"):
+        legacy_file.unlink(missing_ok=True)
+
+    merged_by_qid = {}
+    if not overwrite and out_file.is_file():
+        try:
+            existing_data = json.loads(out_file.read_text(encoding="utf-8"))
+            for item in existing_data.get("predictions", []):
+                qid = item.get("question_id")
+                if qid:
+                    merged_by_qid[qid] = item
+        except (json.JSONDecodeError, OSError):
+            pass
+
+    # Upsert current run predictions (overwriting stale answers for re-evaluated question_ids)
+    for item in new_predictions:
+        merged_by_qid[item["question_id"]] = item
+
+    # Retain only tasks that still exist in verified_dataset (drops deleted/stale maps)
+    active_qids = {
+        q["question_id"]
+        for pf in VERIFIED_DIR.glob("NET_*_model_prompts.json")
+        for q in json.loads(pf.read_text(encoding="utf-8")).get("questions", [])
+    }
+    final_predictions = [
+        merged_by_qid[qid]
+        for qid in sorted(merged_by_qid.keys())
+        if not active_qids or qid in active_qids
+    ]
+
+    out_payload = {
+        "provider": provider,
+        "model_name": model_name,
+        "scope": "full_benchmark" if len(final_predictions) == len(active_qids) else scope_label,
+        "evaluated_at_utc": datetime.now(timezone.utc).isoformat(),
+        "task_count": len(final_predictions),
+        "predictions": final_predictions,
+    }
+    out_file.write_text(json.dumps(out_payload, indent=4, ensure_ascii=False), encoding="utf-8")
+    return out_file, len(final_predictions)
+
+
+def run_model_evaluation(
+    provider="blind_baseline",
+    model_name="blind-text-only",
+    network_id=None,
+    network_ids=None,
+    limit=None,
+    fallback_model=None,
+    overwrite=False,
+):
     tasks = load_evaluation_tasks(network_id=network_id, network_ids=network_ids, limit=limit)
     grouped = defaultdict(list)
     for t in tasks:
         grouped[t["network_id"]].append(t)
 
+    is_full_run = network_id is None and network_ids is None and limit is None
+    effective_overwrite = overwrite or is_full_run
     scope_label = network_id if network_id else (f"batch_{len(grouped)}_maps" if network_ids else "full_benchmark")
-
 
     print("\nMODULE 4: MULTIMODAL AI MODEL EVALUATION (PER-MAP BATCHED)")
     print("-" * 58)
     print(f"Provider:   {provider}")
     print(f"Model:      {model_name}" + (f" (fallback: {fallback_model})" if fallback_model else ""))
     print(f"Scope:      {scope_label} ({len(tasks)} tasks across {len(grouped)} maps)")
+    print(f"Mode:       {'Overwrite (clean slate)' if effective_overwrite else 'Incremental upsert (deduplicated)'}")
     print("Zero-Leakage Mode: ACTIVE (Ground-truth files are never accessed)\n")
 
     predictions = []
@@ -283,19 +346,14 @@ def run_model_evaluation(provider="blind_baseline", model_name="blind-text-only"
                 "latency_seconds": per_task_latency,
             })
 
-    RESULTS_DIR.mkdir(parents=True, exist_ok=True)
-    safe_model = re.sub(r"[^a-zA-Z0-9._-]+", "_", model_name)
-    out_file = RESULTS_DIR / f"{provider}_{safe_model}__{scope_label}__predictions.json"
-    out_payload = {
-        "provider": provider,
-        "model_name": model_name,
-        "scope": scope_label,
-        "evaluated_at_utc": datetime.now(timezone.utc).isoformat(),
-        "task_count": len(predictions),
-        "predictions": predictions,
-    }
-    out_file.write_text(json.dumps(out_payload, indent=4, ensure_ascii=False), encoding="utf-8")
-    print(f"\nModel predictions saved: {out_file}")
+    out_file, total_saved = _save_deduplicated_predictions(
+        provider=provider,
+        model_name=model_name,
+        scope_label=scope_label,
+        new_predictions=predictions,
+        overwrite=effective_overwrite,
+    )
+    print(f"\nModel predictions saved ({total_saved} unique tasks): {out_file}")
     print("Module 4 completed successfully.")
     return out_file
 
@@ -307,6 +365,7 @@ def main():
     parser.add_argument("--fallback-model", default="gemini-3.1-flash-lite")
     parser.add_argument("--network-id", default=None)
     parser.add_argument("--limit", type=int, default=None)
+    parser.add_argument("--overwrite", action="store_true", help="Overwrite existing predictions for this model.")
     args = parser.parse_args()
 
     model_label = "blind-text-only" if args.provider == "blind_baseline" else args.model
@@ -316,6 +375,7 @@ def main():
         network_id=args.network_id,
         limit=args.limit,
         fallback_model=args.fallback_model if args.provider == "gemini" else None,
+        overwrite=args.overwrite,
     )
 
 
